@@ -1,23 +1,28 @@
 %% ===========================================================================
-%% 2 MATERIALS AND METHODS   (HAFTA 2-B; 'Evaluation protocol and statistics' HAFTA 3-A)
+%% 2 MATERIALS AND METHODS  (HAFTA 2-B)
 %% govde.tex icindeki \section{Materials and Methods} blogunun YERINE konur.
-%% Butun sonuc ve veri sayilari \sonuc{} makrosundan gelir; metne elle sayi yazilmamistir.
+%% Butun veri ve sonuc sayilari \sonuc{} makrosundan gelir; metne elle sayi yazilmamistir.
 %% ===========================================================================
 \section{Materials and Methods}
+\label{sec:methods}
 
-Figure~\ref{fig:chain} summarises the processing chain. The chain has three
-stages: the eight raw channels are read, a single envelope is formed from them,
-and a scalar threshold estimated on other participants is applied to that
-envelope. No digital filtering, normalisation or peak-picking stage is used;
-the consequences of this choice are stated in Section~\ref{sec:limits}.
+Figure~\ref{fig:chain} summarises the processing chain. The eight raw channels
+are read, a single envelope is formed from them, and a scalar threshold
+estimated on other participants is applied to that envelope. No digital
+filtering, amplitude normalisation or peak-picking stage is used: the detector
+operates on the raw channels as distributed.
 
-%% ŞEKİL 1 — İŞLEM ZİNCİRİ BLOK DİYAGRAMI (HAFTA 2-B)
-%% Bu diyagramı iskeletteki TikZ örneğinden SİZ uyarlayacaksınız; hazır kod konmadı.
-%% Zincir: raw 8 channels -> squared moving average (W=200) -> sqrt -> mean over channels
-%%         -> compare with tau (estimated on training subjects only) -> binary active/rest
+%% ŞEKİL 1 -- İŞLEM ZİNCİRİ BLOK DİYAGRAMI
+%% Diyagramı iskeletteki TikZ örneğinden SİZ uyarlayacaksınız; aşağıdaki \fbox yer tutucudur.
+%% Zincir: raw 8 channels -> squared moving average (W) -> sqrt -> mean over channels
+%%         -> compare with tau (estimated on training participants only) -> active / rest
 \begin{figure}[t]
   \centering
-  % \input{sekiller/chain.tex}   % <-- kendi TikZ kodunuz
+  \fbox{\parbox[c][38mm][c]{0.92\linewidth}{\centering\footnotesize
+    [Figure 1 -- block diagram of the processing chain.\\[2pt]
+    Raw eight channels $\rightarrow$ squared moving average over $W$ samples
+    $\rightarrow$ square root $\rightarrow$ mean over channels $\rightarrow$
+    comparison with $\tau$ $\rightarrow$ active / rest.]}}
   \caption{Processing chain. The eight raw channels are combined into one
   root-mean-square envelope, which is compared with a threshold estimated only
   from the resting samples of the training participants.}
@@ -36,8 +41,7 @@ held for about three seconds with a pause of about three seconds between
 gestures. Each file has ten columns: a time stamp in milliseconds, eight raw
 channels, and a class label. Samples are stamped at one-millisecond intervals,
 so the record rate in the files is \sonuc{veri.fs}~Hz; the native sampling rate
-of the bracelet is not reported in the dataset description, and this is
-revisited in Section~\ref{sec:limits}.
+of the bracelet is not reported in the dataset description.
 
 The label column distinguishes three kinds of sample. Label~1 marks the hand at
 rest, labels~2--7 mark the gestures, and label~0 marks unmarked data, that is,
@@ -46,14 +50,13 @@ state. We treat labels~2--7 as \emph{active} and label~1 as \emph{rest}, and we
 exclude label~0 from every score reported in this work, because those samples
 carry no reference state against which a decision could be judged.
 
-Across all \sonuc{veri.kayit} recordings there are \sonuc{veri.ornek} samples:
-\sonuc{veri.dinlenme} resting samples, \sonuc{veri.aktif} active samples, and
-\sonuc{veri.isaretsiz} unmarked samples. Excluding the unmarked samples
-therefore removes \sonuc{veri.disarida}\% of the recorded data from scoring and
-leaves a set in which the active state is the majority. We quantify the
-consequence of that imbalance in Section~\ref{sec:protocol} rather than leaving
-it implicit, because a detector that always answers ``active'' already obtains a
-high $F_1$ score on such a set.
+The recordings contain \sonuc{veri.dinlenme} resting samples,
+\sonuc{veri.aktif} active samples and \sonuc{veri.isaretsiz} unmarked samples.
+Excluding the unmarked samples therefore removes \sonuc{veri.disarida}\% of the
+recorded data from scoring, and the remaining set is dominated by the active
+state. A predictor that answers ``active'' for every scored sample is reported
+alongside every result for this reason, as described in
+Section~\ref{sec:rules}.
 
 No participant was excluded and no recording was discarded. Age, sex and
 handedness are not distributed with the dataset.
@@ -81,7 +84,7 @@ $\hat{y}[n]$  & decision, $1$ active and $0$ rest      & --- \\
 \end{table}
 
 \subsection{Baseline, reference predictor and proposed method}
-\label{sec:methods}
+\label{sec:rules}
 
 Three decision rules are compared. All three are training-free in the sense
 that no model is fitted; the only quantity carried from the training
@@ -112,7 +115,7 @@ participants only,
 \end{equation}
 with $k$ a fixed coefficient. Equation~\eqref{eq:tau} places the threshold a
 chosen number of standard deviations above the resting level, so that ordinary
-resting fluctuation stays below it; $k$ is dimensionless and larger values make
+resting fluctuation stays below it; $k$ is dimensionless, and larger values make
 the detector more conservative. The decision is
 \begin{equation}
   \hat{y}[n] \;=\;
@@ -127,35 +130,39 @@ the detector more conservative. The decision is
 The baseline applies the same rule to the rectified first channel alone, that
 is, $e[n]$ in Equations~\eqref{eq:tau} and~\eqref{eq:dec} is replaced by
 $|x_1[n]|$ with no windowing. This is the simplest form of the amplitude
-threshold that is in common use, and it isolates the contribution of combining
-the eight channels into an envelope.
+threshold in common use, and it isolates the contribution of combining the
+eight channels into an envelope.
 
 \paragraph{Reference predictor}
 A predictor that answers ``active'' for every scored sample is included as a
-lower bound. It carries no information, so any method that does not exceed it
-has not demonstrated that it detects anything, and on an imbalanced set it can
-still score highly.
+lower bound. It carries no information, so a method that does not exceed it has
+not demonstrated that it detects anything, and on an imbalanced set it can still
+score highly.
 
-No published activation detector has yet been re-run under this protocol; this
-is stated as a limitation in Section~\ref{sec:limits}.
-
-\subsection{Evaluation protocol and statistics}
+\subsection{Evaluation protocol}
 \label{sec:protocol}
 
-\paragraph{Splitting}
-Participants are divided into five groups with \texttt{GroupKFold}, grouping by
-participant identifier, so that no participant contributes samples to both the
-training and the test side of a split. In each split, $\mu_r$ and $\sigma_r$ in
-Equation~\eqref{eq:tau} are computed on the training participants and the
-resulting $\tau$ is applied, unchanged, to the held-out participants. The same
-procedure is followed for the baseline threshold. No quantity used to set
-$\tau$ is taken from a test participant.
+\paragraph{Grouping}
+Participants are never split across the training and the test side. In every
+split, $\mu_r$ and $\sigma_r$ in Equation~\eqref{eq:tau} are computed on the
+training participants and the resulting $\tau$ is applied, unchanged, to the
+held-out participants; the baseline threshold is obtained in the same way. No
+quantity used to set a threshold is taken from a held-out participant.
 
-\paragraph{Unit of analysis}
-Each held-out participant yields one score, so the comparison is made over
-$n=\sonuc{kisi.n}$ paired values rather than over five fold averages. Fold
-averages would hide the spread between participants, and with five folds a
-paired test cannot return a $p$ value below $0.0625$ whatever the data show.
+\paragraph{Primary protocol}
+Participants are divided into \sonuc{kat.n} groups with \texttt{GroupKFold},
+grouped by participant identifier. Each fold yields one score per rule, and
+results are reported as the mean and the standard deviation across the
+\sonuc{kat.n} folds. The standard deviation uses the population convention, so
+that the values match the released code.
+
+\paragraph{Preliminary split}
+Before the cross-validation was run, a single grouped split
+(\texttt{GroupShuffleSplit}) was used as a check that no participant appeared on
+both sides: \sonuc{veri.egitimkisi} participants were assigned to training and
+\sonuc{veri.testkisi} to testing. This split is reported in
+Section~\ref{sec:results} as a preliminary observation and is not part of the
+cross-validated result.
 
 \paragraph{Metric}
 Scores are reported as the sample-wise $F_1$ score of the active class,
@@ -163,52 +170,28 @@ Scores are reported as the sample-wise $F_1$ score of the active class,
   F_1 \;=\; \frac{2\,\mathrm{TP}}{2\,\mathrm{TP}+\mathrm{FP}+\mathrm{FN}},
   \label{eq:f1}
 \end{equation}
-computed over the scored samples of one participant, where a positive is a
-sample decided to be active. $F_1$ ranges from 0 to 1. Because the scored set
-is dominated by the active class, $F_1$ alone does not establish that rest is
-detected; the reference predictor of Section~\ref{sec:methods} is reported
-alongside every result for exactly this reason, and
-Section~\ref{sec:limits} states which quantities would be needed to settle the
-question.
-
-\paragraph{Statistics}
-For each comparison we report the mean and the standard deviation across
-participants, the mean paired difference, its 95\% bootstrap confidence
-interval, and a paired sign-flip permutation test; the bootstrap and the
-permutation test use a fixed seed, so the interval and the $p$ value are
-reproducible. The comparison against the baseline is the primary one and was
-fixed before the per-participant scores were produced; the comparison against
-the reference predictor is reported as supporting evidence. Participant scores
-share the thresholds of their fold, so the paired values are not fully
-independent and the interval should be read as approximate.
-
-\paragraph{Deviation from the plan}
-The fold-level scores of an earlier analysis were seen before this protocol was
-written. The per-participant protocol was adopted to make a paired test
-possible, not to select a favourable result, and no success threshold was set
-after the scores were known.
+computed over the scored samples, where a positive is a sample decided to be
+active. $F_1$ ranges from 0 to 1. Because the scored set is dominated by the
+active class, $F_1$ alone does not establish that rest is detected, and the
+reference predictor is therefore reported next to every result.
 
 \begin{table}[t]
 \centering
-\caption{All settings used in this work.}
+\caption{Settings used in this work.}
 \label{tab:params}
 \begin{tabular}{lll}
 \toprule
 Setting & Value & Reason \\
 \midrule
-Channels $C$              & 8                       & all sensors of the bracelet \\
-Window $W$                & 200 samples (200 ms)    & spans several bursts at the file rate \\
-Window alignment          & centred                 & as implemented; see Section~\ref{sec:limits} \\
-Threshold coefficient $k$ & 3                       & common choice for amplitude thresholds \\
-Excluded label            & 0 (unmarked)            & no reference state available \\
-Active labels             & 2--7                    & the gestures of the protocol \\
-Rest label                & 1                       & the resting state of the protocol \\
-Splits                    & 5, grouped by participant & no participant on both sides \\
-Scored units              & \sonuc{kisi.n} participants & one score per held-out participant \\
-Bootstrap / permutation seed & 2026                 & reproducible interval and $p$ value \\
-Python                    & [KONTROL]               & reported for reproducibility \\
-NumPy, pandas, scikit-learn & [KONTROL]             & reported for reproducibility \\
-Hardware, runtime of one pass & [KONTROL]           & reported for reproducibility \\
+Channels $C$              & 8                        & all sensors of the bracelet \\
+Window $W$                & 200 samples (200 ms)     & spans several bursts at the file rate \\
+Window alignment          & centred                  & as implemented \\
+Threshold coefficient $k$ & 3                        & common choice for amplitude thresholds \\
+Rest label                & 1                        & resting state of the protocol \\
+Active labels             & 2--7                     & gestures of the protocol \\
+Excluded label            & 0 (unmarked)             & no reference state available \\
+Primary protocol          & \texttt{GroupKFold}, \sonuc{kat.n} folds & no participant on both sides \\
+Preliminary split         & \texttt{GroupShuffleSplit}, \sonuc{veri.egitimkisi}/\sonuc{veri.testkisi} participants & grouping check \\
 \bottomrule
 \end{tabular}
 \end{table}

@@ -1,0 +1,71 @@
+%% ===========================================================================
+%% EEM4011 -- Biomedical Signal Processing and Control (Elsevier, elsarticle)
+%% Overleaf: New project -> Upload project; derleyici pdfLaTeX.
+%% Dosyalar: main.tex | govde_methods.tex | ortak_baslik.tex | sonuclar.tex | refs.bib
+%% sonuclar.tex'i ELLE DUZENLEMEYIN: sonuclar.csv + veri_ozeti.csv -> sonuc_uret.py uretir.
+%% ===========================================================================
+\documentclass[preprint,12pt]{elsarticle}
+\biboptions{numbers,sort&compress}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\graphicspath{{sekiller/}{./}}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{tikz}
+\usetikzlibrary{positioning}
+\usepackage{url}
+
+%% --- Sonuc makrolari: \sonuc{anahtar}. Deger yoksa PDF'te kalin "??anahtar" cikar. ---
+\makeatletter
+\newcommand{\sonucyaz}[2]{\expandafter\gdef\csname sonuc@#1\endcsname{#2}}
+\newcommand{\sonuc}[1]{\@ifundefined{sonuc@#1}{\textbf{??\detokenize{#1}}}{\csname sonuc@#1\endcsname}}
+\makeatother
+\input{sonuclar}
+
+\journal{Biomedical Signal Processing and Control}
+
+\begin{document}
+\begin{frontmatter}
+
+%% HAFTA 5-A -- Baslik, yazarlar ve ozet Adim 6'da yazilacak.
+\title{[TITLE -- Step 6]}
+
+\author[aff1]{[AD SOYAD]\corref{cor1}}
+\ead{[E-POSTA]}
+\author[aff1]{[DANISMAN AD SOYAD]}
+\cortext[cor1]{Corresponding author}
+\affiliation[aff1]{organization={[BOLUM]},
+                   institution={[KURUM]},
+                   city={[SEHIR]}, country={[ULKE]}}
+
+\begin{abstract}
+[ABSTRACT -- Step 6. En cok 250 kelime, tek paragraf, atif yok.]
+\end{abstract}
+
+\begin{keyword}
+[KEYWORDS -- Step 6; 1--7 adet]
+\end{keyword}
+
+\end{frontmatter}
+
+%% 1 INTRODUCTION -- Adim 4
+%% \input{govde_introduction}
+
+%% 2 MATERIALS AND METHODS -- Adim 1 (ONAYLANDI)
+\input{govde_methods}
+
+%% 3 RESULTS -- Adim 2
+%% \input{govde_results}
+
+%% 4 DISCUSSION -- Adim 3
+%% \input{govde_discussion}
+
+%% 5 CONCLUSION -- Adim 5
+%% \input{govde_conclusion}
+
+\bibliographystyle{elsarticle-num}
+%% \bibliography{refs}
+
+\end{document}

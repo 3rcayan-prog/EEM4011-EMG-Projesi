@@ -2,8 +2,15 @@ anahtar,deger
 veri.kayit,72
 veri.kisi,36
 veri.fs,1000
-veri.ornek,4\thinspace 237\thinspace 908
-veri.dinlenme,250\thinspace 055
-veri.aktif,1\thinspace 262\thinspace 695
-veri.isaretsiz,2\thinspace 725\thinspace 157
+veri.dinlenme,"250,055"
+veri.aktif,"1,262,695"
+veri.isaretsiz,"2,725,157"
 veri.disarida,64.3
+veri.egitimkisi,28
+veri.testkisi,8
+tek.base,0.705
+tek.dummy,0.910
+tek.yeni,0.980
+tek.tp,"276,838"
+tek.fp,199
+tek.fn,"10,880"

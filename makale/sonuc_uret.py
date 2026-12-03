@@ -1,67 +1,37 @@
 r"""sonuclar.csv + veri_ozeti.csv  ->  sonuclar.tex
-Çalıştırma: python3 sonuc_uret.py   (Windows'ta: python sonuc_uret.py). İki CSV bu betikle AYNI klasörde olmalıdır.
-Makaledeki HER sonuç sayısı bu dosyanın ürettiği makrolardan gelir; metne elle sayı yazılmaz.
-EEM4011 EMG PROJESİ İÇİN UYARLANDI: sütunlar kisi, baseline, dummy, onerilen (+ ileride yayin); her satır BİR TEST KİŞİSİ, sayıları kisi.n makrosu verir.
-Sohbetinize sonuclar.csv dosyanızın başlık satırını ve ilk üç satırını, görev türünüzü ve metriğinizi ve bu betiği veriniz;
-betiği sütun adlarınıza VE metriğinize uyarlatınız (ör. kestirimde ortalama fark ve %95 uyum sınırları, olay tespitinde
-toplam TP, FN, FP'den Se ve +P, bölütlemede Dice medyanı). Her yeni hesap betiğe satır olarak eklenir; sayıyı sohbet yazmaz.
-METRİĞİNİZİN YÖNÜ: aşağıdaki IYI_YON satırı. Yüksek değer iyiyse (doğruluk, Dice) 1, düşük değer iyiyse (MAE, RMSE, hata oranı) -1.
-fark.npos, yöntemin DAHA İYİ olduğu satır sayısıdır; fark.ort ise her zaman 'önerilen - baseline' farkıdır (düşük-iyi metrikte iyileşme
-eksi çıkar). Metindeki 'rose', 'higher', 'improved' gibi yön bildiren kelimeleri kendi sonucunuza göre seçiniz.
-veri_ozeti.csv: örnek değerleri (400, 100, 2000) kendi verinizinkiyle değiştiriniz (HAFTA 2-B). Çalıştırdıktan sonra sonuclar.tex
-dosyasını Overleaf'e yükleyip veri.kayit, veri.kisi, veri.fs değerlerinin sizin verinize ait olduğunu kontrol ediniz; Overleaf betik çalıştırmaz.
-CSV'yi Excel'de kaydettiyseniz ayırıcı virgül, ondalık işareti nokta olmalıdır (Türkçe Excel noktalı virgül kullanır; betik KeyError verir).
-Bu betik ek kurulum istemez (yalnız Python). Betik çalışmıyorsa hata mesajını sohbetinize yapıştırınız."""
-import csv, itertools, random, statistics as st
+Calistirma: python3 sonuc_uret.py   (Windows'ta: python sonuc_uret.py). Iki CSV bu betikle AYNI klasorde olmalidir.
+Makaledeki HER sonuc sayisi bu dosyanin urettigi makrolardan gelir; metne elle sayi yazilmaz.
 
-IYI_YON = 1   # metriğinizde YÜKSEK değer iyiyse 1 (doğruluk, Dice); DÜŞÜK değer iyiyse -1 (MAE, RMSE, hata oranı)
-
-satir = list(csv.DictReader(open('sonuclar.csv', encoding='utf-8-sig')))
-b = [float(r['baseline']) for r in satir]          # tek kanal (channel1) esikleme, her TEST KISISI icin bir deger
-y = [float(r['onerilen']) for r in satir]          # 8 kanal RMS zarfi esikleme, ayni kisi
-d = [float(r['dummy']) for r in satir]             # hep-aktif referansi, ayni kisi
-
+EEM4011 EMG PROJESI ICIN UYARLANDI.
+  sonuclar.csv sutunlari: kat, baseline, dummy, onerilen   (her satir BIR KAT; satir sayisi kat.n)
+  Standart sapma, notebook'taki np.std ile ayni olsun diye ANAKUTLE (N bolen) kuralindadir.
+  Bootstrap guven araligi ve permutasyon testi, projede calistirilmadiklari icin bu surumde YOKTUR.
+veri_ozeti.csv: icinde virgul olan sayilar CIFT TIRNAK icinde yazilir ("4,237,908"), yoksa sutun ayraci sanilir.
+Tanimsiz anahtar PDF'te kalin ??anahtar olarak gorunur; her teslimden once PDF'te ?? arayiniz.
+"""
+import csv, math, statistics as st
 
 def f3(v):
-    """Üç ondalık; eksi işareti LaTeX'te doğru basılsın diye \\ensuremath{-} olarak yazılır."""
     s = f'{v:.3f}'
     return '0.000' if float(s) == 0 else s.replace('-', '\\ensuremath{-}')
 
+def anakutle_ss(v):
+    m = st.mean(v)
+    return math.sqrt(sum((x - m) ** 2 for x in v) / len(v))
 
-def eslestirilmis(d):
-    """Eşleştirilmiş farklar -> ortalama, %95 bootstrap güven aralığı, işaret değiştirme (permütasyon) testi."""
-    n, ort = len(d), st.mean(d)
-    random.seed(2026)                              # tohum sabit: herkes aynı aralığı ve aynı p değerini bulur
-    bs = sorted(st.mean(random.choices(d, k=n)) for _ in range(10000))
-    alt, ust = bs[249], bs[9749]                   # farkın %95 bootstrap güven aralığı
-    if n <= 16:                                    # tam (exact) test: 2**n işaret düzeninin hepsi denenir
-        asiri = sum(abs(sum(s * x for s, x in zip(isr, d)) / n) >= abs(ort) - 1e-12
-                    for isr in itertools.product((1, -1), repeat=n))
-        p, test = asiri / 2 ** n, 'exact'
-    else:                                          # 2**n çok büyük: 100 000 rastgele işaret düzeni (tohum sabit)
-        B = 100000
-        asiri = sum(abs(sum(s * x for s, x in zip(random.choices((1, -1), k=n), d)) / n) >= abs(ort) - 1e-12
-                    for _ in range(B))
-        p, test = (asiri + 1) / (B + 1), 'Monte Carlo, 100\\,000 sign flips'
-    return {'ort': f3(ort), 'alt': f3(alt), 'ust': f3(ust),
-            'p': f'= {p:.3f}' if p >= 0.001 else '< 0.001', 'ptest': test,
-            'npos': sum(1 for x in d if IYI_YON * x > 0)}   # yöntemin DAHA İYİ olduğu satır sayısı ("her katta" elle yazılmaz)
+satir = list(csv.DictReader(open('sonuclar.csv', encoding='utf-8-sig')))
+sut = {'base': 'baseline', 'dummy': 'dummy', 'yeni': 'onerilen'}
 
+S = {'kat.n': len(satir)}
+for on, ad in sut.items():
+    v = [float(r[ad]) for r in satir]
+    S[on + '.ort'] = f3(st.mean(v))
+    S[on + '.ss'] = f3(anakutle_ss(v))
+    S[on + '.min'] = f3(min(v))
+    S[on + '.max'] = f3(max(v))
 
-S = {'kisi.n': len(satir),
-     'base.ort': f3(st.mean(b)), 'base.ss': f3(st.stdev(b)),
-     'dummy.ort': f3(st.mean(d)), 'dummy.ss': f3(st.stdev(d)),
-     'yeni.ort': f3(st.mean(y)), 'yeni.ss': f3(st.stdev(y))}
-# Ana karsilastirma (deney planinda onceden belirtilen): onerilen - baseline
-S.update({'fark.' + k: v for k, v in eslestirilmis([yi - bi for yi, bi in zip(y, b)]).items()})
-# Destekleyici karsilastirma: onerilen - hep aktif
-S.update({'dfark.' + k: v for k, v in eslestirilmis([yi - di for yi, di in zip(y, d)]).items()})
-if 'yayin' in satir[0]:                            # AYNI katlarda yeniden kosulan yayimlanmis yontem (iddia 4)
-    g = [float(r['yayin']) for r in satir]
-    S.update({'yayin.ort': f3(st.mean(g)), 'yayin.ss': f3(st.stdev(g))})
-    S.update({'yfark.' + k: v for k, v in eslestirilmis([yi - gi for yi, gi in zip(y, g)]).items()})
 S.update({r['anahtar']: r['deger'] for r in csv.DictReader(open('veri_ozeti.csv', encoding='utf-8-sig'))})
 with open('sonuclar.tex', 'w', encoding='utf-8') as f:
-    f.write('% OTOMATİK ÜRETİLDİ (sonuc_uret.py) -- elle değiştirmeyiniz; sonuclar.csv değişince yeniden üretiniz.\n')
+    f.write('% OTOMATIK URETILDI (sonuc_uret.py) -- elle degistirmeyiniz; sonuclar.csv degisince yeniden uretiniz.\n')
     f.writelines(f'\\sonucyaz{{{k}}}{{{v}}}\n' for k, v in S.items())
 print('sonuclar.tex:', len(S), 'makro')
