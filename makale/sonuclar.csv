@@ -1,0 +1,8 @@
+dogrulama,bolme,test_kisileri,kanal1_baseline_f1,hep_aktif_f1,rms8_f1
+GroupKFold-5,1,"13 14 20 22 23 27 29",0.711,0.909,0.980
+GroupKFold-5,2,"01 12 15 19 24 28 30 31",0.637,0.912,0.984
+GroupKFold-5,3,"03 05 06 11 18 25 32",0.738,0.915,0.991
+GroupKFold-5,4,"02 04 10 16 21 34 35",0.704,0.911,0.999
+GroupKFold-5,5,"07 08 09 17 26 33 36",0.750,0.902,0.983
+GroupKFold-5,ortalama,,0.708,0.910,0.987
+GroupKFold-5,std,,0.039,0.004,0.007

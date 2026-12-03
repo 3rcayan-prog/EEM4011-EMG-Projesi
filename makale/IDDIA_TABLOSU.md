@@ -1,0 +1,61 @@
+# İddia Tablosu — EEM4011 Makale Planı
+
+**Hedef dergi:** Biomedical Signal Processing and Control (Elsevier, `elsarticle`)
+**Yedek dergi:** IEEE Sensors Journal (IEEE, `ieeetran`)
+**Veri seti:** UCI EMG Data for Gestures, DOI `10.24432/C5ZP5C`, CC BY 4.0 — 72 kayıt, 36 kişi, 8 kanal, 1 kHz
+**Kod:** https://github.com/3rcayan-prog/EEM4011-EMG-Projesi
+
+---
+
+## Tek cümlelik katkı — üç biçim
+
+**1. Yöntem odaklı**
+On 72 eight-channel forearm sEMG recordings from 36 participants (UCI EMG Data for Gestures), thresholding the channel-averaged 200-sample RMS envelope at the resting mean plus three standard deviations, with the threshold estimated only from training participants, separated active from resting samples on unseen participants with a sample-wise F1 score of 0.987 ± 0.007 under 5-fold subject-wise cross-validation.
+
+**2. Protokol odaklı**
+Under a 5-fold subject-wise protocol in which no participant appears in both the training and the test set, a training-free multi-channel RMS envelope threshold reached a sample-wise rest/activity F1 score of 0.987 ± 0.007 across 36 participants, while the same rule applied to a single channel reached 0.708 ± 0.039.
+
+**3. Karşılaştırma odaklı**
+On one public eight-channel forearm sEMG dataset and under subject-wise folds, a training-free channel-averaged RMS envelope threshold separated rest from activity more accurately than both a single-channel amplitude threshold and an always-active predictor, and we report the class imbalance that limits what the F1 score alone can establish.
+
+---
+
+## İddia tablosu
+
+| # | İddia | Kanıt | Şekil / Tablo | Durum |
+|---|---|---|---|---|
+| 1 | 8 kanal RMS zarfı eşiklemesi, görülmemiş kişilerde hem tek kanal eşiklemesini hem hep-aktif tahmini geçer. | 5 katlı GroupKFold test F1: 0.987 ± 0.007 / 0.708 ± 0.039 / 0.910 ± 0.004 (kat bazında 0.980–0.999), n = 5 kat, 36 kişi | Tablo 1, Şekil 3 | **var** |
+| 2 | F1 tek başına dinlenme tespitini nitelemez; değerlendirme kümesi aktif sınıfa doğru dengesizdir. | Hep-aktif referansının 0.910 alması. Gereken ek hesap: özgüllük, dengeli doğruluk ve MCC'nin aynı katlarda raporlanması; `class 0` dışlandıktan sonraki sınıf dağılımı | Tablo 1'e yeni sütunlar | yapılacak |
+| 3 | Eşiğin aynı kayıttan seçilmesi (örneklem içi), kişi bazlı testten daha iyimser sonuç verir. | Şu an yalnız kişi 01'de örneklem içi F1 = 1.000 var. Gereken deney: 36 kişinin tamamında örneklem içi ve kişi bazlı F1'in aynı kişiler üzerinde yan yana hesaplanması | Tablo 2 | yapılacak |
+| 4 | Yöntem, hareket başlangıcını (onset) protez kontrolü için anlamlı bir gecikmeyle tespit eder ve yayımlanmış bir eşikleme yöntemiyle aynı katlarda karşılaştırılabilir. | Gereken deney: `class` geçişlerinden gerçek onset anı, zarfın eşiği ilk aşması tespit anı; gecikme ms cinsinden, kaçırılan olay sayısı ayrıca. Aynı katlarda yayımlanmış bir yöntem (TKEO tabanlı ya da çift eşik) yeniden koşulacak; kaynağı DOI'li seçilecek. Pencere nedenselliği (`center=False`) bu deneyde zorunlu | Tablo 1'e yeni satır, Şekil 4 | yapılacak |
+
+**Kanıtı "yapılacak" olan iddia sayısı: 3**
+
+---
+
+## Kapsam ve dürüstlük notları
+
+- `class 0` (işaretsiz geçiş) F1 hesabının dışındadır; `class 1` dinlenme, `class 2–7` aktif sayılmıştır.
+- Ölçülen şey şu an örnek bazlı aktif/dinlenme ayrımıdır, hareket başlangıç gecikmesi değildir. İddia 4 bu boşluğu kapatmak içindir.
+- Tıbbi ya da tanısal iddia yoktur. "novel", "robust", "efficient" gibi kanıtsız sıfat kullanılmamıştır.
+- Kat sonuçları aynı eğitim verisini paylaştığı için bağımsız değildir; bu Limitations'a yazılacaktır.
+- 5 kat, eşleştirilmiş testin verebileceği en küçük p değerini 0,0625'te tutar. Rehberin önerdiği çözüm uygulanacak: her test kişisi için bir sonuç satırı (n = 36).
+
+---
+
+## Katkı düzeyi değerlendirmesi
+
+Hedef derginin son iki yılından okunan üç makale:
+
+1. **Decomposition of non-stationary surface electromyography signals using motor unit amplitude range model** — BSPC, Cilt 127 Kısım A, 1 Kasım 2026, makale no 111147, DOI `10.1016/j.bspc.2026.111147`
+   *Katkı:* Durağan olmayan sEMG sinyallerinde motor ünite aktivasyon örüntülerinin, genlik aralığı modeli ve kör kaynak ayrıştırma çerçevesiyle kestirilebilirliğini gösteriyor.
+
+2. **Research on feature enhancement algorithms for electromyographic signals under vibration disturbance for gesture intent recognition** — BSPC, Cilt 126 Kısım B, 15 Ekim 2026, makale no 110880, DOI `10.1016/j.bspc.2026.110880`
+   *Katkı:* Titreşim bozucusu altında bozulan sEMG sinyalleri için, öznitelik düzeyinde otomatik kodlayıcıyla yeniden yapılandırmaya dayanan bir öznitelik güçlendirme zinciri öneriyor.
+
+3. **Evaluation of multi-channel EMG for enhancing control in mobility assistive devices using neck/shoulder movement classification** — BSPC, Cilt 112 Kısım A, Şubat 2026, makale no 108506, DOI `[KONTROL — makaleyi açıp DOI'yi alınız]`
+   *Katkı:* Az sayıda elektrotla çok sayıda güvenilir kontrol komutu üretme problemini, 29 sağlıklı katılımcı ve bir hareket kısıtlı katılımcıda boyun/omuz hareketi sınıflandırmasıyla ele alıyor.
+
+**Değerlendirme:** Bu çalışmanın şu anki katkısı, yukarıdaki üç makalenin katkı düzeyinin **altında kalmaktadır**. Üçü de ya yeni bir sinyal modeli kuruyor, ya gürültü/bozucu altında yeni bir işlem zinciri öneriyor, ya da yeni bir kullanım senaryosunda çok kanallı bir kontrol problemi çözüyor. Bu çalışmada ise tek bir açık veri seti üzerinde, bilinen bir eşikleme kuralı uygulanmaktadır; özgün olan kısım yöntemin kendisi değil, kişi bazlı sızıntısız değerlendirme protokolüdür.
+
+**Büyütme kararı:** İddia 2, 3 ve 4 bu nedenle deney planına alınmıştır. Katkıyı taşıyacak asıl unsur, iddia 4'teki onset gecikmesi ölçümü ve yayımlanmış bir yöntemle aynı katlarda yapılacak karşılaştırmadır; iddia 2 ise mevcut sonucun fazla iyimser okunmasını engelleyecektir. Bunlar tamamlanmazsa yedek dergi hedef yapılacaktır.
