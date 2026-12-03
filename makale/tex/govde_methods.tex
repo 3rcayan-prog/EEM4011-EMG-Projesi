@@ -1,0 +1,217 @@
+%% ===========================================================================
+%% 2 MATERIALS AND METHODS   (HAFTA 2-B; 'Evaluation protocol and statistics' HAFTA 3-A)
+%% govde.tex icindeki \section{Materials and Methods} blogunun YERINE konur.
+%% Butun sonuc ve veri sayilari \sonuc{} makrosundan gelir; metne elle sayi yazilmamistir.
+%% ===========================================================================
+\section{Materials and Methods}
+
+Figure~\ref{fig:chain} summarises the processing chain. The chain has three
+stages: the eight raw channels are read, a single envelope is formed from them,
+and a scalar threshold estimated on other participants is applied to that
+envelope. No digital filtering, normalisation or peak-picking stage is used;
+the consequences of this choice are stated in Section~\ref{sec:limits}.
+
+%% ŞEKİL 1 — İŞLEM ZİNCİRİ BLOK DİYAGRAMI (HAFTA 2-B)
+%% Bu diyagramı iskeletteki TikZ örneğinden SİZ uyarlayacaksınız; hazır kod konmadı.
+%% Zincir: raw 8 channels -> squared moving average (W=200) -> sqrt -> mean over channels
+%%         -> compare with tau (estimated on training subjects only) -> binary active/rest
+\begin{figure}[t]
+  \centering
+  % \input{sekiller/chain.tex}   % <-- kendi TikZ kodunuz
+  \caption{Processing chain. The eight raw channels are combined into one
+  root-mean-square envelope, which is compared with a threshold estimated only
+  from the resting samples of the training participants.}
+  \label{fig:chain}
+\end{figure}
+
+\subsection{Data}
+\label{sec:data}
+
+We used the public \emph{EMG Data for Gestures} set of the UCI Machine Learning
+Repository (DOI 10.24432/C5ZP5C, CC BY 4.0). The set contains
+\sonuc{veri.kayit} recordings from \sonuc{veri.kisi} participants, acquired
+with a MYO Thalmic bracelet carrying eight sensors spaced around the forearm.
+Each participant performed two series of static hand gestures, each gesture
+held for about three seconds with a pause of about three seconds between
+gestures. Each file has ten columns: a time stamp in milliseconds, eight raw
+channels, and a class label. Samples are stamped at one-millisecond intervals,
+so the record rate in the files is \sonuc{veri.fs}~Hz; the native sampling rate
+of the bracelet is not reported in the dataset description, and this is
+revisited in Section~\ref{sec:limits}.
+
+The label column distinguishes three kinds of sample. Label~1 marks the hand at
+rest, labels~2--7 mark the gestures, and label~0 marks unmarked data, that is,
+the transitions and pauses that the recording protocol did not assign to either
+state. We treat labels~2--7 as \emph{active} and label~1 as \emph{rest}, and we
+exclude label~0 from every score reported in this work, because those samples
+carry no reference state against which a decision could be judged.
+
+Across all \sonuc{veri.kayit} recordings there are \sonuc{veri.ornek} samples:
+\sonuc{veri.dinlenme} resting samples, \sonuc{veri.aktif} active samples, and
+\sonuc{veri.isaretsiz} unmarked samples. Excluding the unmarked samples
+therefore removes \sonuc{veri.disarida}\% of the recorded data from scoring and
+leaves a set in which the active state is the majority. We quantify the
+consequence of that imbalance in Section~\ref{sec:protocol} rather than leaving
+it implicit, because a detector that always answers ``active'' already obtains a
+high $F_1$ score on such a set.
+
+No participant was excluded and no recording was discarded. Age, sex and
+handedness are not distributed with the dataset.
+
+\begin{table}[t]
+\centering
+\caption{Notation.}
+\label{tab:notation}
+\begin{tabular}{llc}
+\toprule
+Symbol & Meaning & Unit \\
+\midrule
+$x_c[n]$      & raw sample of channel $c$ at index $n$ & a.u. \\
+$C$           & number of channels, $C=8$              & --- \\
+$W$           & moving-window length                   & samples \\
+$e[n]$        & channel-averaged RMS envelope          & a.u. \\
+$\tau$        & decision threshold on $e[n]$           & a.u. \\
+$k$           & threshold coefficient                  & --- \\
+$\mu_r$       & mean of $e[n]$ over resting samples    & a.u. \\
+$\sigma_r$    & standard deviation of $e[n]$ over resting samples & a.u. \\
+$\mathcal{S}$ & set of training participants           & --- \\
+$\hat{y}[n]$  & decision, $1$ active and $0$ rest      & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Baseline, reference predictor and proposed method}
+\label{sec:methods}
+
+Three decision rules are compared. All three are training-free in the sense
+that no model is fitted; the only quantity carried from the training
+participants to the test participants is a scalar threshold.
+
+\paragraph{Proposed method}
+A moving root-mean-square envelope is computed for each channel and the
+channels are then averaged into a single signal,
+\begin{equation}
+  e[n] \;=\; \frac{1}{C}\sum_{c=1}^{C}
+  \sqrt{\frac{1}{W}\sum_{m\,\in\,\mathcal{W}(n)} x_c[m]^{2}},
+  \label{eq:env}
+\end{equation}
+where $\mathcal{W}(n)$ is the window of $W$ samples centred on index $n$.
+Equation~\eqref{eq:env} converts the oscillating raw signal, whose mean is close
+to zero whether the muscle is active or not, into a non-negative quantity that
+tracks signal power; it takes values in the same arbitrary units as the raw
+channels, and windows that extend past the beginning or the end of a recording
+are averaged over the samples that exist.
+
+The threshold is estimated from the resting samples of the training
+participants only,
+\begin{equation}
+  \tau \;=\; \mu_r + k\,\sigma_r,
+  \qquad
+  \mu_r,\sigma_r \ \text{computed over}\ \{\,e[n] : \text{label}=1,\ \text{participant}\in\mathcal{S}\,\},
+  \label{eq:tau}
+\end{equation}
+with $k$ a fixed coefficient. Equation~\eqref{eq:tau} places the threshold a
+chosen number of standard deviations above the resting level, so that ordinary
+resting fluctuation stays below it; $k$ is dimensionless and larger values make
+the detector more conservative. The decision is
+\begin{equation}
+  \hat{y}[n] \;=\;
+  \begin{cases}
+    1, & e[n] > \tau,\\
+    0, & \text{otherwise.}
+  \end{cases}
+  \label{eq:dec}
+\end{equation}
+
+\paragraph{Baseline}
+The baseline applies the same rule to the rectified first channel alone, that
+is, $e[n]$ in Equations~\eqref{eq:tau} and~\eqref{eq:dec} is replaced by
+$|x_1[n]|$ with no windowing. This is the simplest form of the amplitude
+threshold that is in common use, and it isolates the contribution of combining
+the eight channels into an envelope.
+
+\paragraph{Reference predictor}
+A predictor that answers ``active'' for every scored sample is included as a
+lower bound. It carries no information, so any method that does not exceed it
+has not demonstrated that it detects anything, and on an imbalanced set it can
+still score highly.
+
+No published activation detector has yet been re-run under this protocol; this
+is stated as a limitation in Section~\ref{sec:limits}.
+
+\subsection{Evaluation protocol and statistics}
+\label{sec:protocol}
+
+\paragraph{Splitting}
+Participants are divided into five groups with \texttt{GroupKFold}, grouping by
+participant identifier, so that no participant contributes samples to both the
+training and the test side of a split. In each split, $\mu_r$ and $\sigma_r$ in
+Equation~\eqref{eq:tau} are computed on the training participants and the
+resulting $\tau$ is applied, unchanged, to the held-out participants. The same
+procedure is followed for the baseline threshold. No quantity used to set
+$\tau$ is taken from a test participant.
+
+\paragraph{Unit of analysis}
+Each held-out participant yields one score, so the comparison is made over
+$n=\sonuc{kisi.n}$ paired values rather than over five fold averages. Fold
+averages would hide the spread between participants, and with five folds a
+paired test cannot return a $p$ value below $0.0625$ whatever the data show.
+
+\paragraph{Metric}
+Scores are reported as the sample-wise $F_1$ score of the active class,
+\begin{equation}
+  F_1 \;=\; \frac{2\,\mathrm{TP}}{2\,\mathrm{TP}+\mathrm{FP}+\mathrm{FN}},
+  \label{eq:f1}
+\end{equation}
+computed over the scored samples of one participant, where a positive is a
+sample decided to be active. $F_1$ ranges from 0 to 1. Because the scored set
+is dominated by the active class, $F_1$ alone does not establish that rest is
+detected; the reference predictor of Section~\ref{sec:methods} is reported
+alongside every result for exactly this reason, and
+Section~\ref{sec:limits} states which quantities would be needed to settle the
+question.
+
+\paragraph{Statistics}
+For each comparison we report the mean and the standard deviation across
+participants, the mean paired difference, its 95\% bootstrap confidence
+interval, and a paired sign-flip permutation test; the bootstrap and the
+permutation test use a fixed seed, so the interval and the $p$ value are
+reproducible. The comparison against the baseline is the primary one and was
+fixed before the per-participant scores were produced; the comparison against
+the reference predictor is reported as supporting evidence. Participant scores
+share the thresholds of their fold, so the paired values are not fully
+independent and the interval should be read as approximate.
+
+\paragraph{Deviation from the plan}
+The fold-level scores of an earlier analysis were seen before this protocol was
+written. The per-participant protocol was adopted to make a paired test
+possible, not to select a favourable result, and no success threshold was set
+after the scores were known.
+
+\begin{table}[t]
+\centering
+\caption{All settings used in this work.}
+\label{tab:params}
+\begin{tabular}{lll}
+\toprule
+Setting & Value & Reason \\
+\midrule
+Channels $C$              & 8                       & all sensors of the bracelet \\
+Window $W$                & 200 samples (200 ms)    & spans several bursts at the file rate \\
+Window alignment          & centred                 & as implemented; see Section~\ref{sec:limits} \\
+Threshold coefficient $k$ & 3                       & common choice for amplitude thresholds \\
+Excluded label            & 0 (unmarked)            & no reference state available \\
+Active labels             & 2--7                    & the gestures of the protocol \\
+Rest label                & 1                       & the resting state of the protocol \\
+Splits                    & 5, grouped by participant & no participant on both sides \\
+Scored units              & \sonuc{kisi.n} participants & one score per held-out participant \\
+Bootstrap / permutation seed & 2026                 & reproducible interval and $p$ value \\
+Python                    & [KONTROL]               & reported for reproducibility \\
+NumPy, pandas, scikit-learn & [KONTROL]             & reported for reproducibility \\
+Hardware, runtime of one pass & [KONTROL]           & reported for reproducibility \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The code that produces every number in this work is openly available at
+\url{https://github.com/3rcayan-prog/EEM4011-EMG-Projesi}.
