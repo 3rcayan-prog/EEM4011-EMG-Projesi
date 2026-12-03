@@ -63,24 +63,29 @@ handedness are not distributed with the dataset.
 
 \begin{table}[t]
 \centering
-\caption{Notation.}
+\caption{Notation used throughout this work.}
 \label{tab:notation}
-\begin{tabularx}{\linewidth}{lXc}
+\setlength{\tabcolsep}{9pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{llc}
 \toprule
 Symbol & Meaning & Unit \\
 \midrule
-$x_c[n]$      & raw sample of channel $c$ at index $n$ & a.u. \\
-$C$           & number of channels, $C=8$              & --- \\
-$W$           & moving-window length                   & samples \\
-$e[n]$        & channel-averaged RMS envelope          & a.u. \\
-$\tau$        & decision threshold on $e[n]$           & a.u. \\
-$k$           & threshold coefficient                  & --- \\
-$\mu_r$       & mean of $e[n]$ over resting samples    & a.u. \\
-$\sigma_r$    & standard deviation of $e[n]$ over resting samples & a.u. \\
-$\mathcal{S}$ & set of training participants           & --- \\
-$\hat{y}[n]$  & decision, $1$ active and $0$ rest      & --- \\
+$x_c[n]$      & Raw sample of channel $c$ at index $n$            & a.u. \\
+$C$           & Number of channels, $C = 8$                       & -- \\
+$W$           & Moving-window length                              & samples \\
+$e[n]$        & Channel-averaged RMS envelope                     & a.u. \\
+$\tau$        & Decision threshold on $e[n]$                      & a.u. \\
+$k$           & Threshold coefficient                             & -- \\
+$\mu_r$       & Mean of $e[n]$ over resting samples               & a.u. \\
+$\sigma_r$    & Standard deviation of $e[n]$ over resting samples & a.u. \\
+$\mathcal{S}$ & Set of training participants                      & -- \\
+$\hat{y}[n]$  & Decision, $1$ active and $0$ rest                 & -- \\
 \bottomrule
-\end{tabularx}
+\end{tabular}
+
+\vspace{2pt}
+{\footnotesize a.u.: arbitrary units; -- : dimensionless.}
 \end{table}
 
 \subsection{Baseline, reference predictor and proposed method}
@@ -179,17 +184,19 @@ reference predictor is therefore reported next to every result.
 \centering
 \caption{Settings used in this work.}
 \label{tab:params}
-\begin{tabularx}{\linewidth}{llX}
+\setlength{\tabcolsep}{9pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{ll>{\raggedright\arraybackslash}X}
 \toprule
 Setting & Value & Reason \\
 \midrule
-Channels $C$              & 8                    & all sensors of the bracelet \\
-Window $W$                & 200 samples (200 ms) & spans several bursts at the file rate \\
-Window alignment          & centred              & as implemented \\
-Threshold coefficient $k$ & 3                    & common choice for amplitude thresholds \\
-Rest label                & 1                    & resting state of the protocol \\
-Active labels             & 2--7                 & gestures of the protocol \\
-Excluded label            & 0 (unmarked)         & no reference state available \\
+Channels $C$              & 8                    & All sensors of the bracelet \\
+Window $W$                & 200 samples (200 ms) & Spans several bursts at the file rate \\
+Window alignment          & centred              & As implemented \\
+Threshold coefficient $k$ & 3                    & Common choice for amplitude thresholds \\
+Rest label                & 1                    & Resting state of the protocol \\
+Active labels             & 2--7                 & Gestures of the protocol \\
+Excluded label            & 0 (unmarked)         & No reference state available \\
 Primary protocol          & \texttt{GroupKFold}  & \sonuc{kat.n} folds; no participant on both sides \\
 Preliminary split         & \texttt{GroupShuffleSplit} & \sonuc{veri.egitimkisi}/\sonuc{veri.testkisi} participants; grouping check \\
 \bottomrule
@@ -197,4 +204,6 @@ Preliminary split         & \texttt{GroupShuffleSplit} & \sonuc{veri.egitimkisi}
 \end{table}
 
 The code that produces every number in this work is openly available at
-\url{https://github.com/3rcayan-prog/EEM4011-EMG-Projesi}.
+\begin{center}
+\url{https://github.com/3rcayan-prog/EEM4011-EMG-Projesi}
+\end{center}
