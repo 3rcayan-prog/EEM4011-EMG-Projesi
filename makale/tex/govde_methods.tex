@@ -65,7 +65,7 @@ handedness are not distributed with the dataset.
 \centering
 \caption{Notation.}
 \label{tab:notation}
-\begin{tabular}{llc}
+\begin{tabularx}{\linewidth}{lXc}
 \toprule
 Symbol & Meaning & Unit \\
 \midrule
@@ -80,7 +80,7 @@ $\sigma_r$    & standard deviation of $e[n]$ over resting samples & a.u. \\
 $\mathcal{S}$ & set of training participants           & --- \\
 $\hat{y}[n]$  & decision, $1$ active and $0$ rest      & --- \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{table}
 
 \subsection{Baseline, reference predictor and proposed method}
@@ -157,10 +157,10 @@ results are reported as the mean and the standard deviation across the
 that the values match the released code.
 
 \paragraph{Preliminary split}
-Before the cross-validation was run, a single grouped split
-(\texttt{GroupShuffleSplit}) was used as a check that no participant appeared on
-both sides: \sonuc{veri.egitimkisi} participants were assigned to training and
-\sonuc{veri.testkisi} to testing. This split is reported in
+Before the cross-validation was run, a single grouped split was used as a
+check that no participant appeared on both sides. Of the \sonuc{veri.kisi}
+participants, \sonuc{veri.egitimkisi} were assigned to training and
+\sonuc{veri.testkisi} to testing with \texttt{GroupShuffleSplit}. This split is reported in
 Section~\ref{sec:results} as a preliminary observation and is not part of the
 cross-validated result.
 
@@ -179,21 +179,21 @@ reference predictor is therefore reported next to every result.
 \centering
 \caption{Settings used in this work.}
 \label{tab:params}
-\begin{tabular}{lll}
+\begin{tabularx}{\linewidth}{llX}
 \toprule
 Setting & Value & Reason \\
 \midrule
-Channels $C$              & 8                        & all sensors of the bracelet \\
-Window $W$                & 200 samples (200 ms)     & spans several bursts at the file rate \\
-Window alignment          & centred                  & as implemented \\
-Threshold coefficient $k$ & 3                        & common choice for amplitude thresholds \\
-Rest label                & 1                        & resting state of the protocol \\
-Active labels             & 2--7                     & gestures of the protocol \\
-Excluded label            & 0 (unmarked)             & no reference state available \\
-Primary protocol          & \texttt{GroupKFold}, \sonuc{kat.n} folds & no participant on both sides \\
-Preliminary split         & \texttt{GroupShuffleSplit}, \sonuc{veri.egitimkisi}/\sonuc{veri.testkisi} participants & grouping check \\
+Channels $C$              & 8                    & all sensors of the bracelet \\
+Window $W$                & 200 samples (200 ms) & spans several bursts at the file rate \\
+Window alignment          & centred              & as implemented \\
+Threshold coefficient $k$ & 3                    & common choice for amplitude thresholds \\
+Rest label                & 1                    & resting state of the protocol \\
+Active labels             & 2--7                 & gestures of the protocol \\
+Excluded label            & 0 (unmarked)         & no reference state available \\
+Primary protocol          & \texttt{GroupKFold}  & \sonuc{kat.n} folds; no participant on both sides \\
+Preliminary split         & \texttt{GroupShuffleSplit} & \sonuc{veri.egitimkisi}/\sonuc{veri.testkisi} participants; grouping check \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{table}
 
 The code that produces every number in this work is openly available at
