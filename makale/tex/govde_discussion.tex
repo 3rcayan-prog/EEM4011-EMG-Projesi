@@ -1,0 +1,88 @@
+%% ===========================================================================
+%% 4 DISCUSSION + LIMITATIONS  (HAFTA 4-B)
+%% main.tex icindeki \section{Discussion} ve \section{Limitations} bloklarinin YERINE konur.
+%% Yorumlanan her sayi Results bolumundeki ayni makrodan gelir; yeni sayi girilmemistir.
+%% ===========================================================================
+\section{Discussion}
+\label{sec:discussion}
+
+Averaging the eight channels before thresholding accounts for almost the whole
+difference between the two rules, since the two differ in nothing else: the
+threshold is formed the same way, from the same resting samples, and applied
+with the same comparison. The bracelet is worn without anatomical alignment, so
+a given channel may sit over a muscle that a particular gesture does not
+recruit; a single channel then stays near its resting level while the hand is
+active, which produces false negatives. The average over the eight channels
+rises whenever activity appears under any sensor, and this is consistent with
+the counts of Table~\ref{tab:counts}, where false negatives outnumbered false
+positives by more than two orders of magnitude even for the proposed rule.
+
+The baseline is not merely noisier than the proposed rule but less useful than
+making no measurement at all: at $\sonuc{base.ort} \pm \sonuc{base.ss}$ it fell
+below the reference predictor's $\sonuc{dummy.ort} \pm \sonuc{dummy.ss}$ on
+every fold. A rule that scores below a constant answer has not demonstrated
+that it carries information about the resting state, and reporting the
+single-channel threshold alone, without that reference, would have given a
+misleading impression of what the simplest approach achieves on this dataset.
+This is the reason the reference predictor is reported beside every result
+rather than only in passing.
+
+The proposed rule is cheap in the sense that matters for an embedded
+implementation: no model is fitted, the only quantity transferred from the
+training participants is one scalar, and the per-sample cost is that of a
+moving average over $W$ samples. Its practical value, however, is limited by
+what was measured. The evaluation establishes that active and resting samples
+can be separated across unseen participants on this dataset; it does not
+establish how quickly a transition is detected, which is the quantity a
+prosthesis controller is specified against. The window used here is centred,
+so each decision draws on samples that follow it in time, and a causal
+implementation would have to be evaluated separately. For the same reason the
+present results should be read as evidence about sample-wise separability and
+not as evidence about latency.
+
+\section{Limitations}
+\label{sec:limits}
+
+\begin{itemize}
+  \item \textbf{Data.} One public dataset, one bracelet and one recording
+  protocol, with no reported age, sex or handedness and no participants with
+  limb loss. \emph{Next step:} repeat the comparison on a second open sEMG
+  dataset recorded with different hardware.
+
+  \item \textbf{Protocol.} Scores were aggregated over \sonuc{kat.n} folds, so
+  no paired statistical test could be applied: with five paired values the
+  smallest attainable $p$ value is above the conventional threshold.
+  \emph{Next step:} produce one score per held-out participant and report a
+  paired difference with an interval.
+
+  \item \textbf{Metric.} The $F_1$ score of the active class was used alone,
+  and the scored set is dominated by that class, as the reference predictor's
+  \sonuc{dummy.ort} shows. \emph{Next step:} report specificity, balanced
+  accuracy and the Matthews correlation coefficient on the same folds.
+
+  \item \textbf{Excluded samples.} The unmarked samples, which are
+  \sonuc{veri.disarida}\% of the recordings, were removed from scoring. These
+  are the transitions and pauses, that is, precisely the regions in which an
+  onset occurs. \emph{Next step:} define a reference onset from the label
+  transitions and score those regions explicitly.
+
+  \item \textbf{Method.} No digital filtering, amplitude normalisation or
+  peak-picking stage was applied, so the comparison isolates channel averaging
+  and says nothing about those stages. \emph{Next step:} add each stage in turn
+  and measure its effect under the same protocol.
+
+  \item \textbf{Causality.} The moving window is centred, so a decision at
+  index $n$ uses samples after $n$. \emph{Next step:} repeat the analysis with
+  a trailing window and report the change.
+
+  \item \textbf{Sampling rate.} Samples are stamped at one-millisecond
+  intervals, but the native sampling rate of the bracelet is not reported in
+  the dataset description, so the effective bandwidth behind the envelope is
+  unknown. \emph{Next step:} confirm the acquisition rate from the device
+  specification and state it.
+
+  \item \textbf{Comparison.} No published activation detector was re-run under
+  this protocol, so the proposed rule is compared only against a baseline of
+  our own construction. \emph{Next step:} re-run one published, openly
+  implemented detector on the same folds.
+\end{itemize}
