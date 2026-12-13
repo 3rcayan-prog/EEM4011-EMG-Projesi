@@ -1,0 +1,123 @@
+%% ===========================================================================
+%% 3 RESULTS  (HAFTA 3-B)
+%% govde.tex icindeki \section{Results} blogunun YERINE konur.
+%% Metinde elle yazilmis sonuc sayisi YOKTUR; hepsi \sonuc{} makrosundan gelir.
+%% ===========================================================================
+\section{Results}
+\label{sec:results}
+
+\subsection{Cross-validated comparison}
+
+\emph{The channel-averaged envelope threshold scored higher than the
+single-channel threshold on every fold.} Across the \sonuc{kat.n} subject-wise
+folds the proposed rule reached a sample-wise $F_1$ of
+$\sonuc{yeni.ort} \pm \sonuc{yeni.ss}$, against
+$\sonuc{base.ort} \pm \sonuc{base.ss}$ for the single-channel baseline and
+$\sonuc{dummy.ort} \pm \sonuc{dummy.ss}$ for the reference predictor that
+answers ``active'' for every scored sample (mean $\pm$ standard deviation,
+$n = \sonuc{kat.n}$ folds; Table~\ref{tab:folds}). Fold-level values of the
+proposed rule ranged from \sonuc{yeni.min} to \sonuc{yeni.max}, and those of
+the baseline from \sonuc{base.min} to \sonuc{base.max}.
+
+\begin{table}[t]
+\centering
+\caption{Sample-wise $F_1$ score of the active class on held-out participants,
+by fold. Thresholds were estimated on the training participants of the same
+fold.}
+\label{tab:folds}
+\setlength{\tabcolsep}{9pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{lccc}
+\toprule
+Fold & Single-channel baseline & Reference predictor & Proposed method \\
+\midrule
+1 & \sonuc{k1.base} & \sonuc{k1.dummy} & \sonuc{k1.yeni} \\
+2 & \sonuc{k2.base} & \sonuc{k2.dummy} & \sonuc{k2.yeni} \\
+3 & \sonuc{k3.base} & \sonuc{k3.dummy} & \sonuc{k3.yeni} \\
+4 & \sonuc{k4.base} & \sonuc{k4.dummy} & \sonuc{k4.yeni} \\
+5 & \sonuc{k5.base} & \sonuc{k5.dummy} & \sonuc{k5.yeni} \\
+\midrule
+Mean $\pm$ SD & $\sonuc{base.ort} \pm \sonuc{base.ss}$
+              & $\sonuc{dummy.ort} \pm \sonuc{dummy.ss}$
+              & $\sonuc{yeni.ort} \pm \sonuc{yeni.ss}$ \\
+\bottomrule
+\end{tabular}
+
+\vspace{2pt}
+{\footnotesize $n = \sonuc{kat.n}$ folds over \sonuc{veri.kisi} participants;
+standard deviation uses the population convention.}
+\end{table}
+
+The reference predictor reached \sonuc{dummy.ort}, which is a direct
+consequence of the class balance of the scored set reported in
+Section~\ref{sec:data}: the active state is the majority once the unmarked
+samples are removed. The baseline fell below that value on every fold, so a
+single rectified channel with the same threshold rule carries less information
+about the resting state than answering ``active'' throughout.
+
+\subsection{Preliminary split}
+
+\emph{The single grouped split gave the same ordering as the cross-validation.}
+With \sonuc{veri.egitimkisi} participants in training and
+\sonuc{veri.testkisi} held out, the proposed rule reached $F_1 =
+\sonuc{tek.yeni}$, the baseline \sonuc{tek.base} and the reference predictor
+\sonuc{tek.dummy}. The counts behind the proposed rule on that split were
+\sonuc{tek.tp} true positives, \sonuc{tek.fp} false positives and
+\sonuc{tek.fn} false negatives (Table~\ref{tab:counts}). False negatives
+outnumbered false positives by more than two orders of magnitude, so on this
+split the rule missed active samples far more often than it marked resting
+samples as active.
+
+\begin{table}[t]
+\centering
+\caption{Decision counts of the proposed method on the preliminary grouped
+split. A positive is a sample decided to be active.}
+\label{tab:counts}
+\setlength{\tabcolsep}{9pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{lc}
+\toprule
+Quantity & Count \\
+\midrule
+True positives  & \sonuc{tek.tp} \\
+False positives & \sonuc{tek.fp} \\
+False negatives & \sonuc{tek.fn} \\
+\bottomrule
+\end{tabular}
+
+\vspace{2pt}
+{\footnotesize \sonuc{veri.egitimkisi} training and \sonuc{veri.testkisi}
+held-out participants; samples labelled 0 excluded.}
+\end{table}
+
+\subsection{Signal and threshold}
+
+Figure~\ref{fig:envelope} shows the channel-averaged envelope of one held-out
+participant together with the threshold carried over from the training
+participants, and the reference labels of the same recording on the lower axis.
+The envelope rises during the labelled gestures and returns towards the resting
+level between them, and the threshold line separates the two regimes for most
+of the recording.
+
+%% ŞEKİL 2 — KENDİ ÇİZİM KODUNUZDAN ÜRETİLECEK (Figure_2.pdf)
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.9\linewidth]{Figure_2.pdf}
+  \caption{Channel-averaged root-mean-square envelope of one held-out
+  participant (upper axis) with the threshold estimated on the training
+  participants shown as a dashed line, and the reference labels of the same
+  recording (lower axis). Time is in seconds.}
+  \label{fig:envelope}
+\end{figure}
+
+Figure~\ref{fig:folds} shows the fold-level scores of the three rules.
+
+%% ŞEKİL 3 — KENDİ ÇİZİM KODUNUZDAN ÜRETİLECEK (Figure_3.pdf)
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.75\linewidth]{Figure_3.pdf}
+  \caption{Sample-wise $F_1$ score of the three rules on each of the
+  \sonuc{kat.n} subject-wise folds. Each line joins the scores obtained on one
+  fold.}
+  \label{fig:folds}
+\end{figure}

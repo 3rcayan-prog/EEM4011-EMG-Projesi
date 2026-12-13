@@ -30,6 +30,11 @@ for on, ad in sut.items():
     S[on + '.min'] = f3(min(v))
     S[on + '.max'] = f3(max(v))
 
+# Kat basina satir makrolari: Tablo 3'teki her hucre buradan gelir
+for i, r in enumerate(satir, start=1):
+    for on, ad in sut.items():
+        S[f'k{i}.{on}'] = f3(float(r[ad]))
+
 S.update({r['anahtar']: r['deger'] for r in csv.DictReader(open('veri_ozeti.csv', encoding='utf-8-sig'))})
 with open('sonuclar.tex', 'w', encoding='utf-8') as f:
     f.write('% OTOMATIK URETILDI (sonuc_uret.py) -- elle degistirmeyiniz; sonuclar.csv degisince yeniden uretiniz.\n')
