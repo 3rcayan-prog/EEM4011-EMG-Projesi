@@ -12,20 +12,36 @@ estimated on other participants is applied to that envelope. No digital
 filtering, amplitude normalisation or peak-picking stage is used: the detector
 operates on the raw channels as distributed.
 
-%% ŞEKİL 1 -- İŞLEM ZİNCİRİ BLOK DİYAGRAMI
-%% Diyagramı iskeletteki TikZ örneğinden SİZ uyarlayacaksınız; aşağıdaki \fbox yer tutucudur.
-%% Zincir: raw 8 channels -> squared moving average (W) -> sqrt -> mean over channels
-%%         -> compare with tau (estimated on training participants only) -> active / rest
 \begin{figure}[t]
   \centering
-  \fbox{\parbox[c][38mm][c]{0.92\linewidth}{\centering\footnotesize
-    [Figure 1 -- block diagram of the processing chain.\\[2pt]
-    Raw eight channels $\rightarrow$ squared moving average over $W$ samples
-    $\rightarrow$ square root $\rightarrow$ mean over channels $\rightarrow$
-    comparison with $\tau$ $\rightarrow$ active / rest.]}}
+  \begin{tikzpicture}[
+    node distance = 6mm and 5mm,
+    blok/.style   = {draw, rounded corners=2pt, align=center, inner sep=4pt,
+                     font=\footnotesize, text width=21mm, minimum height=11mm},
+    veri/.style   = {draw, align=center, inner sep=4pt, font=\footnotesize,
+                     text width=23mm, minimum height=9mm},
+    ok/.style     = {-latex, thick}
+  ]
+    \node[veri] (raw)                      {Raw channels\\$x_1[n]\dots x_C[n]$};
+    \node[blok, right=of raw]  (rms)       {Moving RMS\\per channel\\($W$ samples)};
+    \node[blok, right=of rms]  (avg)       {Mean over\\the $C$ channels\\$e[n]$};
+    \node[blok, right=of avg]  (cmp)       {Compare\\$e[n] > \tau$};
+    \node[veri, right=of cmp]  (out)       {Decision\\$\hat{y}[n]$};
+    \node[blok, below=10mm of avg] (train) {Resting samples\\of training\\participants};
+    \node[blok, right=of train] (thr)      {$\tau = \mu_r + k\,\sigma_r$};
+
+    \draw[ok] (raw)   -- (rms);
+    \draw[ok] (rms)   -- (avg);
+    \draw[ok] (avg)   -- (cmp);
+    \draw[ok] (cmp)   -- (out);
+    \draw[ok] (train) -- (thr);
+    \draw[ok] (thr)   -- (cmp);
+    \draw[ok] (avg)   -- (train);
+  \end{tikzpicture}
   \caption{Processing chain. The eight raw channels are combined into one
-  root-mean-square envelope, which is compared with a threshold estimated only
-  from the resting samples of the training participants.}
+  root-mean-square envelope $e[n]$, which is compared with a threshold $\tau$
+  estimated only from the resting samples of the training participants. The
+  diagram shows every stage present in the released code and no other.}
   \label{fig:chain}
 \end{figure}
 
@@ -168,6 +184,35 @@ participants, \sonuc{veri.egitimkisi} were assigned to training and
 \sonuc{veri.testkisi} to testing with \texttt{GroupShuffleSplit}. This split is reported in
 Section~\ref{sec:results} as a preliminary observation and is not part of the
 cross-validated result.
+
+Algorithm~\ref{alg:detect} states the procedure as implemented.
+
+\begin{algorithm}[t]
+\caption{Rest/activity detection with a training-free envelope threshold.}
+\label{alg:detect}
+\begin{algorithmic}[1]
+\Require Raw channels $x_c[n]$, labels, participant identifiers; window $W$;
+         coefficient $k$
+\Ensure  Decision $\hat{y}[n]$ for every scored sample
+\For{$c \gets 1$ \textbf{to} $C$}
+  \State $r_c[n] \gets$ root mean square of $x_c$ over the $W$ samples centred on $n$
+\EndFor
+\State $e[n] \gets \frac{1}{C}\sum_{c=1}^{C} r_c[n]$
+\For{each split $(\mathcal{S},\mathcal{T})$ grouped by participant}
+  \State $R \gets \{\, e[n] : \mathrm{label}[n] = 1 \text{ and participant} \in \mathcal{S} \,\}$
+  \State $\tau \gets \mathrm{mean}(R) + k \cdot \mathrm{std}(R)$
+  \For{each participant in $\mathcal{T}$}
+    \State discard every sample with $\mathrm{label}[n] = 0$
+    \For{each remaining sample $n$}
+      \If{$e[n] > \tau$} \State $\hat{y}[n] \gets 1$
+      \Else \State $\hat{y}[n] \gets 0$
+      \EndIf
+    \EndFor
+    \State evaluate $F_1$ against $\mathrm{label}[n] \in \{2,\dots,7\}$
+  \EndFor
+\EndFor
+\end{algorithmic}
+\end{algorithm}
 
 \paragraph{Metric}
 Scores are reported as the sample-wise $F_1$ score of the active class,
