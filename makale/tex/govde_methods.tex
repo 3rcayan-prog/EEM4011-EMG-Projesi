@@ -20,7 +20,7 @@ operates on the raw channels as distributed.
                      font=\footnotesize, text width=21mm, minimum height=11mm},
     veri/.style   = {draw, align=center, inner sep=4pt, font=\footnotesize,
                      text width=23mm, minimum height=9mm},
-    ok/.style     = {-latex, thick}
+    ok/.style     = {-{Latex[length=1.6mm,width=1.2mm]}, thick}
   ]
     \node[veri] (raw)                      {Raw channels\\$x_1[n]\dots x_C[n]$};
     \node[blok, right=of raw]  (rms)       {Moving RMS\\per channel\\($W$ samples)};
@@ -181,8 +181,8 @@ that the values match the released code.
 Before the cross-validation was run, a single grouped split was used as a
 check that no participant appeared on both sides. Of the \sonuc{veri.kisi}
 participants, \sonuc{veri.egitimkisi} were assigned to training and
-\sonuc{veri.testkisi} to testing with \texttt{GroupShuffleSplit}. This split is reported in
-Section~\ref{sec:results} as a preliminary observation and is not part of the
+\sonuc{veri.testkisi} to testing. This split is reported in
+Section~\ref{sec:results} as a preliminary observation; it is not part of the
 cross-validated result.
 
 Algorithm~\ref{alg:detect} states the procedure as implemented.

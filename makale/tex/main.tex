@@ -1,7 +1,8 @@
 %% ===========================================================================
 %% EEM4011 -- Biomedical Signal Processing and Control (Elsevier, elsarticle)
 %% Overleaf: New project -> Upload project; derleyici pdfLaTeX.
-%% Dosyalar: main.tex | govde_methods.tex | ortak_baslik.tex | sonuclar.tex | refs.bib
+%% Dosyalar: main.tex | govde_methods.tex | govde_results.tex | govde_discussion.tex
+%%           | sonuclar.tex | sekiller/Figure_2.pdf | sekiller/Figure_3.pdf
 %% sonuclar.tex'i ELLE DUZENLEMEYIN: sonuclar.csv + veri_ozeti.csv -> sonuc_uret.py uretir.
 %% ===========================================================================
 \documentclass[preprint,12pt]{elsarticle}
@@ -16,7 +17,7 @@
 \usepackage{algorithm}
 \usepackage{algpseudocode}
 \usepackage{tikz}
-\usetikzlibrary{positioning}
+\usetikzlibrary{positioning,arrows.meta}
 \usepackage{url}
 
 %% --- Sonuc makrolari: \sonuc{anahtar}. Deger yoksa PDF'te kalin "??anahtar" cikar. ---
@@ -40,7 +41,8 @@
 \cortext[cor1]{Corresponding author}
 \affiliation[aff1]{organization={[BOLUM]},
                    institution={[KURUM]},
-                   city={[SEHIR]}, country={[ULKE]}}
+                   city={[SEHIR]},
+                   country={[ULKE]}}
 
 \begin{abstract}
 [ABSTRACT -- Step 6. En cok 250 kelime, tek paragraf, atif yok.]

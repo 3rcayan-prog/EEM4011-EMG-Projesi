@@ -25,11 +25,11 @@ the baseline from \sonuc{base.min} to \sonuc{base.max}.
 by fold. Thresholds were estimated on the training participants of the same
 fold.}
 \label{tab:folds}
-\setlength{\tabcolsep}{9pt}
+\setlength{\tabcolsep}{6pt}
 \renewcommand{\arraystretch}{1.15}
 \begin{tabular}{lccc}
 \toprule
-Fold & Single-channel baseline & Reference predictor & Proposed method \\
+Fold & Baseline & Reference & Proposed \\
 \midrule
 1 & \sonuc{k1.base} & \sonuc{k1.dummy} & \sonuc{k1.yeni} \\
 2 & \sonuc{k2.base} & \sonuc{k2.dummy} & \sonuc{k2.yeni} \\
@@ -44,8 +44,11 @@ Mean $\pm$ SD & $\sonuc{base.ort} \pm \sonuc{base.ss}$
 \end{tabular}
 
 \vspace{2pt}
-{\footnotesize $n = \sonuc{kat.n}$ folds over \sonuc{veri.kisi} participants;
-standard deviation uses the population convention.}
+{\footnotesize Baseline: single-channel amplitude threshold. Reference: the
+predictor that answers ``active'' for every scored sample. Proposed: threshold
+on the channel-averaged envelope. $n = \sonuc{kat.n}$ folds over
+\sonuc{veri.kisi} participants; standard deviation uses the population
+convention.}
 \end{table}
 
 The reference predictor reached \sonuc{dummy.ort}, which is a direct
