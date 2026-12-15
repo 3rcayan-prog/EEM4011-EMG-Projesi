@@ -1,0 +1,23 @@
+# Hocanin Hafta 4 guvenlik notu: bu dosyalar asla commit edilmez
+.env
+.env.*
+kaggle.json
+*.pem
+*.key
+*credentials*
+*secret*
+
+# LaTeX ara ciktilari
+*.aux
+*.log
+*.out
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.synctex.gz
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
