@@ -32,3 +32,11 @@ ve makale. Aynı gün yazılan ilk sürüm eksik ve kısmen yanlıştı; bu dosy
 - "Gecikme ölçülmedi", "tek veri seti", "işaretsiz bölge puanlanmadı" cümleleri yeni sonuçlara göre güncellendi. UCI etiketleri kasılmadan ortanca 800 ms sonra başladığı için gecikme yalnız ikinci veri setinde ölçüldü.
 - Discussion'daki "kısa bir dinlenme kaydı çözüm olabilir" önerisi ikinci veri setinde doğrulanmadı; kaldırıldı.
 - Başlık, özet, Conclusion, highlights ve kaynakça (25 kaynak) güncellendi.
+
+## 4. çalıştırma: son denetim (24.12.2026)
+
+- 26 kaynağın tamamı kayıtlarla karşılaştırıldı (23'ü Crossref, 3'ü DataCite): başlık, yazar, yıl, cilt, sayfa uyuşuyor; Crossref'tekilerin hiçbirinde geri çekme ya da düzeltme bildirimi yok.
+- Atıf cümleleri kaynakların özeti ya da tam metniyle karşılaştırıldı; uyuşmayan çıkmadı.
+- Makaledeki 394 değer kişi ve kat bazlı CSV'lerden yeniden hesaplandı; hata yok. Ön bölme ve sınıf sayıları ham veriden yeniden üretildi.
+- Eklendi: ReactEMG (10.48550/arXiv.2506.19815). Aynı veri setinde kalibrasyonsuz çalışan öğrenilmiş bir model; yenilik cümlesi buna göre daraltıldı.
+- Düzeltildi: şema açıklaması, örnekleme aralığı ifadesi, dinlenme açıklamasının kesinliği.

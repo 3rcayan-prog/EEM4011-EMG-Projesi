@@ -132,10 +132,11 @@ methods, under subject-wise five-fold cross-validation \cite{Chen2026}. We add a
 narrower and simpler case: sample-wise separation of rest and activity by a rule
 that fits no model and takes nothing but one scalar from other people. For gesture
 recognition, Eddy et al.\ showed that networks trained on 306 people work for 306
-others without calibration \cite{Eddy2024}. Whether the much simpler step of finding
-activity also needs no calibration, how many people are needed to set its threshold,
-and what a short calibration would add, has to our knowledge not been measured for
-this kind of armband.
+others without calibration \cite{Eddy2024}, and Wang et al.\ trained a network that labels
+every time step of new users as a gesture or as rest \cite{ReactEMG2025}. Both are learned
+models. For a plain amplitude threshold we found no study that measures how well it
+transfers between people and datasets, how many people are needed to set it, or what a
+short calibration would add.
 
 We use two public datasets recorded with the same model of armband in different
 laboratories: \sonuc{veri.kayit} recordings from \sonuc{veri.kisi} participants

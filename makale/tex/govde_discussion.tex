@@ -40,13 +40,15 @@ The second dataset gives the main practical result. A threshold learned from
 and learning it again from 306 people of the new dataset added almost nothing
 (\sonuc{e.t1.mutlak} in balanced accuracy).
 More surprising is that the wearer's own rest was a worse source than the rest of others. The
-resting recordings offer an explanation. A person asked to relax for five seconds is quieter
-than the same person between two gestures, so a threshold fitted to that quiet rest sits too
-low, whereas a pool of people already contains part of the variation met in use. This
+resting recordings offer an explanation. A person asked to relax for five seconds was usually
+quieter than the same person between two gestures, so a threshold fitted to that quiet rest
+tends to sit too low, whereas a pool of people may already contain part of the variation met
+in use. This
 concerns a calibration made of rest alone; one that includes movement may do better and
-was not tested. Among the published studies on this armband, networks trained on many people
-reached the same conclusion for naming gestures \cite{Eddy2024}. Here it holds for the
-simpler step of finding activity, and with about ten people.
+was not tested. Networks trained on many wearers of this armband have been shown to work
+without calibration for naming gestures \cite{Eddy2024} and for labelling each time step
+\cite{ReactEMG2025}. Here a single number taken from about ten people was enough for the
+simpler step of finding activity. The two approaches were not compared directly.
 
 No calibration still has a price. In the first dataset the resting level of
 participant~\sonuc{kotu.kisi} lay above the shared threshold for more than half of the scored
