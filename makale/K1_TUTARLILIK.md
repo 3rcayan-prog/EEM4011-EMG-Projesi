@@ -16,5 +16,5 @@ ve makale. Aynı gün yazılan ilk sürüm eksik ve kısmen yanlıştı; bu dosy
 | 8 | Literatür tablosundaki çalışmalar makalede yoktu. | Düzeltildi: ilgili ikisi (Chang 2026, Wang 2026) kullanıldı; kalan dokuzu eşik tabanlı tespitle ilgili olmadığı için alınmadı. |
 | 9 | UCI veri seti kaynağında yazar sırası ve yıl yanlıştı. | Düzeltildi: Krilova ve ark., 2018. |
 | 10 | İddia tablosundaki tablo numaraları ve bir DOI eksik/yanlıştı. | Düzeltildi: kat sonuçları Tablo 4; DOI 10.1016/j.bspc.2025.108506. |
-| 11 | Yapay zekâ beyanı yalnız "LaTeX hatası düzeltme" diyordu; metni de yapay zekâ taslakladı. | Düzeltildi: gerçek kullanım yazıldı; hocanın cümlesi main.tex'te yorum olarak duruyor. |
+| 11 | Yapay zekâ beyanı yalnız LaTeX hatası düzeltmeyi anıyor; İngilizce metni de yapay zekâ taslakladı. | DEĞİŞTİRİLMEDİ: hocanın verdiği metin aynen kullanıldı, durum formda hocaya bildirildi. |
 | 12 | Üç sınıf sayısının toplamı 4.237.907, Colab toplamı 4.237.908. | DÜZELTİLMEDİ: Colab'de `value_counts(dropna=False)` gerekiyor. Genel toplam makalede geçmiyor. |
