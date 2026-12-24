@@ -43,9 +43,19 @@ Baseline F1 skoru, sadece 1. kanalın mutlak değerini alıp belirlediğimiz bir
 
 Eşik katsayısı eğitim kişilerinden seçildiğinde yumuşatılmış tek kanalın dengeli doğruluğu 0.950, önerilen kuralınki 0.979 olur. Kişi 30'da önerilen kuralın özgüllüğü 0.412'dir. Çalıştırmak için: `python makale/deney.py` (veriyi kendisi indirir). Bütün satırlar: `makale/deney_kat.csv`, `makale/deney_kisi.csv`, `makale/deney_istatistik.csv`.
 
+**İkinci Veri Seti (`makale/deney2.py`, EMG-EPN-612, 306 test kişisi)**
+
+| Eşiğin kaynağı (8 kanal RMS) | Dengeli doğruluk |
+| :--- | :--- |
+| UCI'den, hiç değiştirilmeden | 0.890 |
+| Aynı veri setinden 306 başka kişi | 0.892 |
+| Kişinin kendi 25 s dinlenmesi | 0.853 |
+
+Geriye bakan 200 ms pencerede ortanca başlangıç gecikmesi 125 ms. Veri: [Zenodo](https://doi.org/10.5281/zenodo.4421500), CC BY 4.0; depoya dahil değildir.
+
 ## Kapsam ve Sınırlılıklar
 * **Class 0 hariçtir:** Veri setinde hareket geçişlerindeki işaretsiz bölgeleri temsil eden `class 0` satırları F1 hesabından dışarıda bırakılmıştır (`class 1`: dinlenme, `class 2–7`: aktif hareket).
-* **Örnek bazlı aktif/dinlenme ayrımı:** Bu çalışmada hareketin başlangıç anı gecikmesi (onset) değil, her zaman örneği için aktif/dinlenme ikili ayrımı (F1 skoru) ölçülmüştür.
+* **Örnek bazlı aktif/dinlenme ayrımı:** Not defteri her zaman örneği için aktif/dinlenme ayrımını (F1 skoru) ölçer; başlangıç gecikmesi yalnız ikinci veri setinde ölçülmüştür.
 
 ## Jüri Şekilleri
 

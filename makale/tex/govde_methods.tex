@@ -48,8 +48,9 @@ operates on the raw channels as distributed.
 \subsection{Data}
 \label{sec:data}
 
-We used the public \emph{EMG Data for Gestures} set of the UCI Machine Learning
-Repository (DOI 10.24432/C5ZP5C, CC BY 4.0). The set contains
+The main dataset is the public \emph{EMG Data for Gestures} set of the UCI Machine Learning
+Repository (DOI 10.24432/C5ZP5C, CC BY 4.0); a second dataset is described in
+Section~\ref{sec:epn}. The set contains
 \sonuc{veri.kayit} recordings from \sonuc{veri.kisi} participants, acquired
 with a MYO Thalmic bracelet carrying eight sensors spaced around the forearm.
 Each participant performed two series of static hand gestures, each gesture
@@ -307,9 +308,55 @@ Preliminary split         & \texttt{GroupShuffleSplit} & \sonuc{veri.egitimkisi}
 \end{tabularx}
 \end{table}
 
+\subsection{Second dataset}
+\label{sec:epn}
+
+\paragraph{Recordings}
+EMG-EPN-612 \cite{EPN612} holds recordings of 612 people made with the same model of
+armband at its native 200~Hz. Each recording lasts about five seconds and contains one of
+five hand gestures, which starts and ends in the relaxed position, or a relaxed hand. The
+limits of muscle activity in each gesture recording were marked by hand
+\cite{Barona2020}. We take the samples inside these limits as active and all others as rest,
+so that no sample is left out. The distributors split the participants into two groups of
+306. We used the first group only to set thresholds and the second only for testing; for
+the second, labels are distributed for 150 recordings per participant, 25 of them at rest.
+The dataset gives the integer output of the armband, whereas the values of the first
+dataset are multiples of $10^{-5}$, so thresholds were converted by the factor $10^{5}$.
+
+\paragraph{Sources of the threshold}
+Each rule was run with thresholds from four sources: (i) the first dataset, using the
+resting samples of all \sonuc{veri.kisi} participants and $k = 3$, with nothing taken from the
+second; (ii) the resting recordings of the first group, with $k = 3$; (iii) the same with the
+coefficient chosen on the first group, from the values listed in
+Section~\ref{sec:extra}; and (iv) the wearer's own rest, that is, the first five resting
+recordings (25~s) of each test participant, with $k = 3$ or with a coefficient chosen for
+this kind of calibration on the first group. The five recordings used for calibration were
+left out of the scores of every rule. The window was 40 samples (200~ms). Because the band
+of the published detector exceeds what 200~Hz can carry, its band-pass filter was replaced
+by a 30~Hz high-pass filter of the same type, and its 25 consecutive samples by five
+(25~ms).
+
+\paragraph{Number of people}
+To see how many people a threshold needs, we drew 1 to 100 participants of the first group
+at random, 200 times for each number, set the threshold from their resting recordings alone
+with $k = 3$, and scored it on the second group.
+
+\paragraph{Onset delay}
+Delay was measured with trailing windows of 50 to 300~ms, so that no decision used a later
+sample. For each gesture recording we took the first sample above the threshold from
+100~ms before the marked start to the marked end. A recording already above the threshold
+at the beginning of that interval was counted separately and given no delay. False alarms
+are upward crossings per minute in the resting recordings. Delay was not measured on the
+first dataset, because its labels do not mark onsets: a 40-sample envelope had already risen
+to half of its later level \sonuc{e.kayma.med}~ms (interquartile range \sonuc{e.kayma.q1} to
+\sonuc{e.kayma.q3}) before the labels of \sonuc{e.kayma.n} gestures began.
+
+Per-participant differences are reported as in Section~\ref{sec:extra}, with Holm's
+correction over the eight comparisons made on this dataset.
+
 An AI assistant (Claude, Anthropic) was used to write the source code of
-Figure~\ref{fig:chain}, to write and run the script of the comparisons in
-Section~\ref{sec:extra}, and to adapt the scripts that tabulate the results and
+Figure~\ref{fig:chain}, to write and run the scripts of the comparisons in
+Sections~\ref{sec:extra} and~\ref{sec:epn}, and to adapt the scripts that tabulate the results and
 draw Figures~\ref{fig:envelope} and~\ref{fig:folds}. The code that produces
 every number in this work is openly available at
 \begin{center}

@@ -15,10 +15,11 @@ them across space, which may be why either step recovered most of the loss.
 Averaging has a second use. The eight sensors sit over different muscles, and a
 smoothed single channel gave a balanced accuracy anywhere from \sonuc{d.y3.BA.ort} to
 \sonuc{d.y7.BA.ort} depending on which channel was taken; the average avoids that
-choice. The size of its advantage should not be overstated. Against a smoothed first
-channel whose coefficient was chosen on the training participants, the difference in
+choice. In the first dataset the size of its advantage should not be overstated: against
+a smoothed first channel whose coefficient was chosen on the training participants, the difference in
 balanced accuracy was \sonuc{u.yum1.fark}, with an interval that starts at
-\sonuc{u.yum1.alt}.
+\sonuc{u.yum1.alt}. On the second dataset the same comparison gave a clearer
+\sonuc{e.t4.fark}.
 
 The published detector needs a careful reading. It was designed for a threshold set
 from the baseline of the same signal, and its 30--300~Hz band assumes a signal sampled
@@ -30,11 +31,29 @@ does not show that the energy operator is inferior on laboratory recordings, whe
 improved onset detection \cite{Solnik2010}. The published detector also smooths over a
 much shorter time than the 200-sample window, and that difference was not isolated.
 
-One participant shows the price of having no calibration. The resting level of
-participant~\sonuc{kotu.kisi} lay above the threshold learned from the others for more
-than half of the scored rest, while the $F_1$ score stayed at \sonuc{kotu.F1}. A device
-could look for such a wearer with a short resting recording, which is far less than a
-full calibration but is no longer calibration-free.
+On the second dataset, sampled at the native rate and with chosen coefficients, that
+detector came much closer, within \sonuc{e.t6.fark} of the proposed rule, which supports
+this reading.
+
+The second dataset gives the main practical result. A threshold learned from
+\sonuc{veri.kisi} people in one laboratory was used on \sonuc{e.n} people recorded in another,
+and learning it again from 306 people of the new dataset added almost nothing
+(\sonuc{e.t1.mutlak} in balanced accuracy).
+More surprising is that the wearer's own rest was a worse source than the rest of others. The
+resting recordings offer an explanation. A person asked to relax for five seconds is quieter
+than the same person between two gestures, so a threshold fitted to that quiet rest sits too
+low, whereas a pool of people already contains part of the variation met in use. This
+concerns a calibration made of rest alone; one that includes movement may do better and
+was not tested. Among the published studies on this armband, networks trained on many people
+reached the same conclusion for naming gestures \cite{Eddy2024}. Here it holds for the
+simpler step of finding activity, and with about ten people.
+
+No calibration still has a price. In the first dataset the resting level of
+participant~\sonuc{kotu.kisi} lay above the shared threshold for more than half of the scored
+rest, while the $F_1$ score stayed at \sonuc{kotu.F1}, and in the second the balanced
+accuracy was below 0.8 in \sonuc{e.uci.yum8.az80} of \sonuc{e.n} people. A resting calibration
+would not have been a safe remedy, since it helped only \sonuc{e.zayif.iyi} of these
+\sonuc{e.zayif.n} and left more people below that level overall.
 
 The baseline, at $\sonuc{base.ort} \pm \sonuc{base.ss}$, fell below the
 reference predictor's $\sonuc{dummy.ort} \pm \sonuc{dummy.ss}$ on every fold.
@@ -47,59 +66,54 @@ side by side.
 The proposed rule is cheap in the sense that matters for an embedded
 implementation: no model is fitted, the only quantity transferred from the
 training participants is one scalar, and the per-sample cost is that of a
-moving average over $W$ samples. Its practical value, however, is limited by
-what was measured. The evaluation establishes that active and resting samples
-can be separated for most unseen participants on this dataset; it does not
-establish how quickly a transition is detected, which is the quantity a
-prosthesis controller is specified against. A trailing window, which an online
-device would need, kept the sample-wise scores, but its delay was not measured.
-The present results should therefore be read as evidence about sample-wise separability and
-not as evidence about latency.
+moving average over $W$ samples. With a trailing window, which an online device
+needs, the median delay was \sonuc{e.gec.uci.g200.medyan}~ms. For a prosthesis the best
+delay of the whole controller has been estimated at about 100 to 125~ms
+\cite{Farrell2007}, so a 200~ms window would use up that budget by itself, and a window of
+100~ms or less would leave some of it, at the cost of more false alarms.
 
 \section{Limitations}
 \label{sec:limits}
 
 \begin{itemize}
-  \item \textbf{Data.} One public dataset, one bracelet and one recording
-  protocol, with no reported age, sex or handedness and no participants with
-  limb loss. \emph{Next step:} repeat the comparison on a second open sEMG
-  dataset recorded with different hardware.
+  \item \textbf{Data.} Two public datasets from two laboratories, but one model of
+  bracelet, hand gestures only, and no participants reported to have limb loss. The threshold is
+  expressed in the units of that bracelet. \emph{Next step:} repeat the transfer on
+  different hardware after calibrating the units.
 
-  \item \textbf{Protocol.} The per-participant differences are paired, but the
-  participants of one fold share a threshold and the folds share training data, so the
-  \sonuc{veri.kisi} values are not fully independent. The additional comparisons were
-  planned after the primary result was known. \emph{Next step:} repeat them on a
-  dataset that played no part in their design.
+  \item \textbf{Protocol.} In the first dataset the participants of one fold share a
+  threshold and the folds share training data, so the \sonuc{veri.kisi} values are not fully
+  independent. The additional comparisons were planned after the primary result was known,
+  and own calibration was given its chosen coefficient after a first run with $k = 3$; the
+  transfer test used the rule as it stood. \emph{Next step:} register the comparison in
+  advance on new recordings.
 
-  \item \textbf{Metric.} All scores are computed per sample, and neighbouring samples
-  are strongly dependent, so they do not say how many contractions were found or
-  missed. \emph{Next step:} score whole contractions beside single samples.
+  \item \textbf{Metric.} Except for the onset delay, scores are computed per sample, and
+  neighbouring samples are strongly dependent. \emph{Next step:} score whole contractions,
+  including their ends.
 
-  \item \textbf{Excluded samples.} The unmarked samples, which are
-  \sonuc{veri.disarida}\% of the recordings, were removed from scoring. These
-  are the transitions and pauses, that is, precisely the regions in which an
-  onset occurs. \emph{Next step:} define a reference onset from the label
-  transitions and score those regions explicitly.
+  \item \textbf{Excluded samples.} In the first dataset the unmarked samples,
+  \sonuc{veri.disarida}\% of the recordings, were not scored, and they contain the onsets. The
+  scores of the second dataset, where every sample counts, are lower for this reason among
+  others and are the better guide to use. \emph{Next step:} mark the onsets of the first
+  dataset by hand.
 
   \item \textbf{Method.} No digital filtering, amplitude normalisation or
   peak-picking stage was applied in the proposed rule, so the results say
   nothing about those stages. \emph{Next step:} add each stage in turn
   and measure its effect under the same protocol.
 
-  \item \textbf{Causality.} The window of the proposed rule is centred, so a decision at
-  index $n$ uses samples after $n$. A trailing window gave almost the same sample-wise
-  scores, but its delay at an onset was not measured. \emph{Next step:} measure that
-  delay from the label transitions.
+  \item \textbf{Causality.} The main window is centred. The trailing version that a device
+  would use scored \sonuc{e.t8.mutlak} lower in balanced accuracy on the second dataset.
+  \emph{Next step:} test the trailing rule online.
 
-  \item \textbf{Sampling rate.} The files are stamped at one-millisecond intervals, while
-  the bracelet is reported to sample at 200~Hz \cite{Pizzolato2017,Phinyomark2018} and
-  \sonuc{tekrar.yuzde}\% of the rows repeat the row before them. The sample counts
-  therefore overstate the amount of independent data. \emph{Next step:} repeat the
-  analysis on recordings that keep the native sampling instants.
+  \item \textbf{Sampling rate.} In the first dataset \sonuc{tekrar.yuzde}\% of the rows repeat
+  the row before them, so its sample counts overstate the amount of independent data. The
+  second dataset keeps the 200~Hz of the bracelet, which is still low for surface EMG.
+  \emph{Next step:} repeat the analysis on recordings sampled at 1~kHz or more.
 
-  \item \textbf{Comparison.} One published detector was re-implemented from its
-  description and run outside the conditions it was designed for, with a transferred
-  threshold and a low effective sampling rate. \emph{Next step:} compare the rules on
-  recordings sampled at 1~kHz or more, with thresholds from the wearer's own baseline as
-  well as from other people.
+  \item \textbf{Comparison.} One published detector was re-implemented from its description
+  and run outside the conditions it was designed for, and calibration was limited to
+  resting recordings. \emph{Next step:} compare with a calibration that includes
+  contractions.
 \end{itemize}

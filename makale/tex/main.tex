@@ -34,7 +34,7 @@
 \begin{document}
 \begin{frontmatter}
 
-\title{Rest and activity detection from bracelet surface EMG without per-user calibration: a subject-wise evaluation}
+\title{Rest and activity detection from bracelet surface EMG without per-user calibration: transfer of a threshold across people and datasets}
 
 %% Yazar sirasi: ogrenci, sonra danisman ve diger ogretim uyeleri (24.12.2026).
 %% ORCID'lerin denetim basamaklari dogrulandi. Kurum HERKES icin ayni yazildi;
@@ -55,31 +55,28 @@
                    country={T\"{u}rkiye}}
 
 \begin{abstract}
-\textbf{Background and Objective:} Threshold detectors that separate muscle
-activity from rest in surface electromyography are often set from each user's own
-baseline, a step that wearable devices would rather avoid. This study measures
-how a simple threshold performs when it is set only from other people's data.
-\textbf{Methods:} We used \sonuc{veri.kayit} public eight-channel armband
-recordings from \sonuc{veri.kisi} participants. A 200-sample moving
-root-mean-square envelope was averaged over the channels and compared with the
-mean plus three standard deviations of the training participants' resting samples.
-Under \sonuc{kat.n}-fold subject-wise cross-validation we compared it with an
-unsmoothed single channel, with smoothing or averaging alone, with a published
-onset detector, and with a constant ``active'' answer. Unmarked samples,
-\sonuc{veri.disarida}\% of the recordings, were not scored.
-\textbf{Results:} The sample-wise $F_1$ score was $\sonuc{yeni.ort} \pm
-\sonuc{yeni.ss}$ for the envelope threshold, $\sonuc{base.ort} \pm
-\sonuc{base.ss}$ for the unsmoothed channel and $\sonuc{dummy.ort} \pm
-\sonuc{dummy.ss}$ for the constant answer; balanced accuracy was
-\sonuc{d.yum8.BA.ort}, \sonuc{d.ham1.BA.ort} and \sonuc{d.hep_aktif.BA.ort}. With
-the threshold coefficient chosen on the training participants, smoothing alone
-reached a balanced accuracy of \sonuc{s.yum1.BA.ort}, averaging alone
-\sonuc{s.ham8.BA.ort}, and both together \sonuc{s.yum8.BA.ort}. In one
-participant most resting samples were read as active.
-\textbf{Conclusions:} A threshold set from other people separated activity from
-rest for most wearers of this device. Smoothing and averaging each gave most of
-the gain, and their combination a smaller further one. Detection latency was not
-measured.
+\textbf{Background and Objective:} Threshold detectors that separate muscle activity
+from rest in surface electromyography are usually set from each user's own baseline, a
+step that wearable devices would rather avoid. We test whether a threshold learned from
+other people can replace it.
+\textbf{Methods:} The channel-averaged 200~ms root-mean-square envelope of an
+eight-channel armband was compared with the mean plus three standard deviations of other
+participants' resting samples. The rule was evaluated by subject-wise cross-validation on
+\sonuc{veri.kisi} participants and then, with its threshold unchanged, on \sonuc{e.n}
+participants of a second public dataset, against single-channel and unsmoothed rules, a
+published onset detector and calibration to the wearer's own rest.
+\textbf{Results:} In cross-validation the balanced accuracy was
+\sonuc{d.yum8.BA.ort} ($F_1 = \sonuc{yeni.ort} \pm \sonuc{yeni.ss}$). On the second
+dataset the transferred threshold reached \sonuc{e.uci.yum8.BA.ort}, close to thresholds
+learned there from 306 people (\sonuc{e.diger_secimli.yum8.BA.ort}) and above calibration
+to 25~s of the wearer's own rest (\sonuc{e.kendi_secimli.yum8.BA.ort}; difference
+\sonuc{e.t2.fark}, 95\% interval \sonuc{e.t2.alt} to \sonuc{e.t2.ust}). Ten people were
+enough to set it. With a causal window the median onset delay was
+\sonuc{e.gec.uci.g200.medyan}~ms. Balanced accuracy was below 0.8 in
+\sonuc{e.uci.yum8.az80} of \sonuc{e.n} participants.
+\textbf{Conclusions:} For this armband, a threshold from a few other people carried over
+to new wearers and another laboratory and was better on average than a short resting
+calibration.
 \end{abstract}
 
 \begin{keyword}
@@ -132,14 +129,18 @@ and it has been used for fatigue classification from mechanomyography
 \cite{WangS2026}. For onset detection, Chen et al.\ recently trained an attention
 network for slow contractions and compared it with a fixed threshold, among other
 methods, under subject-wise five-fold cross-validation \cite{Chen2026}. We add a
-narrower and simpler case: sample-wise separation of rest and activity on a
-public armband dataset, by a rule that fits no model and takes nothing but one
-scalar from the training participants. We also ask how such a score should be
-read, because active samples outnumber resting ones in the scored set and a high
-$F_1$ score is then easy to obtain.
+narrower and simpler case: sample-wise separation of rest and activity by a rule
+that fits no model and takes nothing but one scalar from other people. For gesture
+recognition, Eddy et al.\ showed that networks trained on 306 people work for 306
+others without calibration \cite{Eddy2024}. Whether the much simpler step of finding
+activity also needs no calibration, how many people are needed to set its threshold,
+and what a short calibration would add, has to our knowledge not been measured for
+this kind of armband.
 
-We use \sonuc{veri.kayit} eight-channel recordings from \sonuc{veri.kisi}
-participants \cite{UCIEMG}. The moving root-mean-square envelope of each channel
+We use two public datasets recorded with the same model of armband in different
+laboratories: \sonuc{veri.kayit} recordings from \sonuc{veri.kisi} participants
+\cite{UCIEMG}, and a set of 612 participants in which the start and the end of muscle
+activity were marked by hand \cite{EPN612,Barona2020}. The moving root-mean-square envelope of each channel
 is averaged over the eight channels and compared with a threshold formed from the
 resting samples of the training participants. The contributions are:
 \begin{itemize}
@@ -151,9 +152,14 @@ resting samples of the training participants. The contributions are:
   \item a separation of the two processing steps, smoothing and channel
   averaging, and a test of a published onset detector \cite{Solnik2010} under the
   same transfer of the threshold between people;
+  \item a transfer test, in which the threshold of the first dataset is applied
+  unchanged to \sonuc{e.n} participants of the second and compared with thresholds
+  learned there from other people and from the wearer's own rest;
+  \item the number of people needed to set the threshold, and the delay with which a
+  causal version of the rule finds an onset;
   \item openly available code and result files behind every reported value.
 \end{itemize}
-The detector itself is standard, and detection latency is not measured.
+The detector itself is standard; what is new is what is measured about it.
 Table~\ref{tab:lit} places the work beside related studies.
 Section~\ref{sec:methods} describes the data and the protocol,
 Section~\ref{sec:results} reports the results, and
@@ -187,7 +193,8 @@ Gesture class, 8 subjects \\
 Wang et al.\ \cite{WangS2026} & Random forest on mechanomyography & Other
 subjects (leave-one-out) & Fatigue class, 5 subjects \\
 This work & Single threshold on the eight-channel envelope & Resting samples of
-other participants & Active or rest per sample, \sonuc{veri.kisi} participants \\
+other participants & Active or rest per sample, \sonuc{veri.kisi} and
+\sonuc{e.n} participants; onset delay \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -204,27 +211,23 @@ other participants & Active or rest per sample, \sonuc{veri.kisi} participants \
 %% 5 CONCLUSION -- Adim 5
 \section{Conclusion}
 \label{sec:conclusion}
-A threshold on the eight-channel root-mean-square envelope, set only from the
-resting samples of other participants, separated active from resting samples in
-\sonuc{veri.kayit} public recordings from \sonuc{veri.kisi} participants with a
-sample-wise $F_1$ score of $\sonuc{yeni.ort} \pm \sonuc{yeni.ss}$ over
-\sonuc{kat.n} subject-wise folds. A threshold on one rectified, unsmoothed
-channel reached $\sonuc{base.ort} \pm \sonuc{base.ss}$, and always answering
-``active'' reached $\sonuc{dummy.ort} \pm \sonuc{dummy.ss}$. Balanced accuracy,
-which gives the constant answer \sonuc{d.hep_aktif.BA.ort}, was
-\sonuc{d.yum8.BA.ort} for the envelope rule. Smoothing and channel averaging each
-accounted for most of the improvement when used alone, and the two together
-improved on either.
+A threshold on the eight-channel root-mean-square envelope, set only from other
+people's resting samples, separated activity from rest in \sonuc{veri.kisi}
+participants under subject-wise cross-validation (balanced accuracy
+\sonuc{d.yum8.BA.ort}, $F_1 = \sonuc{yeni.ort} \pm \sonuc{yeni.ss}$). Applied unchanged to
+\sonuc{e.n} participants of a second dataset it reached a balanced accuracy of
+\sonuc{e.uci.yum8.BA.ort}. That is close to a threshold learned from 306 people of
+that dataset, and better on average than calibration to 25~s of the wearer's own rest.
+Ten people were enough to set the threshold, and averaging the channels mattered more
+than any choice of coefficient.
 
-The result has clear limits. In one participant of \sonuc{veri.kisi} the
-transferred threshold read most resting samples as active, so a check on the
-individual wearer is still advisable. The unmarked samples,
-\sonuc{veri.disarida}\% of the recordings, were not scored, and onset delay was
-not measured, so nothing is claimed about latency.
+The result has clear limits. Balanced accuracy fell below 0.8 in
+\sonuc{e.uci.yum8.az80} of the \sonuc{e.n} participants, both datasets come from one
+model of armband and cover hand gestures only, and the causal rule needed a median of
+\sonuc{e.gec.uci.g200.medyan}~ms to report an onset.
 
-Future work should measure onset delay from the label transitions, repeat the
-comparison with a published detector on recordings sampled fast enough for its
-filters, and test the transferred threshold on a second device.
+Future work should test the transferred threshold on other hardware and in people with
+limb loss, and look for a short calibration that includes movement as well as rest.
 
 %% BEYANLAR -- basliklar hocanin elsarticle iskeletinden ve derginin kilavuzundan.
 \section*{CRediT authorship contribution statement}
@@ -243,14 +246,17 @@ This research did not receive any specific grant from funding agencies in the
 public, commercial, or not-for-profit sectors.
 
 \section*{Ethics statement}
-This study used only publicly available recordings \cite{UCIEMG}; no new data
-were collected from human participants. The associated study reports approval by
+This study used only publicly available recordings \cite{UCIEMG,EPN612}; no new data
+were collected from human participants. The names, photographs and personal details
+distributed with the second dataset were not used. The study associated with the first
+dataset reports approval by
 the Ethics Committee of the Lobachevsky State University of Nizhny Novgorod and
 written consent of all participants \cite{Lobov2018}.
 
 \section*{Data and code availability}
 The recordings are available from the UCI Machine Learning Repository
-\cite{UCIEMG} under a CC BY 4.0 licence and are not redistributed here. The code,
+\cite{UCIEMG} and from Zenodo \cite{EPN612}, both under a CC BY 4.0 licence, and are not
+redistributed here. The code,
 the result files and the scripts behind the reported values are available at
 \url{https://github.com/3rcayan-prog/EEM4011-EMG-Projesi}.
 

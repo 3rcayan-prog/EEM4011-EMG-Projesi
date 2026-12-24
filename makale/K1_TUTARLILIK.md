@@ -25,3 +25,10 @@ ve makale. Aynı gün yazılan ilk sürüm eksik ve kısmen yanlıştı; bu dosy
 - "İki adım ayrı denenmedi", "özgüllük/dengeli doğruluk/MCC verilmedi", "yayımlanmış yöntem koşulmadı" cümleleri özet, Results, Discussion, Limitations ve Conclusion'dan kaldırıldı; yerlerine `deney.py` sonuçları girdi.
 - Tablo numaraları değişti: Tablo 5 = tüm kurallar (sabit katsayı), Tablo 6 = katsayısı eğitimden seçilen kurallar, Tablo 7 = karar sayıları.
 - Yazar listesi altı kişi ve ORCID'lerle güncellendi. Açık kalan: diğer beş yazarın CRediT rolleri ve kurum teyidi.
+
+## 3. çalıştırma (24.12.2026, ikinci veri setinden sonra)
+
+- EMG-EPN-612 (10.5281/zenodo.4421500) eklendi: `deney2.py`, sonuçlar `epn_*.csv`. Yeni Tablo 8 (aktarım) ve Tablo 9 (gecikme).
+- "Gecikme ölçülmedi", "tek veri seti", "işaretsiz bölge puanlanmadı" cümleleri yeni sonuçlara göre güncellendi. UCI etiketleri kasılmadan ortanca 800 ms sonra başladığı için gecikme yalnız ikinci veri setinde ölçüldü.
+- Discussion'daki "kısa bir dinlenme kaydı çözüm olabilir" önerisi ikinci veri setinde doğrulanmadı; kaldırıldı.
+- Başlık, özet, Conclusion, highlights ve kaynakça (25 kaynak) güncellendi.

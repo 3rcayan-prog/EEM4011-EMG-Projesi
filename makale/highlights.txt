@@ -1,4 +1,5 @@
-A threshold set from other people separated activity from rest on public data
-Every score is reported beside a predictor that always answers active
-Smoothing and channel averaging each recovered most of the gain when used alone
-For one of 36 wearers the shared threshold misread most resting samples
+A muscle-activity threshold set on 36 people worked unchanged on 306 new people
+It outperformed calibration to 25 s of the wearer's own rest on average
+About ten people were enough to set the threshold
+A causal 200 ms window found onsets with a median delay of 125 ms
+Balanced accuracy fell below 0.8 in 24 of 306 wearers

@@ -1,6 +1,6 @@
 # İddia Tablosu — EEM4011 Makale Planı
 
-**Makaledeki tablo numaraları (24.12.2026 ek deneyler sonrası):** Tablo 1 = literatür karşılaştırması, Tablo 2 = Notation, Tablo 3 = Settings, Tablo 4 = kat bazlı F1, Tablo 5 = tüm kurallar (sabit katsayı), Tablo 6 = katsayısı eğitimden seçilen kurallar, Tablo 7 = karar sayıları.
+**Makaledeki tablo numaraları (24.12.2026 ek deneyler sonrası):** Tablo 1 = literatür karşılaştırması, Tablo 2 = Notation, Tablo 3 = Settings, Tablo 4 = kat bazlı F1, Tablo 5 = tüm kurallar (sabit katsayı), Tablo 6 = katsayısı eğitimden seçilen kurallar, Tablo 7 = karar sayıları, Tablo 8 = ikinci veri setine aktarım, Tablo 9 = başlangıç gecikmesi.
 
 **Hedef dergi:** Biomedical Signal Processing and Control (Elsevier, `elsarticle`)
 **Yedek dergi:** IEEE Sensors Journal (IEEE, `ieeetran`)
@@ -34,9 +34,14 @@ On one public eight-channel forearm sEMG dataset and under subject-wise folds, a
 | 5 | Katsayı eğitim kişilerinden seçildiğinde yumuşatılmış tek kanal önerilen kurala yaklaşır; kanal ortalamasının ek kazancı küçüktür. | Dengeli doğruluk 0.950'ye karşı 0.979; kişi bazında fark 0.028, %95 aralık 0.003–0.065, p = 0.004, 24/36 kişide önerilen daha iyi | Tablo 6 | **var** |
 | 6 | Solnik 2010 dedektörü yayımlanan katsayılarıyla bu cihaza ve başka kişilerin eşiğine aktarılamaz. | Dengeli doğruluk (8 kanal) 0.824, TKEO ile 0.567; katsayı seçilince 0.918 ve 0.861. Verinin düşük etkin örnekleme hızı nedeniyle TKEO'nun genel olarak kötü olduğu anlamına gelmez | Tablo 5, 6 | **var** |
 
-(İddia 4'ün gecikme kısmı hâlâ yapılacak; yayımlanmış yöntem kısmı iddia 6 ile yapıldı.)
+| 7 | UCI'de öğrenilen eşik hiç değişmeden ikinci veri setinde 306 yeni kişide çalışır. | Dengeli doğruluk 0.890; orada 306 kişiden öğrenilen eşik 0.892 | Tablo 8 | **var** |
+| 8 | Başkalarından alınan eşik, kişinin 25 s'lik kendi dinlenme kalibrasyonundan ortalamada iyidir. | 0.890'a karşı 0.853; fark 0.037, %95 aralık 0.026–0.048, 176/306 kişide daha iyi. Kasılma içeren kalibrasyon denenmedi | Tablo 8 | **var** |
+| 9 | Eşik için yaklaşık on kişi yeter. | N = 10: ortanca 0.862 (0.823–0.876); N = 306: 0.870 | Metin (3.8) | **var** |
+| 10 | Nedensel 200 ms pencere başlangıcı ortanca 125 ms gecikmeyle bulur. | 38.250 hareket; %92,5 bulundu, %7,4 zaten açık, %0,1 kaçtı | Tablo 9 | **var** |
 
-**Kanıtı "yapılacak" olan iddia sayısı: 2**
+(İddia 4, iddia 6 ve 10 ile tamamlandı.)
+
+**Kanıtı "yapılacak" olan iddia sayısı: 1** (iddia 3; makalede geçmiyor)
 
 ---
 

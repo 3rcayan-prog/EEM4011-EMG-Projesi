@@ -232,3 +232,127 @@ Figure~\ref{fig:folds} shows the fold-level scores of the three rules.
   fold.}
   \label{fig:folds}
 \end{figure}
+
+\subsection{Transfer to a second dataset}
+\label{sec:transfer}
+
+\emph{The threshold of the first dataset worked on \sonuc{e.n} new people without any
+change.} The proposed rule reached a mean balanced accuracy of \sonuc{e.uci.yum8.BA.ort}
+over participants (Table~\ref{tab:transfer}). Learning the threshold and its coefficient
+from 306 people of the second dataset itself gave \sonuc{e.diger_secimli.yum8.BA.ort}, a
+difference of $\sonuc{e.t1.fark}$ (95\% interval $\sonuc{e.t1.alt}$ to \sonuc{e.t1.ust}). The
+coefficient chosen there was \sonuc{e.h.yum8}, again close to 3. The proposed rule was ahead of
+the smoothed first channel by \sonuc{e.t4.fark} (\sonuc{e.t4.alt} to \sonuc{e.t4.ust}), of the
+unsmoothed average by \sonuc{e.t5.fark} (\sonuc{e.t5.alt} to \sonuc{e.t5.ust}), and of the
+published detector by \sonuc{e.t6.fark} (\sonuc{e.t6.alt} to \sonuc{e.t6.ust}) without and
+\sonuc{e.t7.fark} (\sonuc{e.t7.alt} to \sonuc{e.t7.ust}) with the energy operator, all with
+chosen coefficients. Using a trailing window lowered the score by
+\sonuc{e.t8.mutlak}. All eight comparisons gave a corrected $p < 0.001$.
+
+\begin{table}[t]
+\centering
+\caption{Second dataset: mean scores over \sonuc{e.n} test participants by source of the
+threshold.}
+\label{tab:transfer}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{lcccccc}
+\toprule
+Rule & Sens. & Spec. & $F_1$ & MCC & Balanced accuracy & $<0.8$ \\
+\midrule
+Always active & \sonuc{e.yok.hep_aktif.duyarlilik.ort} & \sonuc{e.yok.hep_aktif.ozgulluk.ort} & \sonuc{e.yok.hep_aktif.F1.ort} & \sonuc{e.yok.hep_aktif.MCC.ort} & $\sonuc{e.yok.hep_aktif.BA.ort} \pm \sonuc{e.yok.hep_aktif.BA.ss}$ & \sonuc{e.yok.hep_aktif.az80} \\
+\midrule
+\multicolumn{7}{l}{\emph{Threshold from the first dataset, unchanged ($k = 3$)}} \\
+8 ch., smoothed (proposed) & \sonuc{e.uci.yum8.duyarlilik.ort} & \sonuc{e.uci.yum8.ozgulluk.ort} & \sonuc{e.uci.yum8.F1.ort} & \sonuc{e.uci.yum8.MCC.ort} & $\sonuc{e.uci.yum8.BA.ort} \pm \sonuc{e.uci.yum8.BA.ss}$ & \sonuc{e.uci.yum8.az80} \\
+\quad same, trailing window & \sonuc{e.uci.g200.duyarlilik.ort} & \sonuc{e.uci.g200.ozgulluk.ort} & \sonuc{e.uci.g200.F1.ort} & \sonuc{e.uci.g200.MCC.ort} & $\sonuc{e.uci.g200.BA.ort} \pm \sonuc{e.uci.g200.BA.ss}$ & \sonuc{e.uci.g200.az80} \\
+8 ch., rectified & \sonuc{e.uci.ham8.duyarlilik.ort} & \sonuc{e.uci.ham8.ozgulluk.ort} & \sonuc{e.uci.ham8.F1.ort} & \sonuc{e.uci.ham8.MCC.ort} & $\sonuc{e.uci.ham8.BA.ort} \pm \sonuc{e.uci.ham8.BA.ss}$ & \sonuc{e.uci.ham8.az80} \\
+Ch.~1, smoothed & \sonuc{e.uci.yum1.duyarlilik.ort} & \sonuc{e.uci.yum1.ozgulluk.ort} & \sonuc{e.uci.yum1.F1.ort} & \sonuc{e.uci.yum1.MCC.ort} & $\sonuc{e.uci.yum1.BA.ort} \pm \sonuc{e.uci.yum1.BA.ss}$ & \sonuc{e.uci.yum1.az80} \\
+\midrule
+\multicolumn{7}{l}{\emph{Threshold from 306 other people, coefficient chosen on them}} \\
+8 ch., smoothed (proposed) & \sonuc{e.diger_secimli.yum8.duyarlilik.ort} & \sonuc{e.diger_secimli.yum8.ozgulluk.ort} & \sonuc{e.diger_secimli.yum8.F1.ort} & \sonuc{e.diger_secimli.yum8.MCC.ort} & $\sonuc{e.diger_secimli.yum8.BA.ort} \pm \sonuc{e.diger_secimli.yum8.BA.ss}$ & \sonuc{e.diger_secimli.yum8.az80} \\
+\quad same, trailing window & \sonuc{e.diger_secimli.g200.duyarlilik.ort} & \sonuc{e.diger_secimli.g200.ozgulluk.ort} & \sonuc{e.diger_secimli.g200.F1.ort} & \sonuc{e.diger_secimli.g200.MCC.ort} & $\sonuc{e.diger_secimli.g200.BA.ort} \pm \sonuc{e.diger_secimli.g200.BA.ss}$ & \sonuc{e.diger_secimli.g200.az80} \\
+8 ch., rectified & \sonuc{e.diger_secimli.ham8.duyarlilik.ort} & \sonuc{e.diger_secimli.ham8.ozgulluk.ort} & \sonuc{e.diger_secimli.ham8.F1.ort} & \sonuc{e.diger_secimli.ham8.MCC.ort} & $\sonuc{e.diger_secimli.ham8.BA.ort} \pm \sonuc{e.diger_secimli.ham8.BA.ss}$ & \sonuc{e.diger_secimli.ham8.az80} \\
+Ch.~1, smoothed & \sonuc{e.diger_secimli.yum1.duyarlilik.ort} & \sonuc{e.diger_secimli.yum1.ozgulluk.ort} & \sonuc{e.diger_secimli.yum1.F1.ort} & \sonuc{e.diger_secimli.yum1.MCC.ort} & $\sonuc{e.diger_secimli.yum1.BA.ort} \pm \sonuc{e.diger_secimli.yum1.BA.ss}$ & \sonuc{e.diger_secimli.yum1.az80} \\
+Solnik, 8 ch. & \sonuc{e.diger_secimli.sol8.duyarlilik.ort} & \sonuc{e.diger_secimli.sol8.ozgulluk.ort} & \sonuc{e.diger_secimli.sol8.F1.ort} & \sonuc{e.diger_secimli.sol8.MCC.ort} & $\sonuc{e.diger_secimli.sol8.BA.ort} \pm \sonuc{e.diger_secimli.sol8.BA.ss}$ & \sonuc{e.diger_secimli.sol8.az80} \\
+Solnik + TKEO, 8 ch. & \sonuc{e.diger_secimli.tkeo8.duyarlilik.ort} & \sonuc{e.diger_secimli.tkeo8.ozgulluk.ort} & \sonuc{e.diger_secimli.tkeo8.F1.ort} & \sonuc{e.diger_secimli.tkeo8.MCC.ort} & $\sonuc{e.diger_secimli.tkeo8.BA.ort} \pm \sonuc{e.diger_secimli.tkeo8.BA.ss}$ & \sonuc{e.diger_secimli.tkeo8.az80} \\
+\midrule
+\multicolumn{7}{l}{\emph{Threshold from the wearer's own 25~s of rest}} \\
+8 ch., smoothed, $k = 3$ & \sonuc{e.kendi.yum8.duyarlilik.ort} & \sonuc{e.kendi.yum8.ozgulluk.ort} & \sonuc{e.kendi.yum8.F1.ort} & \sonuc{e.kendi.yum8.MCC.ort} & $\sonuc{e.kendi.yum8.BA.ort} \pm \sonuc{e.kendi.yum8.BA.ss}$ & \sonuc{e.kendi.yum8.az80} \\
+8 ch., smoothed, chosen $k$ & \sonuc{e.kendi_secimli.yum8.duyarlilik.ort} & \sonuc{e.kendi_secimli.yum8.ozgulluk.ort} & \sonuc{e.kendi_secimli.yum8.F1.ort} & \sonuc{e.kendi_secimli.yum8.MCC.ort} & $\sonuc{e.kendi_secimli.yum8.BA.ort} \pm \sonuc{e.kendi_secimli.yum8.BA.ss}$ & \sonuc{e.kendi_secimli.yum8.az80} \\
+\quad same, trailing window & \sonuc{e.kendi_secimli.g200.duyarlilik.ort} & \sonuc{e.kendi_secimli.g200.ozgulluk.ort} & \sonuc{e.kendi_secimli.g200.F1.ort} & \sonuc{e.kendi_secimli.g200.MCC.ort} & $\sonuc{e.kendi_secimli.g200.BA.ort} \pm \sonuc{e.kendi_secimli.g200.BA.ss}$ & \sonuc{e.kendi_secimli.g200.az80} \\
+Solnik, 8 ch., chosen $h$ & \sonuc{e.kendi_secimli.sol8.duyarlilik.ort} & \sonuc{e.kendi_secimli.sol8.ozgulluk.ort} & \sonuc{e.kendi_secimli.sol8.F1.ort} & \sonuc{e.kendi_secimli.sol8.MCC.ort} & $\sonuc{e.kendi_secimli.sol8.BA.ort} \pm \sonuc{e.kendi_secimli.sol8.BA.ss}$ & \sonuc{e.kendi_secimli.sol8.az80} \\
+\bottomrule
+\end{tabular}
+
+\vspace{2pt}
+{\footnotesize Balanced accuracy: mean $\pm$ standard deviation over participants. Last
+column: number of participants with a balanced accuracy below 0.8. All samples are scored
+except those of the five calibration recordings.}
+\end{table}
+
+\subsection{Other people's rest against the wearer's own}
+
+\emph{A threshold from other people was better on average than one from the wearer's own
+rest.} With $k = 3$, calibration to 25~s of the wearer's own rest gave a balanced accuracy
+of \sonuc{e.kendi.yum8.BA.ort}, because many resting samples between gestures lay above the
+threshold. With the coefficient chosen for this kind of calibration
+(\sonuc{e.h.kendi_yum8}) it rose to \sonuc{e.kendi_secimli.yum8.BA.ort}, still
+\sonuc{e.t2.fark} (95\% interval \sonuc{e.t2.alt} to \sonuc{e.t2.ust}) below the threshold of
+the first dataset, which was better in \sonuc{e.t2.iyi} of \sonuc{e.n} participants. Balanced
+accuracy was below 0.8 in \sonuc{e.uci.yum8.az80} participants with the shared threshold and
+in \sonuc{e.kendi_secimli.yum8.az80} with their own. Among those \sonuc{e.zayif.n}, own
+calibration helped \sonuc{e.zayif.iyi}. The resting level itself differed between the two
+kinds of recording: away from the marked activity, the median envelope in the gesture
+recordings was \sonuc{e.din.med} times that of the separate resting recordings (interquartile
+range over participants \sonuc{e.din.q1} to \sonuc{e.din.q3}).
+
+\emph{Few people were needed.} With the trailing window and $k = 3$, thresholds from a
+single person gave a median balanced accuracy of \sonuc{e.N1.med} on the second group (5th to
+95th percentile over draws \sonuc{e.N1.alt} to \sonuc{e.N1.ust}). Ten people gave
+\sonuc{e.N10.med} (\sonuc{e.N10.alt} to \sonuc{e.N10.ust}), and all 306 gave
+\sonuc{e.N306.med}.
+
+\subsection{Onset delay}
+
+\emph{With a 200~ms trailing window the unchanged threshold found onsets with a median
+delay of \sonuc{e.gec.uci.g200.medyan}~ms.} It reported \sonuc{e.gec.uci.g200.bulundu}\% of
+\sonuc{e.hareket} gestures within the search interval, was already above the threshold before
+\sonuc{e.gec.uci.g200.zaten_acik}\%, and missed \sonuc{e.gec.uci.g200.kacti}\%
+(Table~\ref{tab:delay}). Shorter windows were faster and less quiet: from 300 to 50~ms the
+median delay fell from \sonuc{e.gec.diger_secimli.g300.medyan} to
+\sonuc{e.gec.diger_secimli.g50.medyan}~ms, while false alarms at rest rose from
+\sonuc{e.gec.diger_secimli.g300.alarm_dk} to \sonuc{e.gec.diger_secimli.g50.alarm_dk} per
+minute.
+
+\begin{table}[t]
+\centering
+\caption{Onset detection with trailing windows on \sonuc{e.hareket} gestures of
+\sonuc{e.n} test participants.}
+\label{tab:delay}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{lcccccc}
+\toprule
+ & Median delay & 90th & Found & Already & Missed & False alarms \\
+Window & (quartiles), ms & perc., ms & (\%) & above (\%) & (\%) & per minute \\
+\midrule
+\multicolumn{7}{l}{\emph{Threshold from the first dataset, unchanged}} \\
+200~ms & \sonuc{e.gec.uci.g200.medyan} (\sonuc{e.gec.uci.g200.q1} to \sonuc{e.gec.uci.g200.q3}) & \sonuc{e.gec.uci.g200.p90} & \sonuc{e.gec.uci.g200.bulundu} & \sonuc{e.gec.uci.g200.zaten_acik} & \sonuc{e.gec.uci.g200.kacti} & \sonuc{e.gec.uci.g200.alarm_dk} \\
+\midrule
+\multicolumn{7}{l}{\emph{Threshold from 306 other people, chosen coefficient}} \\
+50~ms & \sonuc{e.gec.diger_secimli.g50.medyan} (\sonuc{e.gec.diger_secimli.g50.q1} to \sonuc{e.gec.diger_secimli.g50.q3}) & \sonuc{e.gec.diger_secimli.g50.p90} & \sonuc{e.gec.diger_secimli.g50.bulundu} & \sonuc{e.gec.diger_secimli.g50.zaten_acik} & \sonuc{e.gec.diger_secimli.g50.kacti} & \sonuc{e.gec.diger_secimli.g50.alarm_dk} \\
+100~ms & \sonuc{e.gec.diger_secimli.g100.medyan} (\sonuc{e.gec.diger_secimli.g100.q1} to \sonuc{e.gec.diger_secimli.g100.q3}) & \sonuc{e.gec.diger_secimli.g100.p90} & \sonuc{e.gec.diger_secimli.g100.bulundu} & \sonuc{e.gec.diger_secimli.g100.zaten_acik} & \sonuc{e.gec.diger_secimli.g100.kacti} & \sonuc{e.gec.diger_secimli.g100.alarm_dk} \\
+200~ms & \sonuc{e.gec.diger_secimli.g200.medyan} (\sonuc{e.gec.diger_secimli.g200.q1} to \sonuc{e.gec.diger_secimli.g200.q3}) & \sonuc{e.gec.diger_secimli.g200.p90} & \sonuc{e.gec.diger_secimli.g200.bulundu} & \sonuc{e.gec.diger_secimli.g200.zaten_acik} & \sonuc{e.gec.diger_secimli.g200.kacti} & \sonuc{e.gec.diger_secimli.g200.alarm_dk} \\
+300~ms & \sonuc{e.gec.diger_secimli.g300.medyan} (\sonuc{e.gec.diger_secimli.g300.q1} to \sonuc{e.gec.diger_secimli.g300.q3}) & \sonuc{e.gec.diger_secimli.g300.p90} & \sonuc{e.gec.diger_secimli.g300.bulundu} & \sonuc{e.gec.diger_secimli.g300.zaten_acik} & \sonuc{e.gec.diger_secimli.g300.kacti} & \sonuc{e.gec.diger_secimli.g300.alarm_dk} \\
+\midrule
+\multicolumn{7}{l}{\emph{Threshold from the wearer's own rest, chosen coefficient}} \\
+200~ms & \sonuc{e.gec.kendi_secimli.g200.medyan} (\sonuc{e.gec.kendi_secimli.g200.q1} to \sonuc{e.gec.kendi_secimli.g200.q3}) & \sonuc{e.gec.kendi_secimli.g200.p90} & \sonuc{e.gec.kendi_secimli.g200.bulundu} & \sonuc{e.gec.kendi_secimli.g200.zaten_acik} & \sonuc{e.gec.kendi_secimli.g200.kacti} & \sonuc{e.gec.kendi_secimli.g200.alarm_dk} \\
+\bottomrule
+\end{tabular}
+
+\vspace{2pt}
+{\footnotesize Delay from the hand-marked start of muscle activity, over the gestures found.
+False alarms are counted in the resting recordings.}
+\end{table}

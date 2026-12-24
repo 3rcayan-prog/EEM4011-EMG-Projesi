@@ -1,5 +1,5 @@
-r"""sonuclar.csv + veri_ozeti.csv + deney_ozet.csv  ->  sonuclar.tex
-Calistirma: python3 sonuc_uret.py   (Windows'ta: python sonuc_uret.py). Uc CSV bu betikle AYNI klasorde olmalidir.
+r"""sonuclar.csv + veri_ozeti.csv + deney_ozet.csv + epn_ozet.csv  ->  sonuclar.tex
+Calistirma: python3 sonuc_uret.py   (Windows'ta: python sonuc_uret.py). Dort CSV bu betikle AYNI klasorde olmalidir.
 Makaledeki HER sonuc sayisi bu dosyanin urettigi makrolardan gelir; metne elle sayi yazilmaz.
 
 EEM4011 EMG PROJESI ICIN UYARLANDI.
@@ -37,6 +37,7 @@ for i, r in enumerate(satir, start=1):
 
 S.update({r['anahtar']: r['deger'] for r in csv.DictReader(open('veri_ozeti.csv', encoding='utf-8-sig'))})
 S.update({r['anahtar']: r['deger'] for r in csv.DictReader(open('deney_ozet.csv', encoding='utf-8-sig'))})
+S.update({r['anahtar']: r['deger'] for r in csv.DictReader(open('epn_ozet.csv', encoding='utf-8-sig'))})
 with open('sonuclar.tex', 'w', encoding='utf-8') as f:
     f.write('% OTOMATIK URETILDI (sonuc_uret.py) -- elle degistirmeyiniz; sonuclar.csv degisince yeniden uretiniz.\n')
     f.writelines(f'\\sonucyaz{{{k}}}{{{v}}}\n' for k, v in S.items())
