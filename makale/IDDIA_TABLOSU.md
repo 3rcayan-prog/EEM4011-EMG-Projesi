@@ -1,5 +1,7 @@
 # İddia Tablosu — EEM4011 Makale Planı
 
+**Makaledeki tablo numaraları (Hafta 5 sonrası):** Tablo 1 = literatür karşılaştırması, Tablo 2 = Notation, Tablo 3 = Settings, Tablo 4 = kat bazlı F1, Tablo 5 = karar sayıları.
+
 **Hedef dergi:** Biomedical Signal Processing and Control (Elsevier, `elsarticle`)
 **Yedek dergi:** IEEE Sensors Journal (IEEE, `ieeetran`)
 **Veri seti:** UCI EMG Data for Gestures, DOI `10.24432/C5ZP5C`, CC BY 4.0 — 72 kayıt, 36 kişi, 8 kanal, 1 kHz
@@ -24,10 +26,10 @@ On one public eight-channel forearm sEMG dataset and under subject-wise folds, a
 
 | # | İddia | Kanıt | Şekil / Tablo | Durum |
 |---|---|---|---|---|
-| 1 | 8 kanal RMS zarfı eşiklemesi, görülmemiş kişilerde hem tek kanal eşiklemesini hem hep-aktif tahmini geçer. | 5 katlı GroupKFold test F1: 0.987 ± 0.007 / 0.708 ± 0.039 / 0.910 ± 0.004 (kat bazında 0.980–0.999), n = 5 kat, 36 kişi | Tablo 1, Şekil 3 | **var** |
-| 2 | F1 tek başına dinlenme tespitini nitelemez; değerlendirme kümesi aktif sınıfa doğru dengesizdir. | Hep-aktif referansının 0.910 alması. Gereken ek hesap: özgüllük, dengeli doğruluk ve MCC'nin aynı katlarda raporlanması; `class 0` dışlandıktan sonraki sınıf dağılımı | Tablo 1'e yeni sütunlar | yapılacak |
-| 3 | Eşiğin aynı kayıttan seçilmesi (örneklem içi), kişi bazlı testten daha iyimser sonuç verir. | Şu an yalnız kişi 01'de örneklem içi F1 = 1.000 var. Gereken deney: 36 kişinin tamamında örneklem içi ve kişi bazlı F1'in aynı kişiler üzerinde yan yana hesaplanması | Tablo 2 | yapılacak |
-| 4 | Yöntem, hareket başlangıcını (onset) protez kontrolü için anlamlı bir gecikmeyle tespit eder ve yayımlanmış bir eşikleme yöntemiyle aynı katlarda karşılaştırılabilir. | Gereken deney: `class` geçişlerinden gerçek onset anı, zarfın eşiği ilk aşması tespit anı; gecikme ms cinsinden, kaçırılan olay sayısı ayrıca. Aynı katlarda yayımlanmış bir yöntem (TKEO tabanlı ya da çift eşik) yeniden koşulacak; kaynağı DOI'li seçilecek. Pencere nedenselliği (`center=False`) bu deneyde zorunlu | Tablo 1'e yeni satır, Şekil 4 | yapılacak |
+| 1 | 8 kanal RMS zarfı eşiklemesi, görülmemiş kişilerde hem tek kanal eşiklemesini hem hep-aktif tahmini geçer. | 5 katlı GroupKFold test F1: 0.987 ± 0.007 / 0.708 ± 0.039 / 0.910 ± 0.004 (kat bazında 0.980–0.999), n = 5 kat, 36 kişi | Tablo 3, Şekil 3 | **var** |
+| 2 | F1 tek başına dinlenme tespitini nitelemez; değerlendirme kümesi aktif sınıfa doğru dengesizdir. | Hep-aktif referansının 0.910 alması. Gereken ek hesap: özgüllük, dengeli doğruluk ve MCC'nin aynı katlarda raporlanması; `class 0` dışlandıktan sonraki sınıf dağılımı | Tablo 3'e yeni sütunlar | yapılacak |
+| 3 | Eşiğin aynı kayıttan seçilmesi (örneklem içi), kişi bazlı testten daha iyimser sonuç verir. | Şu an yalnız kişi 01'de örneklem içi F1 = 1.000 var. Gereken deney: 36 kişinin tamamında örneklem içi ve kişi bazlı F1'in aynı kişiler üzerinde yan yana hesaplanması | Yeni tablo | yapılacak |
+| 4 | Yöntem, hareket başlangıcını (onset) protez kontrolü için anlamlı bir gecikmeyle tespit eder ve yayımlanmış bir eşikleme yöntemiyle aynı katlarda karşılaştırılabilir. | Gereken deney: `class` geçişlerinden gerçek onset anı, zarfın eşiği ilk aşması tespit anı; gecikme ms cinsinden, kaçırılan olay sayısı ayrıca. Aynı katlarda yayımlanmış bir yöntem (TKEO tabanlı ya da çift eşik) yeniden koşulacak; kaynağı DOI'li seçilecek. Pencere nedenselliği (`center=False`) bu deneyde zorunlu | Tablo 3'e yeni satır, Şekil 4 | yapılacak |
 
 **Kanıtı "yapılacak" olan iddia sayısı: 3**
 
@@ -53,7 +55,7 @@ Hedef derginin son iki yılından okunan üç makale:
 2. **Research on feature enhancement algorithms for electromyographic signals under vibration disturbance for gesture intent recognition** — BSPC, Cilt 126 Kısım B, 15 Ekim 2026, makale no 110880, DOI `10.1016/j.bspc.2026.110880`
    *Katkı:* Titreşim bozucusu altında bozulan sEMG sinyalleri için, öznitelik düzeyinde otomatik kodlayıcıyla yeniden yapılandırmaya dayanan bir öznitelik güçlendirme zinciri öneriyor.
 
-3. **Evaluation of multi-channel EMG for enhancing control in mobility assistive devices using neck/shoulder movement classification** — BSPC, Cilt 112 Kısım A, Şubat 2026, makale no 108506, DOI `[KONTROL — makaleyi açıp DOI'yi alınız]`
+3. **Evaluation of multi-channel EMG for enhancing control in mobility assistive devices using neck/shoulder movement classification** — BSPC, Cilt 112 Kısım A, Şubat 2026, makale no 108506, DOI `10.1016/j.bspc.2025.108506`
    *Katkı:* Az sayıda elektrotla çok sayıda güvenilir kontrol komutu üretme problemini, 29 sağlıklı katılımcı ve bir hareket kısıtlı katılımcıda boyun/omuz hareketi sınıflandırmasıyla ele alıyor.
 
 **Değerlendirme:** Bu çalışmanın şu anki katkısı, yukarıdaki üç makalenin katkı düzeyinin **altında kalmaktadır**. Üçü de ya yeni bir sinyal modeli kuruyor, ya gürültü/bozucu altında yeni bir işlem zinciri öneriyor, ya da yeni bir kullanım senaryosunda çok kanallı bir kontrol problemi çözüyor. Bu çalışmada ise tek bir açık veri seti üzerinde, bilinen bir eşikleme kuralı uygulanmaktadır; özgün olan kısım yöntemin kendisi değil, kişi bazlı sızıntısız değerlendirme protokolüdür.

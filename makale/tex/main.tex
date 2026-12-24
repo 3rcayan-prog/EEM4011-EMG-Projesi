@@ -33,7 +33,7 @@
 \begin{frontmatter}
 
 %% HAFTA 5-A -- Baslik, yazarlar ve ozet Adim 6'da yazilacak.
-\title{[TITLE -- Step 6]}
+\title{Rest and activity detection from bracelet surface EMG without per-user calibration: a subject-wise evaluation}
 
 \author[aff1]{[AD SOYAD]\corref{cor1}}
 \ead{[E-POSTA]}
@@ -45,11 +45,34 @@
                    country={[ULKE]}}
 
 \begin{abstract}
-[ABSTRACT -- Step 6. En cok 250 kelime, tek paragraf, atif yok.]
+A myoelectric device must first decide whether the muscle is active or at rest,
+and the amplitude thresholds normally used for that decision are set from each
+user's own resting baseline, which is the calibration step a consumer bracelet
+is meant to remove. This study measures what such a threshold achieves when it
+is estimated from other people only. A public dataset of \sonuc{veri.kayit}
+eight-channel forearm recordings from \sonuc{veri.kisi} participants was used.
+A moving root-mean-square envelope was computed for each channel and averaged
+over the eight channels, and a single threshold was placed at the mean plus
+three standard deviations of the resting samples of the training participants
+and applied unchanged to held-out participants. Performance was the sample-wise
+$F_1$ score of the active class under \sonuc{kat.n}-fold subject-wise
+cross-validation, measured against two comparators on the same folds: the same
+rule applied to one channel, and a predictor answering ``active'' for every
+scored sample. The channel-averaged rule reached $\sonuc{yeni.ort} \pm
+\sonuc{yeni.ss}$, the single-channel rule $\sonuc{base.ort} \pm
+\sonuc{base.ss}$, and the always-active predictor $\sonuc{dummy.ort} \pm
+\sonuc{dummy.ss}$. The single-channel rule fell below the always-active
+predictor on every fold, so it carries no demonstrated information about the
+resting state, while the channel-averaged rule exceeded it on every fold.
+Samples left unlabelled, \sonuc{veri.disarida}\% of the recordings, were
+excluded from scoring, and the analysis window is centred, so no claim is made
+about detection latency. Averaging across channels, rather than the threshold
+rule itself, is what makes a calibration-free amplitude threshold usable across
+wearers on this dataset.
 \end{abstract}
 
 \begin{keyword}
-[KEYWORDS -- Step 6; 1--7 adet]
+Surface electromyography \sep Muscle activity detection \sep Amplitude threshold \sep Wearable sEMG bracelet \sep Subject-wise cross-validation \sep Myoelectric control
 \end{keyword}
 
 \end{frontmatter}
@@ -57,7 +80,129 @@
 %% 1 INTRODUCTION -- Adim 4
 \section{Introduction}
 \label{sec:intro}
-% TODO
+Surface electromyography (sEMG) records the electrical activity of muscle
+through electrodes placed on the skin, and it is the signal from which
+myoelectric prostheses, powered orthoses and movement-rehabilitation devices
+infer what their wearer intends to do \cite{Phinyomark2018,Carvalho2023}.
+Whatever such a device decides afterwards rests on an earlier and simpler
+decision: whether the muscle is active at the present instant or at rest. An
+error there is costly in both directions. A resting interval read as active
+produces actuation the user did not ask for, and an active interval read as
+rest delays or discards the intent that the rest of the system was built to
+serve. The same decision also delimits the segments over which features are
+computed, so its errors propagate into every quantity derived from them.
+
+Detectors for this task share a common shape: a non-negative quantity derived
+from the raw signal is compared with a threshold, and the comparison is
+smoothed in time. A recent survey groups them into single-threshold,
+double-threshold and adaptive-threshold rules, alongside statistical detectors
+such as the approximated generalised likelihood ratio and the cumulative sum,
+and, more recently, learned detectors; the pre-processing that feeds them is
+usually a rectified and smoothed envelope or a root-mean-square envelope, the
+Teager--Kaiser energy operator, or a wavelet decomposition
+\cite{Carvalho2023}. Representative instances are well established: fixed
+multiples of the baseline standard deviation applied to a smoothed rectified
+signal \cite{Hodges1996}, a double threshold that adds a duration requirement
+\cite{Bonato1998}, detectors formulated as statistical change detection
+\cite{Staude1999}, an energy operator applied before thresholding
+\cite{Li2007,Solnik2010}, an entropy statistic in place of amplitude
+\cite{Zhang2012,Zhou2013}, a wavelet-based timing estimator
+\cite{Vannozzi2010}, and model-based online detectors \cite{Wang2024}.
+
+How these detectors are calibrated matters as much as how they are formed. In
+the usual protocol the threshold is set from the subject's own resting
+baseline, commonly between one and three standard deviations of that
+recording's baseline and obtained in a training phase held with each subject
+and for each task; the reference against which the detector is then scored is
+often an expert's visual inspection of the trace, which the same survey
+describes as subjective; and no agreed standard procedure exists for the task,
+which that survey identifies as an obstacle to reproducibility
+\cite{Carvalho2023}. These choices are coherent inside a laboratory, where
+electrodes are placed over named muscles following established recommendations
+and conditioning practice \cite{Hermens2000,Merletti2020}, and where a
+per-subject calibration session is part of the protocol.
+
+Wearable sEMG bracelets remove both conditions. A consumer forearm bracelet
+carries a ring of dry electrodes that the user puts on without anatomical
+alignment, so the correspondence between a channel and a muscle differs from
+one wearing to the next; and a calibration session is precisely what such a
+device is meant to avoid. Acquisition setups of this kind are known to behave
+differently from laboratory arrays on the same classification tasks
+\cite{Atzori2014,Pizzolato2017}. In this setting the difference between people
+dominates the error: the study that published the recordings used here reports
+that inter-person variability limited gesture-recognition performance more than
+the choice of classifier did, and identifies the degree of muscle cooperation
+and the amount of body fatty tissue as factors behind it \cite{Lobov2018}. The
+gesture-recognition literature has answered this with cross-subject and
+transfer-learning models \cite{CoteAllard2019,Li2025,Zhang2025}, but those
+models are trained, and they are scored on which gesture was performed. The
+prior question, whether a sample belongs to an active interval at all, decided
+by a rule that fits nothing to the test subject, has not been examined under
+the same subject-wise constraint.
+
+Two consequences follow, and they organise the present work. First, if a
+threshold detector is to be deployed without per-user calibration, its
+threshold must be estimated from other people's resting data and applied
+unchanged to an unseen wearer; a within-subject protocol cannot report what
+that substitution costs. Second, rest and activity are not equally represented
+in a continuous recording, so a score computed on the activity class can be
+high while the detector carries little information about the resting state. A
+protocol that answers both points needs two properties: participants must not
+appear in training and in test at the same time, and every score must be
+reported beside the score of a predictor that answers ``active''
+unconditionally, which fixes the level that any informative detector has to
+exceed.
+
+This paper evaluates a deliberately simple detector under exactly that
+protocol. On \sonuc{veri.kayit} eight-channel forearm recordings from
+\sonuc{veri.kisi} participants of a public dataset \cite{Lobov2018,UCIEMG},
+the moving root-mean-square envelope is averaged over the eight channels and
+compared with a single threshold formed from the resting samples of the
+training participants alone. The rule is compared, on the same subject-wise
+folds, against the same threshold applied to one channel and against the
+unconditional predictor just described. The contribution is the protocol and
+the comparison it makes possible, not the detector, which is standard. The
+paper reports the class balance of the scored set, states which samples were
+excluded from scoring, and makes no claim about detection latency, because the
+analysis window used here is centred.
+
+Table~\ref{tab:lit} places the present work beside the studies closest to it in
+sensing modality or in evaluation design. Section~\ref{sec:methods} describes
+the dataset, the detector and the evaluation protocol,
+Section~\ref{sec:results} reports the cross-validated comparison, and
+Sections~\ref{sec:discussion} and \ref{sec:limits} set out what the comparison
+does and does not establish.
+
+\begin{table}[t]
+\centering
+\caption{The present work beside the closest related studies. ``Calibration
+data'' is the data from which the decision rule obtains its threshold or its
+parameters.}
+\label{tab:lit}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\linewidth}{l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+Study & Decision rule & Calibration data & Scored quantity \\
+\midrule
+\cite{Hodges1996} & Single threshold on a smoothed rectified channel &
+Baseline of the same subject & Onset timing against a visual reference \\
+\cite{Bonato1998} & Double threshold with a duration requirement &
+Baseline of the same subject & Onset timing and false-alarm rate \\
+\cite{Carvalho2023} & Single, double and adaptive thresholds, reviewed and
+re-run & Baseline of the same subject and task & Onset timing against expert
+visual inspection \\
+\cite{Lobov2018} & Neural network and linear discriminant analysis on
+per-channel envelope features & Labelled recordings of the same subject &
+Gesture class \\
+\cite{Li2025,Zhang2025} & Learned representations transferred across subjects &
+Labelled recordings of other subjects & Gesture class \\
+This work & Single threshold on the channel-averaged envelope &
+Resting samples of the training participants only & Sample-wise active/rest
+decision, beside an unconditional reference predictor \\
+\bottomrule
+\end{tabularx}
+\end{table}
 
 %% 2 MATERIALS AND METHODS -- Adim 1 (ONAYLANDI)
 \input{govde_methods}
@@ -71,9 +216,58 @@
 %% 5 CONCLUSION -- Adim 5
 \section{Conclusion}
 \label{sec:conclusion}
-% TODO
+On a public dataset of \sonuc{veri.kayit} eight-channel forearm recordings from
+\sonuc{veri.kisi} participants, a threshold placed on the channel-averaged
+root-mean-square envelope separated active from resting samples on participants
+whose data had not been used to form the threshold, reaching a sample-wise
+$F_1$ of $\sonuc{yeni.ort} \pm \sonuc{yeni.ss}$ over \sonuc{kat.n} subject-wise
+folds. The same threshold rule applied to a single channel reached
+$\sonuc{base.ort} \pm \sonuc{base.ss}$ and a predictor answering ``active'' for
+every scored sample reached $\sonuc{dummy.ort} \pm \sonuc{dummy.ss}$, so
+averaging across the eight channels accounts for the whole difference between a
+rule that is worse than a constant answer and one that is better than it. The
+practical reading is that, for a bracelet worn without anatomical alignment,
+redundancy across channels substitutes for the per-user calibration that a
+single-channel threshold would need.
+
+Three qualifications bound that conclusion. The scored set is dominated by the
+active class, as the reference predictor shows, so the $F_1$ score alone does
+not characterise how well resting intervals are recognised; the unmarked
+samples, \sonuc{veri.disarida}\% of the recordings, were excluded from scoring,
+and those are the transitions in which an onset occurs; and the analysis window
+is centred, so no claim about detection latency follows from these results.
+
+The work that would lift these bounds is specified rather than left open.
+Reporting specificity, balanced accuracy and the Matthews correlation
+coefficient on the same folds would separate the detector's merit from the
+class balance. Producing one score per held-out participant, instead of one per
+fold, would allow a paired comparison with an interval. Defining a reference
+onset from the label transitions and scoring the excluded regions explicitly,
+with a trailing window in place of a centred one, would turn the present
+sample-wise result into a latency measurement comparable with the onset
+detection literature; running one published, openly implemented detector on the
+same folds would then place that measurement on a common scale.
+
+
+\section*{Declarations}
+
+\paragraph{Use of generative AI.} Generative AI assistants were used to identify
+and correct \LaTeX{} errors in the manuscript source. After using these tools,
+the author reviewed and edited the content as needed and takes full
+responsibility for the content of the published article.
+
+\paragraph{Data and code availability.} The recordings analysed in this work are
+the public \emph{EMG Data for Gestures} set of the UCI Machine Learning
+Repository (DOI 10.24432/C5ZP5C), distributed under CC BY 4.0. The analysis
+code, the result files behind every number reported here and the scripts that
+generate the figures are available at
+\url{https://github.com/3rcayan-prog/EEM4011-EMG-Projesi}.
+
+\paragraph{Conflict of interest.} The authors declare that they have no known
+competing financial interests or personal relationships that could have
+appeared to influence the work reported in this paper.
 
 \bibliographystyle{elsarticle-num}
-%% \bibliography{refs}
+\bibliography{refs}
 
 \end{document}
