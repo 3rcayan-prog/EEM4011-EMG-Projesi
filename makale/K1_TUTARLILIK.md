@@ -17,4 +17,11 @@ ve makale. Aynı gün yazılan ilk sürüm eksik ve kısmen yanlıştı; bu dosy
 | 9 | UCI veri seti kaynağında yazar sırası ve yıl yanlıştı. | Düzeltildi: Krilova ve ark., 2018. |
 | 10 | İddia tablosundaki tablo numaraları ve bir DOI eksik/yanlıştı. | Düzeltildi: kat sonuçları Tablo 4; DOI 10.1016/j.bspc.2025.108506. |
 | 11 | Yapay zekâ beyanı yalnız LaTeX hatası düzeltmeyi anıyor; İngilizce metni de yapay zekâ taslakladı. | DEĞİŞTİRİLMEDİ: hocanın verdiği metin aynen kullanıldı, durum formda hocaya bildirildi. |
-| 12 | Üç sınıf sayısının toplamı 4.237.907, Colab toplamı 4.237.908. | DÜZELTİLMEDİ: Colab'de `value_counts(dropna=False)` gerekiyor. Genel toplam makalede geçmiyor. |
+| 12 | Üç sınıf sayısının toplamı 4.237.907, Colab toplamı 4.237.908. | Düzeltildi: farkın nedeni etiketi boş (NaN) tek satır (kişi 34, 97144 ms). Methods'a yazıldı; kat skorlarını üç basamakta değiştirmiyor. |
+
+## 2. çalıştırma (24.12.2026, ek deneylerden sonra)
+
+- Veri UCI'den yeniden indirildi; beş katın baseline, hep-aktif ve önerilen F1 değerleri `sonuclar.csv` ile üç basamakta birebir aynı çıktı.
+- "İki adım ayrı denenmedi", "özgüllük/dengeli doğruluk/MCC verilmedi", "yayımlanmış yöntem koşulmadı" cümleleri özet, Results, Discussion, Limitations ve Conclusion'dan kaldırıldı; yerlerine `deney.py` sonuçları girdi.
+- Tablo numaraları değişti: Tablo 5 = tüm kurallar (sabit katsayı), Tablo 6 = katsayısı eğitimden seçilen kurallar, Tablo 7 = karar sayıları.
+- Yazar listesi altı kişi ve ORCID'lerle güncellendi. Açık kalan: diğer beş yazarın CRediT rolleri ve kurum teyidi.

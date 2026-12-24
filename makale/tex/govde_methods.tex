@@ -9,7 +9,7 @@
 Figure~\ref{fig:chain} summarises the processing chain. The eight raw channels
 are read, a single envelope is formed from them, and a scalar threshold
 estimated on other participants is applied to that envelope. No digital
-filtering, amplitude normalisation or peak-picking stage is used: the detector
+filtering, amplitude normalisation or peak-picking stage is used in this rule: it
 operates on the raw channels as distributed.
 
 \begin{figure}[t]
@@ -60,15 +60,20 @@ file has ten columns: a time stamp in milliseconds, eight raw channels, and a
 class label. Samples are stamped at one-millisecond intervals, so the record
 rate in the files is \sonuc{veri.fs}~Hz, which is also the rate stated in the
 associated study \cite{Lobov2018}. The bracelet itself is reported to sample at
-200~Hz \cite{Pizzolato2017,Phinyomark2018}, so neighbouring records may not be
-independent measurements.
+200~Hz \cite{Pizzolato2017,Phinyomark2018}. In the files, \sonuc{tekrar.yuzde}\% of
+the rows repeat the preceding row on all eight channels, and the recorded values
+change about \sonuc{tekrar.hz} times per second. Neighbouring rows are therefore
+not independent measurements.
 
 The label column distinguishes three kinds of sample. Label~1 marks the hand at
 rest, labels~2--7 mark the gestures, and label~0 marks unmarked data, that is,
 the transitions and pauses that the recording protocol did not assign to either
 state. We treat labels~2--7 as \emph{active} and label~1 as \emph{rest}, and we
 exclude label~0 from every score reported in this work, because those samples
-carry no reference state against which a decision could be judged.
+carry no reference state against which a decision could be judged. One further row
+has an empty label. The code of the primary comparison scores it as rest and the
+code of the additional comparisons leaves it out; the fold scores agree at the
+precision reported.
 
 The recordings contain \sonuc{veri.dinlenme} resting samples,
 \sonuc{veri.aktif} active samples and \sonuc{veri.isaretsiz} unmarked samples.
@@ -111,8 +116,8 @@ $\hat{y}[n]$  & Decision, $1$ active and $0$ rest                 & -- \\
 \subsection{Baseline, reference predictor and proposed method}
 \label{sec:rules}
 
-Three decision rules are compared. All three are training-free in the sense
-that no model is fitted; the only quantity carried from the training
+The primary comparison uses three decision rules. All three are training-free in
+the sense that no model is fitted; the only quantity carried from the training
 participants to the test participants is a scalar threshold.
 
 \paragraph{Proposed method}
@@ -224,8 +229,59 @@ Scores are reported as the sample-wise $F_1$ score of the active class,
 \end{equation}
 computed over the scored samples, where a positive is a sample decided to be
 active. $F_1$ ranges from 0 to 1. Because the scored set is dominated by the
-active class, $F_1$ alone does not establish that rest is detected, and the
-reference predictor is therefore reported next to every result.
+active class, $F_1$ alone does not establish that rest is detected. We therefore
+report the reference predictor next to it, together with sensitivity,
+specificity, their mean (balanced accuracy), and the Matthews correlation
+coefficient (MCC), which is set to zero for a predictor that gives only one
+answer.
+
+\subsection{Additional comparisons}
+\label{sec:extra}
+
+These comparisons were added after the primary one had been run. They use the same
+folds, and $W$ and $k$ of the proposed rule were left as they were.
+
+\paragraph{Separating the two steps}
+The baseline and the proposed rule differ in smoothing and in channel averaging.
+Two intermediate rules change one step at a time: the moving RMS of the first
+channel alone, and the mean of the eight rectified channels without a window. The
+smoothed rule was also run on each of the eight channels, and the proposed rule was
+repeated with a trailing window that uses no sample after $n$.
+
+\paragraph{Published detector}
+The onset detector of Solnik et al.\ \cite{Solnik2010} was re-implemented from its
+description: a sixth-order Butterworth band-pass filter from 30 to 300~Hz,
+rectification, a second-order 50~Hz low-pass filter, and a threshold $h$ standard
+deviations above the baseline mean that must be exceeded for more than 25
+consecutive samples. We applied the filters forwards and backwards. In its second
+form the Teager--Kaiser energy operator (TKEO),
+\begin{equation}
+  \psi(x[n]) \;=\; x[n]^2 - x[n+1]\,x[n-1],
+  \label{eq:tkeo}
+\end{equation}
+is applied before rectification. We used the published values, $h = 3$ without and
+$h = 15$ with the operator. One element was changed: the original sets the
+threshold from the baseline of the same signal, whereas here the mean and the
+standard deviation come from the resting samples of the training participants, as
+for every other rule. Each form was run on the first channel and on the mean over
+the eight channels.
+
+\paragraph{Threshold coefficient}
+A fixed coefficient may suit one rule better than another. In a second setting the
+coefficient of each rule was therefore chosen within every fold as the value with
+the highest balanced accuracy on the training participants, from $-0.5$ to 5.75 in
+steps of 0.25 and from 6 to 20 in steps of 1, and then applied to the held-out
+participants.
+
+\paragraph{Per-participant analysis}
+Every rule was also scored on each participant separately while that participant was
+held out, which gives \sonuc{veri.kisi} paired values. Differences in balanced
+accuracy between the proposed rule and each other rule are reported as the mean
+difference with a 95\% percentile bootstrap interval (10\,000 resamples of
+participants) and a two-sided Wilcoxon signed-rank test with Holm's correction over
+the seven comparisons of a setting. The area under the receiver operating
+characteristic curve (AUC), which does not depend on a threshold, was computed for
+each participant from the signal before thresholding.
 
 \begin{table}[t]
 \centering
@@ -244,6 +300,7 @@ Threshold coefficient $k$ & 3                    & Common choice for amplitude t
 Rest label                & 1                    & Resting state of the protocol \\
 Active labels             & 2--7                 & Gestures of the protocol \\
 Excluded label            & 0 (unmarked)         & No reference state available \\
+Published detector $h$    & 3; 15 with TKEO      & Values of \cite{Solnik2010} \\
 Primary protocol          & \texttt{GroupKFold}  & \sonuc{kat.n} folds; no participant on both sides \\
 Preliminary split         & \texttt{GroupShuffleSplit} & \sonuc{veri.egitimkisi}/\sonuc{veri.testkisi} participants; grouping check \\
 \bottomrule
@@ -251,7 +308,8 @@ Preliminary split         & \texttt{GroupShuffleSplit} & \sonuc{veri.egitimkisi}
 \end{table}
 
 An AI assistant (Claude, Anthropic) was used to write the source code of
-Figure~\ref{fig:chain} and to adapt the scripts that tabulate the results and
+Figure~\ref{fig:chain}, to write and run the script of the comparisons in
+Section~\ref{sec:extra}, and to adapt the scripts that tabulate the results and
 draw Figures~\ref{fig:envelope} and~\ref{fig:folds}. The code that produces
 every number in this work is openly available at
 \begin{center}

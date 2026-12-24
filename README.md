@@ -29,6 +29,20 @@ Baseline F1 skoru, sadece 1. kanalın mutlak değerini alıp belirlediğimiz bir
 
 **Açıklama:** Önceki aşamada tek bir kayıt üzerinden elde edilen 1.000 F1 skoru, eşiğin hesaplandığı veri ile testin yapıldığı verinin aynı olmasından kaynaklı 'örneklem içi' (in-sample) bir değerken; güncel tablodaki 0.987 ± 0.007 skoru, modelin daha önce hiç görmediği kişilerden oluşan 5 farklı test grubunda sızıntısız olarak elde ettiği gerçek başarıdır.
 
+**Ek Deneyler (`makale/deney.py`, aynı 5 kat, eşik yalnız eğitim kişilerinden)**
+
+| Kural | F1 | Dengeli doğruluk | MCC |
+| :--- | :--- | :--- | :--- |
+| Hep aktif | 0.910 | 0.500 | 0.000 |
+| Kanal 1, ham | 0.708 | 0.768 | 0.401 |
+| Kanal 1, yumuşatılmış | 0.909 | 0.904 | 0.664 |
+| 8 kanal ortalaması, yumuşatmasız | 0.918 | 0.916 | 0.686 |
+| **8 kanal RMS (önerilen)** | **0.987** | **0.978** | **0.929** |
+| Solnik 2010, 8 kanal | 0.788 | 0.824 | 0.484 |
+| Solnik 2010 + TKEO, 8 kanal | 0.235 | 0.567 | 0.157 |
+
+Eşik katsayısı eğitim kişilerinden seçildiğinde yumuşatılmış tek kanalın dengeli doğruluğu 0.950, önerilen kuralınki 0.979 olur. Kişi 30'da önerilen kuralın özgüllüğü 0.412'dir. Çalıştırmak için: `python makale/deney.py` (veriyi kendisi indirir). Bütün satırlar: `makale/deney_kat.csv`, `makale/deney_kisi.csv`, `makale/deney_istatistik.csv`.
+
 ## Kapsam ve Sınırlılıklar
 * **Class 0 hariçtir:** Veri setinde hareket geçişlerindeki işaretsiz bölgeleri temsil eden `class 0` satırları F1 hesabından dışarıda bırakılmıştır (`class 1`: dinlenme, `class 2–7`: aktif hareket).
 * **Örnek bazlı aktif/dinlenme ayrımı:** Bu çalışmada hareketin başlangıç anı gecikmesi (onset) değil, her zaman örneği için aktif/dinlenme ikili ayrımı (F1 skoru) ölçülmüştür.

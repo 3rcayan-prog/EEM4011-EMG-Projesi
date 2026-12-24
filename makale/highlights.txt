@@ -1,4 +1,4 @@
 A threshold set from other people separated activity from rest on public data
 Every score is reported beside a predictor that always answers active
-An unsmoothed single-channel threshold scored below that constant predictor
-Folds are split by participant, so no wearer sets their own threshold
+Smoothing and channel averaging each recovered most of the gain when used alone
+For one of 36 wearers the shared threshold misread most resting samples

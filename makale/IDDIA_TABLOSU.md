@@ -1,6 +1,6 @@
 # İddia Tablosu — EEM4011 Makale Planı
 
-**Makaledeki tablo numaraları (Hafta 5 sonrası):** Tablo 1 = literatür karşılaştırması, Tablo 2 = Notation, Tablo 3 = Settings, Tablo 4 = kat bazlı F1, Tablo 5 = karar sayıları.
+**Makaledeki tablo numaraları (24.12.2026 ek deneyler sonrası):** Tablo 1 = literatür karşılaştırması, Tablo 2 = Notation, Tablo 3 = Settings, Tablo 4 = kat bazlı F1, Tablo 5 = tüm kurallar (sabit katsayı), Tablo 6 = katsayısı eğitimden seçilen kurallar, Tablo 7 = karar sayıları.
 
 **Hedef dergi:** Biomedical Signal Processing and Control (Elsevier, `elsarticle`)
 **Yedek dergi:** IEEE Sensors Journal (IEEE, `ieeetran`)
@@ -26,12 +26,17 @@ On one public eight-channel forearm sEMG dataset and under subject-wise folds, a
 
 | # | İddia | Kanıt | Şekil / Tablo | Durum |
 |---|---|---|---|---|
-| 1 | 8 kanal RMS zarfı eşiklemesi, görülmemiş kişilerde hem penceresiz tek kanal eşiklemesini hem hep-aktif tahmini geçer. Kazanç yumuşatma ile kanal ortalamasının birleşik etkisidir; ikisi ayrı denenmedi. | 5 katlı GroupKFold test F1: 0.987 ± 0.007 / 0.708 ± 0.039 / 0.910 ± 0.004 (kat bazında 0.980–0.999), n = 5 kat, 36 kişi | Tablo 4, Şekil 3 | **var** |
-| 2 | F1 tek başına dinlenme tespitini nitelemez; değerlendirme kümesi aktif sınıfa doğru dengesizdir. | Hep-aktif referansının 0.910 alması. Gereken ek hesap: özgüllük, dengeli doğruluk ve MCC'nin aynı katlarda raporlanması; `class 0` dışlandıktan sonraki sınıf dağılımı | Tablo 4'e yeni sütunlar | yapılacak |
+| 1 | 8 kanal RMS zarfı eşiklemesi, görülmemiş kişilerde hem penceresiz tek kanal eşiklemesini hem hep-aktif tahmini geçer. Yumuşatma ve kanal ortalaması tek başlarına da kazancın çoğunu verir (dengeli doğruluk 0.768 → 0.904 ve 0.916; ikisi birlikte 0.978). | 5 katlı GroupKFold test F1: 0.987 ± 0.007 / 0.708 ± 0.039 / 0.910 ± 0.004 (kat bazında 0.980–0.999), n = 5 kat, 36 kişi | Tablo 4, 5, Şekil 3 | **var** |
+| 2 | F1 tek başına dinlenme tespitini nitelemez; değerlendirme kümesi aktif sınıfa doğru dengesizdir. | Hep-aktif: F1 0.910, dengeli doğruluk 0.500, MCC 0. Önerilen: F1 0.987, dengeli doğruluk 0.978, MCC 0.929. Kişi 30'da F1 0.933 iken özgüllük 0.412 | Tablo 5 | **var** |
 | 3 | Eşiğin aynı kayıttan seçilmesi (örneklem içi), kişi bazlı testten daha iyimser sonuç verir. | Şu an yalnız kişi 01'de örneklem içi F1 = 1.000 var. Gereken deney: 36 kişinin tamamında örneklem içi ve kişi bazlı F1'in aynı kişiler üzerinde yan yana hesaplanması | Yeni tablo | yapılacak |
 | 4 | Yöntem, hareket başlangıcını (onset) protez kontrolü için anlamlı bir gecikmeyle tespit eder ve yayımlanmış bir eşikleme yöntemiyle aynı katlarda karşılaştırılabilir. | Gereken deney: `class` geçişlerinden gerçek onset anı, zarfın eşiği ilk aşması tespit anı; gecikme ms cinsinden, kaçırılan olay sayısı ayrıca. Aynı katlarda yayımlanmış bir yöntem (TKEO tabanlı ya da çift eşik) yeniden koşulacak; kaynağı DOI'li seçilecek. Pencere nedenselliği (`center=False`) bu deneyde zorunlu | Tablo 4'e yeni satır, Şekil 4 | yapılacak |
 
-**Kanıtı "yapılacak" olan iddia sayısı: 3**
+| 5 | Katsayı eğitim kişilerinden seçildiğinde yumuşatılmış tek kanal önerilen kurala yaklaşır; kanal ortalamasının ek kazancı küçüktür. | Dengeli doğruluk 0.950'ye karşı 0.979; kişi bazında fark 0.028, %95 aralık 0.003–0.065, p = 0.004, 24/36 kişide önerilen daha iyi | Tablo 6 | **var** |
+| 6 | Solnik 2010 dedektörü yayımlanan katsayılarıyla bu cihaza ve başka kişilerin eşiğine aktarılamaz. | Dengeli doğruluk (8 kanal) 0.824, TKEO ile 0.567; katsayı seçilince 0.918 ve 0.861. Verinin düşük etkin örnekleme hızı nedeniyle TKEO'nun genel olarak kötü olduğu anlamına gelmez | Tablo 5, 6 | **var** |
+
+(İddia 4'ün gecikme kısmı hâlâ yapılacak; yayımlanmış yöntem kısmı iddia 6 ile yapıldı.)
+
+**Kanıtı "yapılacak" olan iddia sayısı: 2**
 
 ---
 

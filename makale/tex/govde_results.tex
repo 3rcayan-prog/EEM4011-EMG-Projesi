@@ -57,7 +57,115 @@ Section~\ref{sec:data}: the active state is the majority once the unmarked
 samples are removed. The baseline fell below that value on every fold. This
 does not mean that the baseline carries no information about rest, because the
 $F_1$ score of the active class gives no credit for resting samples that are
-recognised correctly.
+recognised correctly: its balanced accuracy was \sonuc{d.ham1.BA.ort}, against
+\sonuc{d.hep_aktif.BA.ort} for the reference predictor.
+
+\subsection{Smoothing and averaging taken separately}
+
+\emph{Each step on its own recovered most of the gain, and the two together did
+better than either.} With the fixed coefficient, smoothing the first channel raised
+its balanced accuracy from \sonuc{d.ham1.BA.ort} to \sonuc{d.yum1.BA.ort}, and
+averaging the eight channels without smoothing raised it to \sonuc{d.ham8.BA.ort};
+the proposed rule reached \sonuc{d.yum8.BA.ort} (Table~\ref{tab:ablation}). The
+per-participant difference between the proposed rule and the smoothed first channel
+was \sonuc{t.yum1.fark} (95\% interval \sonuc{t.yum1.alt} to \sonuc{t.yum1.ust}), and
+between the proposed rule and the unsmoothed average \sonuc{t.ham8.fark}
+(\sonuc{t.ham8.alt} to \sonuc{t.ham8.ust}). The result of a smoothed single channel
+depended on the channel: over the eight channels its balanced accuracy ranged from
+\sonuc{d.y3.BA.ort} to \sonuc{d.y7.BA.ort}. Replacing the centred window by a
+trailing one left the scores of the proposed rule almost unchanged.
+
+\begin{table}[t]
+\centering
+\caption{All rules with their fixed coefficients on the same \sonuc{kat.n}
+subject-wise folds (mean $\pm$ standard deviation over folds).}
+\label{tab:ablation}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{lccccc}
+\toprule
+Rule & $F_1$ & Sensitivity & Specificity & Balanced acc. & MCC \\
+\midrule
+Always active & $\sonuc{d.hep_aktif.F1.ort} \pm \sonuc{d.hep_aktif.F1.ss}$ & $\sonuc{d.hep_aktif.duyarlilik.ort} \pm \sonuc{d.hep_aktif.duyarlilik.ss}$ & $\sonuc{d.hep_aktif.ozgulluk.ort} \pm \sonuc{d.hep_aktif.ozgulluk.ss}$ & $\sonuc{d.hep_aktif.BA.ort} \pm \sonuc{d.hep_aktif.BA.ss}$ & $\sonuc{d.hep_aktif.MCC.ort} \pm \sonuc{d.hep_aktif.MCC.ss}$ \\
+\midrule
+Ch.~1, rectified & $\sonuc{d.ham1.F1.ort} \pm \sonuc{d.ham1.F1.ss}$ & $\sonuc{d.ham1.duyarlilik.ort} \pm \sonuc{d.ham1.duyarlilik.ss}$ & $\sonuc{d.ham1.ozgulluk.ort} \pm \sonuc{d.ham1.ozgulluk.ss}$ & $\sonuc{d.ham1.BA.ort} \pm \sonuc{d.ham1.BA.ss}$ & $\sonuc{d.ham1.MCC.ort} \pm \sonuc{d.ham1.MCC.ss}$ \\
+Ch.~1, smoothed & $\sonuc{d.yum1.F1.ort} \pm \sonuc{d.yum1.F1.ss}$ & $\sonuc{d.yum1.duyarlilik.ort} \pm \sonuc{d.yum1.duyarlilik.ss}$ & $\sonuc{d.yum1.ozgulluk.ort} \pm \sonuc{d.yum1.ozgulluk.ss}$ & $\sonuc{d.yum1.BA.ort} \pm \sonuc{d.yum1.BA.ss}$ & $\sonuc{d.yum1.MCC.ort} \pm \sonuc{d.yum1.MCC.ss}$ \\
+8 ch., rectified & $\sonuc{d.ham8.F1.ort} \pm \sonuc{d.ham8.F1.ss}$ & $\sonuc{d.ham8.duyarlilik.ort} \pm \sonuc{d.ham8.duyarlilik.ss}$ & $\sonuc{d.ham8.ozgulluk.ort} \pm \sonuc{d.ham8.ozgulluk.ss}$ & $\sonuc{d.ham8.BA.ort} \pm \sonuc{d.ham8.BA.ss}$ & $\sonuc{d.ham8.MCC.ort} \pm \sonuc{d.ham8.MCC.ss}$ \\
+8 ch., smoothed (proposed) & $\sonuc{d.yum8.F1.ort} \pm \sonuc{d.yum8.F1.ss}$ & $\sonuc{d.yum8.duyarlilik.ort} \pm \sonuc{d.yum8.duyarlilik.ss}$ & $\sonuc{d.yum8.ozgulluk.ort} \pm \sonuc{d.yum8.ozgulluk.ss}$ & $\sonuc{d.yum8.BA.ort} \pm \sonuc{d.yum8.BA.ss}$ & $\sonuc{d.yum8.MCC.ort} \pm \sonuc{d.yum8.MCC.ss}$ \\
+\quad same, trailing window & $\sonuc{d.geri8.F1.ort} \pm \sonuc{d.geri8.F1.ss}$ & $\sonuc{d.geri8.duyarlilik.ort} \pm \sonuc{d.geri8.duyarlilik.ss}$ & $\sonuc{d.geri8.ozgulluk.ort} \pm \sonuc{d.geri8.ozgulluk.ss}$ & $\sonuc{d.geri8.BA.ort} \pm \sonuc{d.geri8.BA.ss}$ & $\sonuc{d.geri8.MCC.ort} \pm \sonuc{d.geri8.MCC.ss}$ \\
+\midrule
+Solnik, ch.~1 & $\sonuc{d.sol1.F1.ort} \pm \sonuc{d.sol1.F1.ss}$ & $\sonuc{d.sol1.duyarlilik.ort} \pm \sonuc{d.sol1.duyarlilik.ss}$ & $\sonuc{d.sol1.ozgulluk.ort} \pm \sonuc{d.sol1.ozgulluk.ss}$ & $\sonuc{d.sol1.BA.ort} \pm \sonuc{d.sol1.BA.ss}$ & $\sonuc{d.sol1.MCC.ort} \pm \sonuc{d.sol1.MCC.ss}$ \\
+Solnik, 8 ch. & $\sonuc{d.sol8.F1.ort} \pm \sonuc{d.sol8.F1.ss}$ & $\sonuc{d.sol8.duyarlilik.ort} \pm \sonuc{d.sol8.duyarlilik.ss}$ & $\sonuc{d.sol8.ozgulluk.ort} \pm \sonuc{d.sol8.ozgulluk.ss}$ & $\sonuc{d.sol8.BA.ort} \pm \sonuc{d.sol8.BA.ss}$ & $\sonuc{d.sol8.MCC.ort} \pm \sonuc{d.sol8.MCC.ss}$ \\
+Solnik + TKEO, ch.~1 & $\sonuc{d.tkeo1.F1.ort} \pm \sonuc{d.tkeo1.F1.ss}$ & $\sonuc{d.tkeo1.duyarlilik.ort} \pm \sonuc{d.tkeo1.duyarlilik.ss}$ & $\sonuc{d.tkeo1.ozgulluk.ort} \pm \sonuc{d.tkeo1.ozgulluk.ss}$ & $\sonuc{d.tkeo1.BA.ort} \pm \sonuc{d.tkeo1.BA.ss}$ & $\sonuc{d.tkeo1.MCC.ort} \pm \sonuc{d.tkeo1.MCC.ss}$ \\
+Solnik + TKEO, 8 ch. & $\sonuc{d.tkeo8.F1.ort} \pm \sonuc{d.tkeo8.F1.ss}$ & $\sonuc{d.tkeo8.duyarlilik.ort} \pm \sonuc{d.tkeo8.duyarlilik.ss}$ & $\sonuc{d.tkeo8.ozgulluk.ort} \pm \sonuc{d.tkeo8.ozgulluk.ss}$ & $\sonuc{d.tkeo8.BA.ort} \pm \sonuc{d.tkeo8.BA.ss}$ & $\sonuc{d.tkeo8.MCC.ort} \pm \sonuc{d.tkeo8.MCC.ss}$ \\
+\bottomrule
+\end{tabular}
+
+\vspace{2pt}
+{\footnotesize Ch.: channel. Solnik: detector of \cite{Solnik2010} with the threshold taken from the
+training participants. Coefficient 3 for all rules except the TKEO forms (15).}
+\end{table}
+
+\subsection{Published detector and choice of coefficient}
+
+\emph{The published detector did not transfer with its published coefficients, and
+part of that gap was due to the coefficient.} With the fixed values its balanced
+accuracy was \sonuc{d.sol8.BA.ort} on eight channels without the energy operator and
+\sonuc{d.tkeo8.BA.ort} with it, and nearly all errors were missed active samples
+(Table~\ref{tab:ablation}). When each coefficient was chosen on the training
+participants, these values rose to \sonuc{s.sol8.BA.ort} and \sonuc{s.tkeo8.BA.ort}
+(Table~\ref{tab:secimli}). The proposed rule changed little, from
+\sonuc{d.yum8.BA.ort} to \sonuc{s.yum8.BA.ort}, because the selected coefficients,
+\sonuc{s.yum8.h.min} to \sonuc{s.yum8.h.max}, lay close to the fixed value of 3.
+
+The choice of coefficient also narrowed the distance to the smoothed first channel.
+It then reached a balanced accuracy of \sonuc{s.yum1.BA.ort}, and the difference
+from the proposed rule was \sonuc{u.yum1.fark} (95\% interval \sonuc{u.yum1.alt} to
+\sonuc{u.yum1.ust}, Holm-corrected $p \sonuc{u.yum1.p}$); the proposed rule was better
+in \sonuc{u.yum1.iyi} of \sonuc{veri.kisi} participants. Every other comparison in
+both settings gave $p < 0.001$.
+
+\begin{table}[t]
+\centering
+\caption{Rules with the coefficient chosen on the training participants of each fold.
+The last two columns compare the proposed rule with each other rule over
+\sonuc{veri.kisi} held-out participants.}
+\label{tab:secimli}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{lccccc}
+\toprule
+ & Chosen & & Balanced & Difference in balanced & Proposed \\
+Rule & coeff. & $F_1$ & accuracy & accuracy [95\% interval] & better in \\
+\midrule
+Ch.~1, rectified & \sonuc{s.ham1.h.min}--\sonuc{s.ham1.h.max} & $\sonuc{s.ham1.F1.ort} \pm \sonuc{s.ham1.F1.ss}$ & $\sonuc{s.ham1.BA.ort} \pm \sonuc{s.ham1.BA.ss}$ & $\sonuc{u.ham1.fark}$ [\sonuc{u.ham1.alt}, \sonuc{u.ham1.ust}] & \sonuc{u.ham1.iyi} \\
+Ch.~1, smoothed & \sonuc{s.yum1.h.min}--\sonuc{s.yum1.h.max} & $\sonuc{s.yum1.F1.ort} \pm \sonuc{s.yum1.F1.ss}$ & $\sonuc{s.yum1.BA.ort} \pm \sonuc{s.yum1.BA.ss}$ & $\sonuc{u.yum1.fark}$ [\sonuc{u.yum1.alt}, \sonuc{u.yum1.ust}] & \sonuc{u.yum1.iyi} \\
+8 ch., rectified & \sonuc{s.ham8.h.min}--\sonuc{s.ham8.h.max} & $\sonuc{s.ham8.F1.ort} \pm \sonuc{s.ham8.F1.ss}$ & $\sonuc{s.ham8.BA.ort} \pm \sonuc{s.ham8.BA.ss}$ & $\sonuc{u.ham8.fark}$ [\sonuc{u.ham8.alt}, \sonuc{u.ham8.ust}] & \sonuc{u.ham8.iyi} \\
+8 ch., smoothed (proposed) & \sonuc{s.yum8.h.min}--\sonuc{s.yum8.h.max} & $\sonuc{s.yum8.F1.ort} \pm \sonuc{s.yum8.F1.ss}$ & $\sonuc{s.yum8.BA.ort} \pm \sonuc{s.yum8.BA.ss}$ & -- & -- \\
+\midrule
+Solnik, ch.~1 & \sonuc{s.sol1.h.min}--\sonuc{s.sol1.h.max} & $\sonuc{s.sol1.F1.ort} \pm \sonuc{s.sol1.F1.ss}$ & $\sonuc{s.sol1.BA.ort} \pm \sonuc{s.sol1.BA.ss}$ & $\sonuc{u.sol1.fark}$ [\sonuc{u.sol1.alt}, \sonuc{u.sol1.ust}] & \sonuc{u.sol1.iyi} \\
+Solnik, 8 ch. & \sonuc{s.sol8.h.min}--\sonuc{s.sol8.h.max} & $\sonuc{s.sol8.F1.ort} \pm \sonuc{s.sol8.F1.ss}$ & $\sonuc{s.sol8.BA.ort} \pm \sonuc{s.sol8.BA.ss}$ & $\sonuc{u.sol8.fark}$ [\sonuc{u.sol8.alt}, \sonuc{u.sol8.ust}] & \sonuc{u.sol8.iyi} \\
+Solnik + TKEO, ch.~1 & \sonuc{s.tkeo1.h.max} & $\sonuc{s.tkeo1.F1.ort} \pm \sonuc{s.tkeo1.F1.ss}$ & $\sonuc{s.tkeo1.BA.ort} \pm \sonuc{s.tkeo1.BA.ss}$ & $\sonuc{u.tkeo1.fark}$ [\sonuc{u.tkeo1.alt}, \sonuc{u.tkeo1.ust}] & \sonuc{u.tkeo1.iyi} \\
+Solnik + TKEO, 8 ch. & \sonuc{s.tkeo8.h.min}--\sonuc{s.tkeo8.h.max} & $\sonuc{s.tkeo8.F1.ort} \pm \sonuc{s.tkeo8.F1.ss}$ & $\sonuc{s.tkeo8.BA.ort} \pm \sonuc{s.tkeo8.BA.ss}$ & $\sonuc{u.tkeo8.fark}$ [\sonuc{u.tkeo8.alt}, \sonuc{u.tkeo8.ust}] & \sonuc{u.tkeo8.iyi} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Individual participants}
+
+\emph{The transferred threshold worked for most participants but failed for one.}
+With the fixed coefficient the median balanced accuracy of the proposed rule over
+participants was \sonuc{p.yum8.BA.med}. Specificity was below 0.95 in
+\sonuc{az.ozgulluk} participants and sensitivity below 0.95 in \sonuc{az.duyarlilik}.
+The weakest case was participant~\sonuc{kotu.kisi}, with a specificity of
+\sonuc{kotu.ozgulluk} and a balanced accuracy of \sonuc{kotu.BA}: more than half of
+that participant's resting samples were read as active, although the $F_1$ score was
+still \sonuc{kotu.F1}. Without any threshold, the mean AUC over participants was
+\sonuc{p.yum8.AUC.ort} for the proposed envelope, \sonuc{p.yum1.AUC.ort} for the
+smoothed first channel, and \sonuc{p.sol8.AUC.ort} and \sonuc{p.tkeo8.AUC.ort} for the
+eight-channel published detector without and with the energy operator.
 
 \subsection{Preliminary split}
 

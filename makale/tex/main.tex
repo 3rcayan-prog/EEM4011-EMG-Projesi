@@ -19,6 +19,8 @@
 \usepackage{tikz}
 \usetikzlibrary{positioning,arrows.meta}
 \usepackage{url}
+\usepackage{orcidlink} %% hyperref yukler; asagidaki satir baglanti kutularini gizler
+\hypersetup{hidelinks}
 
 %% --- Sonuc makrolari: \sonuc{anahtar}. Deger yoksa PDF'te kalin "??anahtar" cikar. ---
 \makeatletter
@@ -32,14 +34,19 @@
 \begin{document}
 \begin{frontmatter}
 
-%% HAFTA 5-A -- Baslik, yazarlar ve ozet Adim 6'da yazilacak.
 \title{Rest and activity detection from bracelet surface EMG without per-user calibration: a subject-wise evaluation}
 
-%% YAZAR LISTESI GECICIDIR. Hoca yazarlari ve eslesmeleri final sinavinda
-%% belirleyecegini bildirdi; su an yalniz ogrenci yazar olarak duruyor.
-%% Danisman eklenecekse: Meral Kilicarslan Ouach, ORCID 0000-0002-1086-5273.
-\author[aff1]{G\"{o}khan Er\c{c}ayan\corref{cor1}}
+%% Yazar sirasi: ogrenci, sonra danisman ve diger ogretim uyeleri (24.12.2026).
+%% ORCID'lerin denetim basamaklari dogrulandi. Kurum HERKES icin ayni yazildi;
+%% yazarlarin kurumlarini kendileri teyit etmelidir.
+%% Hoca yazar eslesmelerini final sinavinda belirleyecegini bildirdi.
+\author[aff1]{G\"{o}khan Er\c{c}ayan\,\orcidlink{0009-0008-4128-3832}\corref{cor1}}
 \ead{gokhanercayan04@gmail.com}
+\author[aff1]{Meral K\i l\i \c{c}arslan Ouach\,\orcidlink{0000-0002-1086-5273}}
+\author[aff1]{Ceylan \c{C}i\c{c}ek\,\orcidlink{0009-0004-9822-0171}}
+\author[aff1]{Bu\u{g}ra Hatipo\u{g}lu\,\orcidlink{0000-0003-2813-5612}}
+\author[aff1]{Tolga Eren\,\orcidlink{0000-0001-5577-6752}}
+\author[aff1]{Murat L\"{u}y\,\orcidlink{0000-0002-2378-0009}}
 \cortext[cor1]{Corresponding author}
 \affiliation[aff1]{organization={Department of Electrical and Electronics
                                  Engineering},
@@ -56,21 +63,23 @@ how a simple threshold performs when it is set only from other people's data.
 recordings from \sonuc{veri.kisi} participants. A 200-sample moving
 root-mean-square envelope was averaged over the channels and compared with the
 mean plus three standard deviations of the training participants' resting samples.
-Under \sonuc{kat.n}-fold subject-wise cross-validation, the sample-wise $F_1$
-score of the active class was compared with that of a threshold on one rectified,
-unsmoothed channel and of a predictor that always answers ``active''. Unmarked
-samples, \sonuc{veri.disarida}\% of the recordings, were not scored.
-\textbf{Results:} The envelope threshold reached $\sonuc{yeni.ort} \pm
-\sonuc{yeni.ss}$ (mean $\pm$ standard deviation over folds), the single-channel
-threshold $\sonuc{base.ort} \pm \sonuc{base.ss}$, and the constant predictor
-$\sonuc{dummy.ort} \pm \sonuc{dummy.ss}$. The envelope threshold exceeded the
-constant predictor on every fold; the single-channel threshold fell below it on
-every fold.
-\textbf{Conclusions:} On this dataset a threshold set from other people separated
-activity from rest without calibration to the wearer. The gain combines smoothing
-and channel averaging, which were not tested separately. The high score of the
-constant predictor shows that $F_1$ should be reported beside such a reference.
-Detection latency was not measured.
+Under \sonuc{kat.n}-fold subject-wise cross-validation we compared it with an
+unsmoothed single channel, with smoothing or averaging alone, with a published
+onset detector, and with a constant ``active'' answer. Unmarked samples,
+\sonuc{veri.disarida}\% of the recordings, were not scored.
+\textbf{Results:} The sample-wise $F_1$ score was $\sonuc{yeni.ort} \pm
+\sonuc{yeni.ss}$ for the envelope threshold, $\sonuc{base.ort} \pm
+\sonuc{base.ss}$ for the unsmoothed channel and $\sonuc{dummy.ort} \pm
+\sonuc{dummy.ss}$ for the constant answer; balanced accuracy was
+\sonuc{d.yum8.BA.ort}, \sonuc{d.ham1.BA.ort} and \sonuc{d.hep_aktif.BA.ort}. With
+the threshold coefficient chosen on the training participants, smoothing alone
+reached a balanced accuracy of \sonuc{s.yum1.BA.ort}, averaging alone
+\sonuc{s.ham8.BA.ort}, and both together \sonuc{s.yum8.BA.ort}. In one
+participant most resting samples were read as active.
+\textbf{Conclusions:} A threshold set from other people separated activity from
+rest for most wearers of this device. Smoothing and averaging each gave most of
+the gain, and their combination a smaller further one. Detection latency was not
+measured.
 \end{abstract}
 
 \begin{keyword}
@@ -139,6 +148,9 @@ resting samples of the training participants. The contributions are:
   \item a comparison, on the same folds, with a threshold on one rectified
   channel and with a predictor that always answers ``active'', which shows how
   much of the score follows from class balance alone;
+  \item a separation of the two processing steps, smoothing and channel
+  averaging, and a test of a published onset detector \cite{Solnik2010} under the
+  same transfer of the threshold between people;
   \item openly available code and result files behind every reported value.
 \end{itemize}
 The detector itself is standard, and detection latency is not measured.
@@ -198,31 +210,33 @@ resting samples of other participants, separated active from resting samples in
 sample-wise $F_1$ score of $\sonuc{yeni.ort} \pm \sonuc{yeni.ss}$ over
 \sonuc{kat.n} subject-wise folds. A threshold on one rectified, unsmoothed
 channel reached $\sonuc{base.ort} \pm \sonuc{base.ss}$, and always answering
-``active'' reached $\sonuc{dummy.ort} \pm \sonuc{dummy.ss}$. On this dataset a
-threshold taken from other people was therefore usable without calibrating to the
-wearer.
+``active'' reached $\sonuc{dummy.ort} \pm \sonuc{dummy.ss}$. Balanced accuracy,
+which gives the constant answer \sonuc{d.hep_aktif.BA.ort}, was
+\sonuc{d.yum8.BA.ort} for the envelope rule. Smoothing and channel averaging each
+accounted for most of the improvement when used alone, and the two together
+improved on either.
 
-The result has clear limits. The gain combines smoothing and channel averaging,
-which were not tested separately. The scored set is dominated by active samples,
-so the margin over the constant answer is the more informative figure than the
-score alone. The unmarked samples, \sonuc{veri.disarida}\% of the recordings,
-were not scored, and the window is centred, so nothing is claimed about latency.
+The result has clear limits. In one participant of \sonuc{veri.kisi} the
+transferred threshold read most resting samples as active, so a check on the
+individual wearer is still advisable. The unmarked samples,
+\sonuc{veri.disarida}\% of the recordings, were not scored, and onset delay was
+not measured, so nothing is claimed about latency.
 
-Future work should test the two steps separately, report specificity, balanced
-accuracy and the Matthews correlation coefficient for each participant, and
-measure onset delay with a trailing window beside a published detector on the
-same folds.
+Future work should measure onset delay from the label transitions, repeat the
+comparison with a published detector on recordings sampled fast enough for its
+filters, and test the transferred threshold on a second device.
 
 %% BEYANLAR -- basliklar hocanin elsarticle iskeletinden ve derginin kilavuzundan.
 \section*{CRediT authorship contribution statement}
 \textbf{G\"{o}khan Er\c{c}ayan:} Methodology, Software, Formal analysis,
 Visualization, Writing -- review \& editing.
-%% Yazar listesi final sinavinda belirlenecek; roller o zaman guncellenir.
+% TODO: diger bes yazarin CRediT rolleri kendilerinden alinip buraya eklenecek.
+%% Rol uydurulmaz; dergi her yazar icin en az bir rol ister.
 
 \section*{Declaration of competing interest}
-The author declares no known competing financial interests or personal
-relationships that could have appeared to influence the work reported in this
-paper.
+The authors declare that they have no known competing financial interests or
+personal relationships that could have appeared to influence the work reported in
+this paper.
 
 \section*{Funding}
 This research did not receive any specific grant from funding agencies in the
@@ -240,11 +254,11 @@ The recordings are available from the UCI Machine Learning Repository
 the result files and the scripts behind the reported values are available at
 \url{https://github.com/3rcayan-prog/EEM4011-EMG-Projesi}.
 
-%% Metin hocanin 18.12.2026'da verdigi metindir; degistirilmeden kullanilmistir.
+%% Metin hocanin 18.12.2026'da verdigi metindir; yalniz yazar sayisi cogul yapildi.
 \section*{Use of generative AI}
 Generative AI assistants were used to identify and correct \LaTeX{} errors in the
-manuscript source. After using these tools, the author reviewed and edited the
-content as needed and takes full responsibility for the content of the published
+manuscript source. After using these tools, the authors reviewed and edited the
+content as needed and take full responsibility for the content of the published
 article.
 
 \bibliographystyle{elsarticle-num}

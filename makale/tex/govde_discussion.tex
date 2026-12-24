@@ -6,18 +6,35 @@
 \section{Discussion}
 \label{sec:discussion}
 
-The two threshold rules differ in two respects. The proposed rule smooths each
-channel with a moving root mean square over $W$ samples and then averages the
-eight channels; the baseline does neither. The gap in Table~\ref{tab:folds}
-therefore reflects both steps together, and this study does not separate them.
-Each has a plausible role. A rectified raw signal returns towards zero many
-times within one contraction, so a sample-by-sample threshold on it misses
-active samples whichever channel is used, and the moving window removes that
-effect. The eight sensors also sit over different muscles, so a given channel
-may stay near its resting level during a gesture that does not recruit the
-muscle beneath it, whereas the average rises when activity appears under any
-sensor. Applying the moving window to one channel alone would tell the two
-effects apart.
+The proposed rule and the baseline differ in smoothing and in channel averaging, and
+the additional comparisons show that neither step alone explains the gain. Both act
+against the same weakness. A rectified raw signal returns towards zero many times
+within one contraction, so a sample-by-sample threshold on it misses active samples.
+A moving window fills those gaps over time, and an average over eight sensors fills
+them across space, which may be why either step recovered most of the loss.
+Averaging has a second use. The eight sensors sit over different muscles, and a
+smoothed single channel gave a balanced accuracy anywhere from \sonuc{d.y3.BA.ort} to
+\sonuc{d.y7.BA.ort} depending on which channel was taken; the average avoids that
+choice. The size of its advantage should not be overstated. Against a smoothed first
+channel whose coefficient was chosen on the training participants, the difference in
+balanced accuracy was \sonuc{u.yum1.fark}, with an interval that starts at
+\sonuc{u.yum1.alt}.
+
+The published detector needs a careful reading. It was designed for a threshold set
+from the baseline of the same signal, and its 30--300~Hz band assumes a signal sampled
+well above the rate of this bracelet. The recorded values here change about
+\sonuc{tekrar.hz} times per second, so much of what the filter and the energy operator
+receive are steps between repeated values. The comparison therefore shows what happens
+when the detector is moved unchanged to this device and to other people's baselines. It
+does not show that the energy operator is inferior on laboratory recordings, where it
+improved onset detection \cite{Solnik2010}. The published detector also smooths over a
+much shorter time than the 200-sample window, and that difference was not isolated.
+
+One participant shows the price of having no calibration. The resting level of
+participant~\sonuc{kotu.kisi} lay above the threshold learned from the others for more
+than half of the scored rest, while the $F_1$ score stayed at \sonuc{kotu.F1}. A device
+could look for such a wearer with a short resting recording, which is far less than a
+full calibration but is no longer calibration-free.
 
 The baseline, at $\sonuc{base.ort} \pm \sonuc{base.ss}$, fell below the
 reference predictor's $\sonuc{dummy.ort} \pm \sonuc{dummy.ss}$ on every fold.
@@ -32,12 +49,11 @@ implementation: no model is fitted, the only quantity transferred from the
 training participants is one scalar, and the per-sample cost is that of a
 moving average over $W$ samples. Its practical value, however, is limited by
 what was measured. The evaluation establishes that active and resting samples
-can be separated across unseen participants on this dataset; it does not
+can be separated for most unseen participants on this dataset; it does not
 establish how quickly a transition is detected, which is the quantity a
-prosthesis controller is specified against. The window used here is centred,
-so each decision draws on samples that follow it in time, and a causal
-implementation would have to be evaluated separately. For the same reason the
-present results should be read as evidence about sample-wise separability and
+prosthesis controller is specified against. A trailing window, which an online
+device would need, kept the sample-wise scores, but its delay was not measured.
+The present results should therefore be read as evidence about sample-wise separability and
 not as evidence about latency.
 
 \section{Limitations}
@@ -49,21 +65,15 @@ not as evidence about latency.
   limb loss. \emph{Next step:} repeat the comparison on a second open sEMG
   dataset recorded with different hardware.
 
-  \item \textbf{Baseline.} The baseline omits both the moving window and the
-  averaging over channels, so the gain cannot be assigned to either step.
-  \emph{Next step:} score a smoothed single channel and an unsmoothed
-  eight-channel average on the same folds.
+  \item \textbf{Protocol.} The per-participant differences are paired, but the
+  participants of one fold share a threshold and the folds share training data, so the
+  \sonuc{veri.kisi} values are not fully independent. The additional comparisons were
+  planned after the primary result was known. \emph{Next step:} repeat them on a
+  dataset that played no part in their design.
 
-  \item \textbf{Protocol.} Scores were aggregated over \sonuc{kat.n} folds, so
-  no paired statistical test could be applied: with five paired values the
-  smallest attainable $p$ value is above the conventional threshold.
-  \emph{Next step:} produce one score per held-out participant and report a
-  paired difference with an interval.
-
-  \item \textbf{Metric.} The $F_1$ score of the active class was used alone,
-  and the scored set is dominated by that class, as the reference predictor's
-  \sonuc{dummy.ort} shows. \emph{Next step:} report specificity, balanced
-  accuracy and the Matthews correlation coefficient on the same folds.
+  \item \textbf{Metric.} All scores are computed per sample, and neighbouring samples
+  are strongly dependent, so they do not say how many contractions were found or
+  missed. \emph{Next step:} score whole contractions beside single samples.
 
   \item \textbf{Excluded samples.} The unmarked samples, which are
   \sonuc{veri.disarida}\% of the recordings, were removed from scoring. These
@@ -72,23 +82,24 @@ not as evidence about latency.
   transitions and score those regions explicitly.
 
   \item \textbf{Method.} No digital filtering, amplitude normalisation or
-  peak-picking stage was applied, so the results say
+  peak-picking stage was applied in the proposed rule, so the results say
   nothing about those stages. \emph{Next step:} add each stage in turn
   and measure its effect under the same protocol.
 
-  \item \textbf{Causality.} The moving window is centred, so a decision at
-  index $n$ uses samples after $n$. \emph{Next step:} repeat the analysis with
-  a trailing window and report the change.
+  \item \textbf{Causality.} The window of the proposed rule is centred, so a decision at
+  index $n$ uses samples after $n$. A trailing window gave almost the same sample-wise
+  scores, but its delay at an onset was not measured. \emph{Next step:} measure that
+  delay from the label transitions.
 
-  \item \textbf{Sampling rate.} The files are stamped at one-millisecond
-  intervals, while the bracelet is reported to sample at 200~Hz
-  \cite{Pizzolato2017,Phinyomark2018}. Neighbouring records may therefore repeat
-  the same measurement, and the sample counts reported here may overstate the
-  amount of independent data. \emph{Next step:} count repeated consecutive
-  records and repeat the analysis at the native rate.
+  \item \textbf{Sampling rate.} The files are stamped at one-millisecond intervals, while
+  the bracelet is reported to sample at 200~Hz \cite{Pizzolato2017,Phinyomark2018} and
+  \sonuc{tekrar.yuzde}\% of the rows repeat the row before them. The sample counts
+  therefore overstate the amount of independent data. \emph{Next step:} repeat the
+  analysis on recordings that keep the native sampling instants.
 
-  \item \textbf{Comparison.} No published activation detector was re-run under
-  this protocol, so the proposed rule is compared only against a baseline of
-  our own construction. \emph{Next step:} re-run one published, openly
-  implemented detector on the same folds.
+  \item \textbf{Comparison.} One published detector was re-implemented from its
+  description and run outside the conditions it was designed for, with a transferred
+  threshold and a low effective sampling rate. \emph{Next step:} compare the rules on
+  recordings sampled at 1~kHz or more, with thresholds from the wearer's own baseline as
+  well as from other people.
 \end{itemize}
