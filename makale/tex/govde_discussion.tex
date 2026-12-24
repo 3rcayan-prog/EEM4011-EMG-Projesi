@@ -6,26 +6,26 @@
 \section{Discussion}
 \label{sec:discussion}
 
-Averaging the eight channels before thresholding accounts for almost the whole
-difference between the two rules, since the two differ in nothing else: the
-threshold is formed the same way, from the same resting samples, and applied
-with the same comparison. The bracelet is worn without anatomical alignment, so
-a given channel may sit over a muscle that a particular gesture does not
-recruit; a single channel then stays near its resting level while the hand is
-active, which produces false negatives. The average over the eight channels
-rises whenever activity appears under any sensor, and this is consistent with
-the counts of Table~\ref{tab:counts}, where false negatives outnumbered false
-positives by more than two orders of magnitude even for the proposed rule.
+The two threshold rules differ in two respects. The proposed rule smooths each
+channel with a moving root mean square over $W$ samples and then averages the
+eight channels; the baseline does neither. The gap in Table~\ref{tab:folds}
+therefore reflects both steps together, and this study does not separate them.
+Each has a plausible role. A rectified raw signal returns towards zero many
+times within one contraction, so a sample-by-sample threshold on it misses
+active samples whichever channel is used, and the moving window removes that
+effect. The eight sensors also sit over different muscles, so a given channel
+may stay near its resting level during a gesture that does not recruit the
+muscle beneath it, whereas the average rises when activity appears under any
+sensor. Applying the moving window to one channel alone would tell the two
+effects apart.
 
-The baseline is not merely noisier than the proposed rule but less useful than
-making no measurement at all: at $\sonuc{base.ort} \pm \sonuc{base.ss}$ it fell
-below the reference predictor's $\sonuc{dummy.ort} \pm \sonuc{dummy.ss}$ on
-every fold. A rule that scores below a constant answer has not demonstrated
-that it carries information about the resting state, and reporting the
-single-channel threshold alone, without that reference, would have given a
-misleading impression of what the simplest approach achieves on this dataset.
-This is the reason the reference predictor is reported beside every result
-rather than only in passing.
+The baseline, at $\sonuc{base.ort} \pm \sonuc{base.ss}$, fell below the
+reference predictor's $\sonuc{dummy.ort} \pm \sonuc{dummy.ss}$ on every fold.
+This says as much about the metric as about the baseline. The $F_1$ score of the
+active class rewards a constant ``active'' answer for the class balance of the
+scored set and ignores correctly recognised rest. Reporting the baseline without
+the reference predictor would have hidden this, which is why the two are shown
+side by side.
 
 The proposed rule is cheap in the sense that matters for an embedded
 implementation: no model is fitted, the only quantity transferred from the
@@ -49,6 +49,11 @@ not as evidence about latency.
   limb loss. \emph{Next step:} repeat the comparison on a second open sEMG
   dataset recorded with different hardware.
 
+  \item \textbf{Baseline.} The baseline omits both the moving window and the
+  averaging over channels, so the gain cannot be assigned to either step.
+  \emph{Next step:} score a smoothed single channel and an unsmoothed
+  eight-channel average on the same folds.
+
   \item \textbf{Protocol.} Scores were aggregated over \sonuc{kat.n} folds, so
   no paired statistical test could be applied: with five paired values the
   smallest attainable $p$ value is above the conventional threshold.
@@ -67,19 +72,20 @@ not as evidence about latency.
   transitions and score those regions explicitly.
 
   \item \textbf{Method.} No digital filtering, amplitude normalisation or
-  peak-picking stage was applied, so the comparison isolates channel averaging
-  and says nothing about those stages. \emph{Next step:} add each stage in turn
+  peak-picking stage was applied, so the results say
+  nothing about those stages. \emph{Next step:} add each stage in turn
   and measure its effect under the same protocol.
 
   \item \textbf{Causality.} The moving window is centred, so a decision at
   index $n$ uses samples after $n$. \emph{Next step:} repeat the analysis with
   a trailing window and report the change.
 
-  \item \textbf{Sampling rate.} Samples are stamped at one-millisecond
-  intervals, but the native sampling rate of the bracelet is not reported in
-  the dataset description, so the effective bandwidth behind the envelope is
-  unknown. \emph{Next step:} confirm the acquisition rate from the device
-  specification and state it.
+  \item \textbf{Sampling rate.} The files are stamped at one-millisecond
+  intervals, while the bracelet is reported to sample at 200~Hz
+  \cite{Pizzolato2017,Phinyomark2018}. Neighbouring records may therefore repeat
+  the same measurement, and the sample counts reported here may overstate the
+  amount of independent data. \emph{Next step:} count repeated consecutive
+  records and repeat the analysis at the native rate.
 
   \item \textbf{Comparison.} No published activation detector was re-run under
   this protocol, so the proposed rule is compared only against a baseline of

@@ -15,11 +15,11 @@ operates on the raw channels as distributed.
 \begin{figure}[t]
   \centering
   \begin{tikzpicture}[
-    node distance = 6mm and 5mm,
+    node distance = 6mm and 4mm,
     blok/.style   = {draw, rounded corners=2pt, align=center, inner sep=4pt,
-                     font=\footnotesize, text width=21mm, minimum height=11mm},
-    veri/.style   = {draw, align=center, inner sep=4pt, font=\footnotesize,
-                     text width=23mm, minimum height=9mm},
+                     font=\scriptsize, text width=19.5mm, minimum height=11mm},
+    veri/.style   = {draw, align=center, inner sep=4pt, font=\scriptsize,
+                     text width=20.5mm, minimum height=9mm},
     ok/.style     = {-{Latex[length=1.6mm,width=1.2mm]}, thick}
   ]
     \node[veri] (raw)                      {Raw channels\\$x_1[n]\dots x_C[n]$};
@@ -54,10 +54,14 @@ Repository (DOI 10.24432/C5ZP5C, CC BY 4.0). The set contains
 with a MYO Thalmic bracelet carrying eight sensors spaced around the forearm.
 Each participant performed two series of static hand gestures, each gesture
 held for about three seconds with a pause of about three seconds between
-gestures. Each file has ten columns: a time stamp in milliseconds, eight raw
-channels, and a class label. Samples are stamped at one-millisecond intervals,
-so the record rate in the files is \sonuc{veri.fs}~Hz; the native sampling rate
-of the bracelet is not reported in the dataset description.
+gestures \cite{UCIEMG}. The study associated with the dataset recruited 37
+volunteers \cite{Lobov2018}; the distributed set holds \sonuc{veri.kisi}. Each
+file has ten columns: a time stamp in milliseconds, eight raw channels, and a
+class label. Samples are stamped at one-millisecond intervals, so the record
+rate in the files is \sonuc{veri.fs}~Hz, which is also the rate stated in the
+associated study \cite{Lobov2018}. The bracelet itself is reported to sample at
+200~Hz \cite{Pizzolato2017,Phinyomark2018}, so neighbouring records may not be
+independent measurements.
 
 The label column distinguishes three kinds of sample. Label~1 marks the hand at
 rest, labels~2--7 mark the gestures, and label~0 marks unmarked data, that is,
@@ -130,11 +134,11 @@ The threshold is estimated from the resting samples of the training
 participants only,
 \begin{equation}
   \tau \;=\; \mu_r + k\,\sigma_r,
-  \qquad
-  \mu_r,\sigma_r \ \text{computed over}\ \{\,e[n] : \text{label}=1,\ \text{participant}\in\mathcal{S}\,\},
   \label{eq:tau}
 \end{equation}
-with $k$ a fixed coefficient. Equation~\eqref{eq:tau} places the threshold a
+where $\mu_r$ and $\sigma_r$ are the mean and the standard deviation of $e[n]$
+over the samples with label~1 of the participants in $\mathcal{S}$, and $k$ is a
+fixed coefficient. Equation~\eqref{eq:tau} places the threshold a
 chosen number of standard deviations above the resting level, so that ordinary
 resting fluctuation stays below it; $k$ is dimensionless, and larger values make
 the detector more conservative. The decision is
@@ -150,15 +154,15 @@ the detector more conservative. The decision is
 \paragraph{Baseline}
 The baseline applies the same rule to the rectified first channel alone, that
 is, $e[n]$ in Equations~\eqref{eq:tau} and~\eqref{eq:dec} is replaced by
-$|x_1[n]|$ with no windowing. This is the simplest form of the amplitude
-threshold in common use, and it isolates the contribution of combining the
-eight channels into an envelope.
+$|x_1[n]|$ with no windowing. It therefore differs from the proposed method in
+two respects, the missing moving window and the use of one channel instead of
+eight, and the comparison measures the two together.
 
 \paragraph{Reference predictor}
 A predictor that answers ``active'' for every scored sample is included as a
-lower bound. It carries no information, so a method that does not exceed it has
-not demonstrated that it detects anything, and on an imbalanced set it can still
-score highly.
+reference level. It does not use the signal, yet on an imbalanced set it can
+still score highly, so the $F_1$ score of a detector is only meaningful beside
+it.
 
 \subsection{Evaluation protocol}
 \label{sec:protocol}
@@ -201,15 +205,13 @@ Algorithm~\ref{alg:detect} states the procedure as implemented.
 \For{each split $(\mathcal{S},\mathcal{T})$ grouped by participant}
   \State $R \gets \{\, e[n] : \mathrm{label}[n] = 1 \text{ and participant} \in \mathcal{S} \,\}$
   \State $\tau \gets \mathrm{mean}(R) + k \cdot \mathrm{std}(R)$
-  \For{each participant in $\mathcal{T}$}
-    \State discard every sample with $\mathrm{label}[n] = 0$
-    \For{each remaining sample $n$}
-      \If{$e[n] > \tau$} \State $\hat{y}[n] \gets 1$
-      \Else \State $\hat{y}[n] \gets 0$
-      \EndIf
-    \EndFor
-    \State evaluate $F_1$ against $\mathrm{label}[n] \in \{2,\dots,7\}$
+  \State $T \gets$ all samples of the participants in $\mathcal{T}$ with $\mathrm{label}[n] \neq 0$
+  \For{each sample $n \in T$}
+    \If{$e[n] > \tau$} \State $\hat{y}[n] \gets 1$
+    \Else \State $\hat{y}[n] \gets 0$
+    \EndIf
   \EndFor
+  \State evaluate $F_1$ once over $T$ against $\mathrm{label}[n] \in \{2,\dots,7\}$
 \EndFor
 \end{algorithmic}
 \end{algorithm}
@@ -236,7 +238,7 @@ reference predictor is therefore reported next to every result.
 Setting & Value & Reason \\
 \midrule
 Channels $C$              & 8                    & All sensors of the bracelet \\
-Window $W$                & 200 samples (200 ms) & Spans several bursts at the file rate \\
+Window $W$                & 200 samples (200 ms) & Same length as in \cite{Lobov2018} \\
 Window alignment          & centred              & As implemented \\
 Threshold coefficient $k$ & 3                    & Common choice for amplitude thresholds \\
 Rest label                & 1                    & Resting state of the protocol \\
@@ -248,7 +250,10 @@ Preliminary split         & \texttt{GroupShuffleSplit} & \sonuc{veri.egitimkisi}
 \end{tabularx}
 \end{table}
 
-The code that produces every number in this work is openly available at
+An AI assistant (Claude, Anthropic) was used to write the source code of
+Figure~\ref{fig:chain} and to adapt the scripts that tabulate the results and
+draw Figures~\ref{fig:envelope} and~\ref{fig:folds}. The code that produces
+every number in this work is openly available at
 \begin{center}
 \url{https://github.com/3rcayan-prog/EEM4011-EMG-Projesi}
 \end{center}

@@ -15,7 +15,7 @@
 On 72 eight-channel forearm sEMG recordings from 36 participants (UCI EMG Data for Gestures), thresholding the channel-averaged 200-sample RMS envelope at the resting mean plus three standard deviations, with the threshold estimated only from training participants, separated active from resting samples on unseen participants with a sample-wise F1 score of 0.987 ± 0.007 under 5-fold subject-wise cross-validation.
 
 **2. Protokol odaklı**
-Under a 5-fold subject-wise protocol in which no participant appears in both the training and the test set, a training-free multi-channel RMS envelope threshold reached a sample-wise rest/activity F1 score of 0.987 ± 0.007 across 36 participants, while the same rule applied to a single channel reached 0.708 ± 0.039.
+Under a 5-fold subject-wise protocol in which no participant appears in both the training and the test set, a training-free multi-channel RMS envelope threshold reached a sample-wise rest/activity F1 score of 0.987 ± 0.007 across 36 participants, while a threshold on one rectified, unsmoothed channel reached 0.708 ± 0.039.
 
 **3. Karşılaştırma odaklı**
 On one public eight-channel forearm sEMG dataset and under subject-wise folds, a training-free channel-averaged RMS envelope threshold separated rest from activity more accurately than both a single-channel amplitude threshold and an always-active predictor, and we report the class imbalance that limits what the F1 score alone can establish.
@@ -26,10 +26,10 @@ On one public eight-channel forearm sEMG dataset and under subject-wise folds, a
 
 | # | İddia | Kanıt | Şekil / Tablo | Durum |
 |---|---|---|---|---|
-| 1 | 8 kanal RMS zarfı eşiklemesi, görülmemiş kişilerde hem tek kanal eşiklemesini hem hep-aktif tahmini geçer. | 5 katlı GroupKFold test F1: 0.987 ± 0.007 / 0.708 ± 0.039 / 0.910 ± 0.004 (kat bazında 0.980–0.999), n = 5 kat, 36 kişi | Tablo 3, Şekil 3 | **var** |
-| 2 | F1 tek başına dinlenme tespitini nitelemez; değerlendirme kümesi aktif sınıfa doğru dengesizdir. | Hep-aktif referansının 0.910 alması. Gereken ek hesap: özgüllük, dengeli doğruluk ve MCC'nin aynı katlarda raporlanması; `class 0` dışlandıktan sonraki sınıf dağılımı | Tablo 3'e yeni sütunlar | yapılacak |
+| 1 | 8 kanal RMS zarfı eşiklemesi, görülmemiş kişilerde hem penceresiz tek kanal eşiklemesini hem hep-aktif tahmini geçer. Kazanç yumuşatma ile kanal ortalamasının birleşik etkisidir; ikisi ayrı denenmedi. | 5 katlı GroupKFold test F1: 0.987 ± 0.007 / 0.708 ± 0.039 / 0.910 ± 0.004 (kat bazında 0.980–0.999), n = 5 kat, 36 kişi | Tablo 4, Şekil 3 | **var** |
+| 2 | F1 tek başına dinlenme tespitini nitelemez; değerlendirme kümesi aktif sınıfa doğru dengesizdir. | Hep-aktif referansının 0.910 alması. Gereken ek hesap: özgüllük, dengeli doğruluk ve MCC'nin aynı katlarda raporlanması; `class 0` dışlandıktan sonraki sınıf dağılımı | Tablo 4'e yeni sütunlar | yapılacak |
 | 3 | Eşiğin aynı kayıttan seçilmesi (örneklem içi), kişi bazlı testten daha iyimser sonuç verir. | Şu an yalnız kişi 01'de örneklem içi F1 = 1.000 var. Gereken deney: 36 kişinin tamamında örneklem içi ve kişi bazlı F1'in aynı kişiler üzerinde yan yana hesaplanması | Yeni tablo | yapılacak |
-| 4 | Yöntem, hareket başlangıcını (onset) protez kontrolü için anlamlı bir gecikmeyle tespit eder ve yayımlanmış bir eşikleme yöntemiyle aynı katlarda karşılaştırılabilir. | Gereken deney: `class` geçişlerinden gerçek onset anı, zarfın eşiği ilk aşması tespit anı; gecikme ms cinsinden, kaçırılan olay sayısı ayrıca. Aynı katlarda yayımlanmış bir yöntem (TKEO tabanlı ya da çift eşik) yeniden koşulacak; kaynağı DOI'li seçilecek. Pencere nedenselliği (`center=False`) bu deneyde zorunlu | Tablo 3'e yeni satır, Şekil 4 | yapılacak |
+| 4 | Yöntem, hareket başlangıcını (onset) protez kontrolü için anlamlı bir gecikmeyle tespit eder ve yayımlanmış bir eşikleme yöntemiyle aynı katlarda karşılaştırılabilir. | Gereken deney: `class` geçişlerinden gerçek onset anı, zarfın eşiği ilk aşması tespit anı; gecikme ms cinsinden, kaçırılan olay sayısı ayrıca. Aynı katlarda yayımlanmış bir yöntem (TKEO tabanlı ya da çift eşik) yeniden koşulacak; kaynağı DOI'li seçilecek. Pencere nedenselliği (`center=False`) bu deneyde zorunlu | Tablo 4'e yeni satır, Şekil 4 | yapılacak |
 
 **Kanıtı "yapılacak" olan iddia sayısı: 3**
 

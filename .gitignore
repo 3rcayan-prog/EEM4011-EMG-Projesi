@@ -21,3 +21,6 @@ kaggle.json
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
+
+makale/Overleaf_yukle.zip
+makale/Makale_tam_onizleme.pdf
