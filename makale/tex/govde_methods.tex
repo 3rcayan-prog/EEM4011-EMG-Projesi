@@ -115,7 +115,7 @@ $\hat{y}[n]$  & Decision, $1$ active and $0$ rest                 & -- \\
 \subsection{Baseline, reference predictor and proposed method}
 \label{sec:rules}
 
-The primary comparison uses three decision rules. All three are training-free in
+\bag{Table}{tab:notation} lists the symbols. The primary comparison uses three decision rules. All three are training-free in
 the sense that no model is fitted; the only quantity carried from the training
 participants to the test participants is a scalar threshold.
 
@@ -192,7 +192,8 @@ participants, \sonuc{veri.egitimkisi} were assigned to training and
 \bag{Section}{sec:results} as a preliminary observation; it is not part of the
 cross-validated result.
 
-\bag{Algorithm}{alg:detect} states the procedure as implemented.
+\bag{Algorithm}{alg:detect} states the procedure as implemented, and \bag{Table}{tab:params}
+lists the settings.
 
 \begin{algorithm}[t]
 \caption{Rest/activity detection with a training-free envelope threshold.}
