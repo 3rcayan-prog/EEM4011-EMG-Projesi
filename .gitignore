@@ -24,3 +24,7 @@ __pycache__/
 
 makale/Overleaf_yukle.zip
 makale/Makale_tam_onizleme.pdf
+
+# Yerel derleme ciktilari
+makale/kurulum.log
+makale/derleme_ciktisi.txt
