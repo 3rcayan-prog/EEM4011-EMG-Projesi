@@ -45,7 +45,9 @@ quieter than the same person between two gestures, so a threshold fitted to that
 tends to sit too low, whereas a pool of people may already contain part of the variation met
 in use. This
 concerns a calibration made of rest alone; one that includes movement may do better and
-was not tested. Networks trained on many wearers of this armband have been shown to work
+was not tested. For naming gestures, calibration with contractions raised offline balanced
+accuracy in a recent comparison, yet did not significantly change how many targets 16 people
+reached in online control \cite{Hariri2026}. Networks trained on many wearers of this armband have been shown to work
 without calibration for naming gestures \cite{Eddy2024} and for labelling each time step
 \cite{ReactEMG2025}. Here a single number taken from about ten people was enough for the
 simpler step of finding activity. The two approaches were not compared directly.
@@ -53,7 +55,9 @@ simpler step of finding activity. The two approaches were not compared directly.
 No calibration still has a price. In the first dataset the resting level of
 participant~\sonuc{kotu.kisi} lay above the shared threshold for more than half of the scored
 rest, while the $F_1$ score stayed at \sonuc{kotu.F1}, and in the second the balanced
-accuracy was below 0.8 in \sonuc{e.uci.yum8.az80} of \sonuc{e.n} people. A resting calibration
+accuracy was below 0.8 in \sonuc{e.uci.yum8.az80} of \sonuc{e.n} people. Scherrer et al.\
+met the same problem: one of their six participants had larger signals than the rest, and
+thresholds from the others gave that person many false detections \cite{Scherrer2026}. A resting calibration
 would not have been a safe remedy, since it helped only \sonuc{e.zayif.iyi} of these
 \sonuc{e.zayif.n} and left more people below that level overall.
 
@@ -79,7 +83,8 @@ delay of the whole controller has been estimated at about 100 to 125~ms
 
 \begin{itemize}
   \item \textbf{Data.} Two public datasets from two laboratories, but one model of
-  bracelet, hand gestures only, and no participants reported to have limb loss. The threshold is
+  bracelet, hand gestures only, and no participants reported to have limb loss. Results were not
+  compared between sexes or age groups. The threshold is
   expressed in the units of that bracelet. \emph{Next step:} repeat the transfer on
   different hardware after calibrating the units.
 

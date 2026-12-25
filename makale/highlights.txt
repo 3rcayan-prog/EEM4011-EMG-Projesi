@@ -1,5 +1,5 @@
-A muscle-activity threshold set on 36 people worked unchanged on 306 new people
-It outperformed calibration to 25 s of the wearer's own rest on average
-About ten people were enough to set the threshold
-A causal 200 ms window found onsets with a median delay of 125 ms
-Balanced accuracy fell below 0.8 in 24 of 306 wearers
+A muscle-activity threshold set on one group worked unchanged on new people
+The transfer held between two laboratories using the same model of armband
+Other people's rest set a better threshold on average than the wearer's own
+A few other people were enough to set the threshold
+The shared threshold still failed for a minority of wearers

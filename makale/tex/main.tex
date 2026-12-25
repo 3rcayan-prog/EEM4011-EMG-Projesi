@@ -3,7 +3,8 @@
 %% Overleaf: New project -> Upload project; derleyici pdfLaTeX.
 %% Dosyalar: main.tex | govde_methods.tex | govde_results.tex | govde_discussion.tex
 %%           | sonuclar.tex | sekiller/Figure_2.pdf | sekiller/Figure_3.pdf
-%% sonuclar.tex'i ELLE DUZENLEMEYIN: sonuclar.csv + veri_ozeti.csv -> sonuc_uret.py uretir.
+%% sonuclar.tex'i ELLE DUZENLEMEYIN: sonuclar.csv, veri_ozeti.csv, deney_*.csv ve epn_*.csv
+%% dosyalarindan sonuc_uret.py uretir.
 %% ===========================================================================
 \documentclass[preprint,12pt]{elsarticle}
 \biboptions{numbers,sort&compress}
@@ -107,8 +108,10 @@ them deviated significantly from the onset chosen by an experienced examiner
 thresholded: a double threshold applied to the raw signal \cite{Bonato1998},
 statistical change detection \cite{Staude1999}, the Teager--Kaiser energy
 operator \cite{Li2007,Solnik2010}, sample entropy \cite{Zhang2012,Zhou2013}, a
-wavelet-domain method \cite{Vannozzi2010}, and a feature from a conditional
-heteroskedasticity model for online use \cite{Wang2024}. A recent review finds
+wavelet-domain method \cite{Vannozzi2010}, a feature from a conditional
+heteroskedasticity model for online use \cite{Wang2024}, and a neural network trained on
+simulated signals \cite{DiNardo2022}. On recordings of 55 people, an adaptive double
+threshold worked best with the Teager--Kaiser operator as its input \cite{Kreipe2024}. A recent review finds
 that there is still no gold standard for onset detection and that definitions and
 parameters differ between studies \cite{Carvalho2023}.
 
@@ -124,17 +127,20 @@ recordings used here reports that recognition performance varies strongly betwee
 users and relates this to muscle cooperation and body fat \cite{Lobov2018}.
 
 Evaluation across people is common in gesture recognition, where trained models
-are transferred to, or tested on, other users \cite{CoteAllard2019,Li2025,Zhang2025},
+are transferred to, or tested on, other users \cite{CoteAllard2019,ColliAlfaro2022,Li2025,Zhang2025,Colot2026},
 and it has been used for fatigue classification from mechanomyography
 \cite{WangS2026}. For onset detection, Chen et al.\ recently trained an attention
 network for slow contractions and compared it with a fixed threshold, among other
-methods, under subject-wise five-fold cross-validation \cite{Chen2026}. We add a
-narrower and simpler case: sample-wise separation of rest and activity by a rule
+methods, under subject-wise five-fold cross-validation \cite{Chen2026}. Closest to our
+question, Scherrer et al.\ tuned the thresholds of a sample-entropy detector on five people
+and tested them on a sixth; this worked for five of the six \cite{Scherrer2026}. We add a
+simpler rule and many more people: sample-wise separation of rest and activity by a rule
 that fits no model and takes nothing but one scalar from other people. For gesture
 recognition, Eddy et al.\ showed that networks trained on 306 people work for 306
 others without calibration \cite{Eddy2024}, and Wang et al.\ trained a network that labels
-every time step of new users as a gesture or as rest \cite{ReactEMG2025}. Both are learned
-models. For a plain amplitude threshold we found no study that measures how well it
+every time step of new users as a gesture or as rest \cite{ReactEMG2025}. Yang et al.\ moved
+gesture networks between two datasets, aligning them with unlabelled recordings of the
+target one \cite{Yang2025}. These are learned models. For a plain amplitude threshold we found no study that measures how well it
 transfers between people and datasets, how many people are needed to set it, or what a
 short calibration would add.
 
@@ -189,6 +195,8 @@ inspection, 3 subjects \\
 Chen et al.\ \cite{Chen2026} & Attention network; fixed threshold among the
 comparisons & Other subjects (subject-wise folds) & Onset error and delay, slow
 contractions, 30 subjects \\
+Scherrer et al.\ \cite{Scherrer2026} & Double threshold on the derivative of sample
+entropy & Other subjects (leave-one-out) & Onset against motion onset, 6 subjects \\
 Zhang et al.\ \cite{Zhang2025} & Variational autoencoder & Other subjects &
 Gesture class, 8 subjects \\
 Wang et al.\ \cite{WangS2026} & Random forest on mechanomyography & Other
