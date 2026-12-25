@@ -6,9 +6,10 @@
 \section{Materials and Methods}
 \label{sec:methods}
 
-Figure~\ref{fig:chain} summarises the processing chain. The eight raw channels
+\bag{Figure}{fig:chain} summarises the processing chain. The eight raw channels
 are read, a single envelope is formed from them, and a scalar threshold
-estimated on other participants is applied to that envelope. No digital
+estimated only from the resting samples of the training participants is applied to that
+envelope. The figure shows every stage of the proposed rule. No digital
 filtering, amplitude normalisation or peak-picking stage is used in this rule: it
 operates on the raw channels as distributed.
 
@@ -38,10 +39,7 @@ operates on the raw channels as distributed.
     \draw[ok] (thr)   -- (cmp);
     \draw[ok] (avg)   -- (train);
   \end{tikzpicture}
-  \caption{Processing chain. The eight raw channels are combined into one
-  root-mean-square envelope $e[n]$, which is compared with a threshold $\tau$
-  estimated only from the resting samples of the training participants. The
-  diagram shows every stage of the proposed rule and no other.}
+  \caption{Processing chain of the proposed rule.}
   \label{fig:chain}
 \end{figure}
 
@@ -49,8 +47,8 @@ operates on the raw channels as distributed.
 \label{sec:data}
 
 The main dataset is the public \emph{EMG Data for Gestures} set of the UCI Machine Learning
-Repository (DOI 10.24432/C5ZP5C, CC BY 4.0); a second dataset is described in
-Section~\ref{sec:epn}. The set contains
+Repository (DOI \href{https://doi.org/10.24432/C5ZP5C}{10.24432/C5ZP5C}, CC BY 4.0); a second dataset is described in
+\bag{Section}{sec:epn}. The set contains
 \sonuc{veri.kayit} recordings from \sonuc{veri.kisi} participants, acquired
 with a MYO Thalmic bracelet carrying eight sensors spaced around the forearm.
 Each participant performed two series of static hand gestures, each gesture
@@ -82,7 +80,7 @@ Excluding the unmarked samples therefore removes \sonuc{veri.disarida}\% of the
 recorded data from scoring, and the remaining set is dominated by the active
 state. A predictor that answers ``active'' for every scored sample is reported
 alongside every result for this reason, as described in
-Section~\ref{sec:rules}.
+\bag{Section}{sec:rules}.
 
 No participant was excluded and no recording was discarded. Age, sex and
 handedness are not distributed with the dataset.
@@ -184,18 +182,17 @@ quantity used to set a threshold is taken from a held-out participant.
 Participants are divided into \sonuc{kat.n} groups with \texttt{GroupKFold},
 grouped by participant identifier. Each fold yields one score per rule, and
 results are reported as the mean and the standard deviation across the
-\sonuc{kat.n} folds. The standard deviation uses the population convention, so
-that the values match the released code.
+\sonuc{kat.n} folds. The standard deviation uses the population convention.
 
 \paragraph{Preliminary split}
 Before the cross-validation was run, a single grouped split was used as a
 check that no participant appeared on both sides. Of the \sonuc{veri.kisi}
 participants, \sonuc{veri.egitimkisi} were assigned to training and
 \sonuc{veri.testkisi} to testing. This split is reported in
-Section~\ref{sec:results} as a preliminary observation; it is not part of the
+\bag{Section}{sec:results} as a preliminary observation; it is not part of the
 cross-validated result.
 
-Algorithm~\ref{alg:detect} states the procedure as implemented.
+\bag{Algorithm}{alg:detect} states the procedure as implemented.
 
 \begin{algorithm}[t]
 \caption{Rest/activity detection with a training-free envelope threshold.}
@@ -328,7 +325,7 @@ Each rule was run with thresholds from four sources: (i) the first dataset, usin
 resting samples of all \sonuc{veri.kisi} participants and $k = 3$, with nothing taken from the
 second; (ii) the resting recordings of the first group, with $k = 3$; (iii) the same with the
 coefficient chosen on the first group, from the values listed in
-Section~\ref{sec:extra}; and (iv) the wearer's own rest, that is, the first five resting
+\bag{Section}{sec:extra}; and (iv) the wearer's own rest, that is, the first five resting
 recordings (25~s) of each test participant, with $k = 3$ or with a coefficient chosen for
 this kind of calibration on the first group. The five recordings used for calibration were
 left out of the scores of every rule. The window was 40 samples (200~ms). Because the band
@@ -351,12 +348,10 @@ first dataset, because its labels do not mark onsets: a 40-sample envelope had a
 to half of its later level \sonuc{e.kayma.med}~ms (interquartile range \sonuc{e.kayma.q1} to
 \sonuc{e.kayma.q3}) before the labels of \sonuc{e.kayma.n} gestures began.
 
-Per-participant differences are reported as in Section~\ref{sec:extra}, with Holm's
+Per-participant differences are reported as in \bag{Section}{sec:extra}, with Holm's
 correction over the eight comparisons made on this dataset.
 
 An AI assistant (Claude, Anthropic) was used to write the source code of
-Figure~\ref{fig:chain}, to write and run the scripts of the comparisons in
+\bag{Figure}{fig:chain}, to write and run the scripts of the comparisons in
 Sections~\ref{sec:extra} and~\ref{sec:epn}, and to adapt the scripts that tabulate the results and
-draw Figures~\ref{fig:envelope} and~\ref{fig:folds}. The code that produces
-every number in this work is openly available; the address is given in the data and code
-statement.
+draw Figures~\ref{fig:envelope} and~\ref{fig:folds}.

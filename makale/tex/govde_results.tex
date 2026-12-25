@@ -15,15 +15,15 @@ $\sonuc{yeni.ort} \pm \sonuc{yeni.ss}$, against
 $\sonuc{base.ort} \pm \sonuc{base.ss}$ for the single-channel baseline and
 $\sonuc{dummy.ort} \pm \sonuc{dummy.ss}$ for the reference predictor that
 answers ``active'' for every scored sample (mean $\pm$ standard deviation,
-$n = \sonuc{kat.n}$ folds; Table~\ref{tab:folds}). Fold-level values of the
+$n = \sonuc{kat.n}$ folds). \bag{Table}{tab:folds} lists the scores of the three rules of
+\bag{Section}{sec:rules} on the held-out participants of each fold, with thresholds
+estimated on the training participants of the same fold. Fold-level values of the
 proposed rule ranged from \sonuc{yeni.min} to \sonuc{yeni.max}, and those of
 the baseline from \sonuc{base.min} to \sonuc{base.max}.
 
 \begin{table}[t]
 \centering
-\caption{Sample-wise $F_1$ score of the active class on held-out participants,
-by fold. Thresholds were estimated on the training participants of the same
-fold.}
+\caption{Sample-wise $F_1$ score by fold.}
 \label{tab:folds}
 \setlength{\tabcolsep}{6pt}
 \renewcommand{\arraystretch}{1.15}
@@ -42,18 +42,11 @@ Mean $\pm$ SD & $\sonuc{base.ort} \pm \sonuc{base.ss}$
               & $\sonuc{yeni.ort} \pm \sonuc{yeni.ss}$ \\
 \bottomrule
 \end{tabular}
-
-\vspace{2pt}
-{\footnotesize Baseline: threshold on one rectified channel, no window. Reference: the
-predictor that answers ``active'' for every scored sample. Proposed: threshold
-on the channel-averaged envelope. $n = \sonuc{kat.n}$ folds over
-\sonuc{veri.kisi} participants; standard deviation uses the population
-convention.}
 \end{table}
 
 The reference predictor reached \sonuc{dummy.ort}, which is a direct
 consequence of the class balance of the scored set reported in
-Section~\ref{sec:data}: the active state is the majority once the unmarked
+\bag{Section}{sec:data}: the active state is the majority once the unmarked
 samples are removed. The baseline fell below that value on every fold. This
 does not mean that the baseline carries no information about rest, because the
 $F_1$ score of the active class gives no credit for resting samples that are
@@ -63,10 +56,12 @@ recognised correctly: its balanced accuracy was \sonuc{d.ham1.BA.ort}, against
 \subsection{Smoothing and averaging taken separately}
 
 \emph{Each step on its own recovered most of the gain, and the two together did
-better than either.} With the fixed coefficient, smoothing the first channel raised
+better than either.} \bag{Table}{tab:ablation} gives the mean and the standard deviation of
+every rule over the same \sonuc{kat.n} folds, with a coefficient of 3 for all rules except
+the two TKEO forms, which use 15. With these fixed coefficients, smoothing the first channel raised
 its balanced accuracy from \sonuc{d.ham1.BA.ort} to \sonuc{d.yum1.BA.ort}, and
 averaging the eight channels without smoothing raised it to \sonuc{d.ham8.BA.ort};
-the proposed rule reached \sonuc{d.yum8.BA.ort} (Table~\ref{tab:ablation}). The
+the proposed rule reached \sonuc{d.yum8.BA.ort}. The
 per-participant difference between the proposed rule and the smoothed first channel
 was \sonuc{t.yum1.fark} (95\% interval \sonuc{t.yum1.alt} to \sonuc{t.yum1.ust}), and
 between the proposed rule and the unsmoothed average \sonuc{t.ham8.fark}
@@ -77,8 +72,7 @@ trailing one left the scores of the proposed rule almost unchanged.
 
 \begin{table}[t]
 \centering
-\caption{All rules with their fixed coefficients on the same \sonuc{kat.n}
-subject-wise folds (mean $\pm$ standard deviation over folds).}
+\caption{Scores of all rules with fixed coefficients.}
 \label{tab:ablation}
 \scriptsize
 \setlength{\tabcolsep}{3pt}
@@ -103,8 +97,7 @@ Solnik + TKEO, 8 ch. & $\sonuc{d.tkeo8.F1.ort} \pm \sonuc{d.tkeo8.F1.ss}$ & $\so
 \end{tabular}
 
 \vspace{2pt}
-{\footnotesize Ch.: channel. Solnik: detector of \cite{Solnik2010} with the threshold taken from the
-training participants. Coefficient 3 for all rules except the TKEO forms (15).}
+{\footnotesize Ch.: channel. Solnik: detector of \cite{Solnik2010}.}
 \end{table}
 
 \subsection{Published detector and choice of coefficient}
@@ -113,9 +106,9 @@ training participants. Coefficient 3 for all rules except the TKEO forms (15).}
 part of that gap was due to the coefficient.} With the fixed values its balanced
 accuracy was \sonuc{d.sol8.BA.ort} on eight channels without the energy operator and
 \sonuc{d.tkeo8.BA.ort} with it, and nearly all errors were missed active samples
-(Table~\ref{tab:ablation}). When each coefficient was chosen on the training
+(\bag{Table}{tab:ablation}). When each coefficient was chosen on the training
 participants, these values rose to \sonuc{s.sol8.BA.ort} and \sonuc{s.tkeo8.BA.ort}
-(Table~\ref{tab:secimli}). The proposed rule changed little, from
+(\bag{Table}{tab:secimli}). The proposed rule changed little, from
 \sonuc{d.yum8.BA.ort} to \sonuc{s.yum8.BA.ort}, because the selected coefficients,
 \sonuc{s.yum8.h.min} to \sonuc{s.yum8.h.max}, lay close to the fixed value of 3.
 
@@ -124,13 +117,13 @@ It then reached a balanced accuracy of \sonuc{s.yum1.BA.ort}, and the difference
 from the proposed rule was \sonuc{u.yum1.fark} (95\% interval \sonuc{u.yum1.alt} to
 \sonuc{u.yum1.ust}, Holm-corrected $p \sonuc{u.yum1.p}$); the proposed rule was better
 in \sonuc{u.yum1.iyi} of \sonuc{veri.kisi} participants. Every other comparison in
-both settings gave $p < 0.001$.
+both settings gave $p < 0.001$. The last two columns of \bag{Table}{tab:secimli} give these
+differences, and the number of held-out participants for whom the proposed rule was better,
+for each of the other rules.
 
 \begin{table}[t]
 \centering
-\caption{Rules with the coefficient chosen on the training participants of each fold.
-The last two columns compare the proposed rule with each other rule over
-\sonuc{veri.kisi} held-out participants.}
+\caption{Scores with coefficients chosen on the training participants.}
 \label{tab:secimli}
 \scriptsize
 \setlength{\tabcolsep}{3pt}
@@ -175,14 +168,13 @@ With \sonuc{veri.egitimkisi} participants in training and
 \sonuc{tek.yeni}$, the baseline \sonuc{tek.base} and the reference predictor
 \sonuc{tek.dummy}. The counts behind the proposed rule on that split were
 \sonuc{tek.tp} true positives, \sonuc{tek.fp} false positives and
-\sonuc{tek.fn} false negatives (Table~\ref{tab:counts}). False negatives
+\sonuc{tek.fn} false negatives (\bag{Table}{tab:counts}). False negatives
 outnumbered false positives by a factor of more than fifty, so on this split
 almost all errors of the rule were missed active samples.
 
 \begin{table}[t]
 \centering
-\caption{Decision counts of the proposed method on the preliminary grouped
-split. A positive is a sample decided to be active.}
+\caption{Decision counts on the preliminary split.}
 \label{tab:counts}
 \setlength{\tabcolsep}{9pt}
 \renewcommand{\arraystretch}{1.15}
@@ -195,17 +187,14 @@ False positives & \sonuc{tek.fp} \\
 False negatives & \sonuc{tek.fn} \\
 \bottomrule
 \end{tabular}
-
-\vspace{2pt}
-{\footnotesize \sonuc{veri.egitimkisi} training and \sonuc{veri.testkisi}
-held-out participants; samples labelled 0 excluded.}
 \end{table}
 
 \subsection{Signal and threshold}
 
-Figure~\ref{fig:envelope} shows the channel-averaged envelope of one held-out
-participant together with the threshold carried over from the training
-participants, and the reference labels of the same recording on the lower axis.
+\bag{Figure}{fig:envelope} shows the channel-averaged envelope of one held-out
+participant on the upper axis, with the threshold carried over from the training
+participants as a dashed line, and the reference labels of the same recording on the
+lower axis.
 The envelope rises during the labelled gestures and returns towards the resting
 level between them, and the threshold line separates the two regimes for most
 of the recording.
@@ -214,22 +203,18 @@ of the recording.
 \begin{figure}[t]
   \centering
   \includegraphics[width=0.9\linewidth]{Figure_2.pdf}
-  \caption{Channel-averaged root-mean-square envelope of one held-out
-  participant (upper axis) with the threshold estimated on the training
-  participants shown as a dashed line, and the reference labels of the same
-  recording (lower axis). Time is in seconds.}
+  \caption{Envelope, threshold and labels of one held-out participant.}
   \label{fig:envelope}
 \end{figure}
 
-Figure~\ref{fig:folds} shows the fold-level scores of the three rules.
+\bag{Figure}{fig:folds} shows the fold-level scores of the three rules; each line joins the
+scores obtained on one fold.
 
 %% ŞEKİL 3 — KENDİ ÇİZİM KODUNUZDAN ÜRETİLECEK (Figure_3.pdf)
 \begin{figure}[t]
   \centering
   \includegraphics[width=0.75\linewidth]{Figure_3.pdf}
-  \caption{Sample-wise $F_1$ score of the three rules on each of the
-  \sonuc{kat.n} subject-wise folds. Each line joins the scores obtained on one
-  fold.}
+  \caption{Sample-wise $F_1$ score of the three rules by fold.}
   \label{fig:folds}
 \end{figure}
 
@@ -238,7 +223,10 @@ Figure~\ref{fig:folds} shows the fold-level scores of the three rules.
 
 \emph{The threshold of the first dataset worked on \sonuc{e.n} new people without any
 change.} The proposed rule reached a mean balanced accuracy of \sonuc{e.uci.yum8.BA.ort}
-over participants (Table~\ref{tab:transfer}). Learning the threshold and its coefficient
+over participants. \bag{Table}{tab:transfer} groups the scores by the source of the
+threshold. They are means over the \sonuc{e.n} test participants, with the standard deviation
+added for balanced accuracy, and they cover all samples except those of the five
+calibration recordings. Learning the threshold and its coefficient
 from 306 people of the second dataset itself gave \sonuc{e.diger_secimli.yum8.BA.ort}, a
 difference of $\sonuc{e.t1.fark}$ (95\% interval $\sonuc{e.t1.alt}$ to \sonuc{e.t1.ust}). The
 coefficient chosen there was \sonuc{e.h.yum8}, again close to 3. The proposed rule was ahead of
@@ -251,8 +239,7 @@ chosen coefficients. Using a trailing window lowered the score by
 
 \begin{table}[t]
 \centering
-\caption{Second dataset: mean scores over \sonuc{e.n} test participants by source of the
-threshold.}
+\caption{Scores on the second dataset by source of the threshold.}
 \label{tab:transfer}
 \scriptsize
 \setlength{\tabcolsep}{4pt}
@@ -286,9 +273,7 @@ Solnik, 8 ch., chosen $h$ & \sonuc{e.kendi_secimli.sol8.duyarlilik.ort} & \sonuc
 \end{tabular}
 
 \vspace{2pt}
-{\footnotesize Balanced accuracy: mean $\pm$ standard deviation over participants. Last
-column: number of participants with a balanced accuracy below 0.8. All samples are scored
-except those of the five calibration recordings.}
+{\footnotesize $<0.8$: number of participants with a balanced accuracy below 0.8.}
 \end{table}
 
 \subsection{Other people's rest against the wearer's own}
@@ -318,8 +303,10 @@ single person gave a median balanced accuracy of \sonuc{e.N1.med} on the second 
 \emph{With a 200~ms trailing window the unchanged threshold found onsets with a median
 delay of \sonuc{e.gec.uci.g200.medyan}~ms.} It reported \sonuc{e.gec.uci.g200.bulundu}\% of
 \sonuc{e.hareket} gestures within the search interval, was already above the threshold before
-\sonuc{e.gec.uci.g200.zaten_acik}\%, and missed \sonuc{e.gec.uci.g200.kacti}\%
-(Table~\ref{tab:delay}). Shorter windows were faster and less quiet: from 300 to 50~ms the
+\sonuc{e.gec.uci.g200.zaten_acik}\%, and missed \sonuc{e.gec.uci.g200.kacti}\%.
+In \bag{Table}{tab:delay} the delay runs from the hand-marked start of muscle activity and is
+summarised over the gestures found, while false alarms come from the resting recordings.
+Shorter windows were faster and less quiet: from 300 to 50~ms the
 median delay fell from \sonuc{e.gec.diger_secimli.g300.medyan} to
 \sonuc{e.gec.diger_secimli.g50.medyan}~ms, while false alarms at rest rose from
 \sonuc{e.gec.diger_secimli.g300.alarm_dk} to \sonuc{e.gec.diger_secimli.g50.alarm_dk} per
@@ -327,8 +314,7 @@ minute.
 
 \begin{table}[t]
 \centering
-\caption{Onset detection with trailing windows on \sonuc{e.hareket} gestures of
-\sonuc{e.n} test participants.}
+\caption{Onset detection with trailing windows.}
 \label{tab:delay}
 \scriptsize
 \setlength{\tabcolsep}{4pt}
@@ -351,8 +337,4 @@ Window & (quartiles), ms & perc., ms & (\%) & above (\%) & (\%) & per minute \\
 200~ms & \sonuc{e.gec.kendi_secimli.g200.medyan} (\sonuc{e.gec.kendi_secimli.g200.q1} to \sonuc{e.gec.kendi_secimli.g200.q3}) & \sonuc{e.gec.kendi_secimli.g200.p90} & \sonuc{e.gec.kendi_secimli.g200.bulundu} & \sonuc{e.gec.kendi_secimli.g200.zaten_acik} & \sonuc{e.gec.kendi_secimli.g200.kacti} & \sonuc{e.gec.kendi_secimli.g200.alarm_dk} \\
 \bottomrule
 \end{tabular}
-
-\vspace{2pt}
-{\footnotesize Delay from the hand-marked start of muscle activity, over the gestures found.
-False alarms are counted in the resting recordings.}
 \end{table}

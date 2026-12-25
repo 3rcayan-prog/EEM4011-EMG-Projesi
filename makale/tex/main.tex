@@ -20,8 +20,12 @@
 \usepackage{tikz}
 \usetikzlibrary{positioning,arrows.meta}
 \usepackage{url}
-\usepackage{orcidlink} %% hyperref yukler; asagidaki satir baglanti kutularini gizler
-\hypersetup{hidelinks}
+\usepackage{orcidlink} %% hyperref'i de yukler
+%% Tiklanabilir baglantilar mavi: atif, sekil, tablo, bolum, denklem, algoritma, DOI
+\hypersetup{colorlinks=true, linkcolor=blue, citecolor=blue, urlcolor=blue}
+\usepackage[figure]{hypcap} %% sekil baglantisi altyaziya degil seklin ustune goturur
+%% \bag{Figure}{fig:chain} -> "Figure 1" ifadesinin tamami tiklanir
+\newcommand{\bag}[2]{\hyperref[#2]{\mbox{#1}~\ref*{#2}}}
 
 %% --- Sonuc makrolari: \sonuc{anahtar}. Deger yoksa PDF'te kalin "??anahtar" cikar. ---
 \makeatletter
@@ -56,28 +60,26 @@
                    country={T\"{u}rkiye}}
 
 \begin{abstract}
-\textbf{Background and Objective:} Threshold detectors that separate muscle activity
-from rest in surface electromyography are usually set from each user's own baseline, a
-step that wearable devices would rather avoid. We test whether a threshold learned from
-other people can replace it.
-\textbf{Methods:} The channel-averaged 200~ms root-mean-square envelope of an
-eight-channel armband was compared with the mean plus three standard deviations of other
-participants' resting samples. The rule was evaluated by subject-wise cross-validation on
-\sonuc{veri.kisi} participants and then, with its threshold unchanged, on \sonuc{e.n}
-participants of a second public dataset, against single-channel and unsmoothed rules, a
-published onset detector and calibration to the wearer's own rest.
-\textbf{Results:} In cross-validation the balanced accuracy was
-\sonuc{d.yum8.BA.ort} ($F_1 = \sonuc{yeni.ort} \pm \sonuc{yeni.ss}$). On the second
-dataset the transferred threshold reached \sonuc{e.uci.yum8.BA.ort}, close to thresholds
-learned there from 306 people (\sonuc{e.diger_secimli.yum8.BA.ort}) and above calibration
-to 25~s of the wearer's own rest (\sonuc{e.kendi_secimli.yum8.BA.ort}; difference
-\sonuc{e.t2.fark}, 95\% interval \sonuc{e.t2.alt} to \sonuc{e.t2.ust}). Ten people were
-enough to set it. With a causal window the median onset delay was
-\sonuc{e.gec.uci.g200.medyan}~ms. Balanced accuracy was below 0.8 in
-\sonuc{e.uci.yum8.az80} of \sonuc{e.n} participants.
-\textbf{Conclusions:} For this armband, a threshold from a few other people carried over
-to new wearers and another laboratory and was better on average than a short resting
-calibration.
+Wearable devices that read surface electromyography first have to decide whether the
+muscle is active or at rest. Threshold detectors for this decision are usually set from
+each user's own baseline, a step that such devices would rather avoid. This work tests
+whether a threshold learned from other people can replace it. The 200~ms root-mean-square
+envelope of an eight-channel armband was averaged over the channels and compared with a
+threshold three standard deviations above the mean of other participants' resting samples.
+The rule was evaluated by subject-wise cross-validation on \sonuc{veri.kisi} participants
+and then, with its threshold unchanged, on \sonuc{e.n} participants of a second public
+dataset recorded in another laboratory. In cross-validation it reached a balanced accuracy
+of \sonuc{d.yum8.BA.ort} and an $F_1$ score of $\sonuc{yeni.ort} \pm \sonuc{yeni.ss}$,
+against a balanced accuracy of \sonuc{d.ham1.BA.ort} for a threshold on one unsmoothed
+channel. On the second dataset its mean balanced accuracy was \sonuc{e.uci.yum8.BA.ort},
+close to that of thresholds learned there from 306 other people
+(\sonuc{e.diger_secimli.yum8.BA.ort}) and above that of calibration to 25~s of the wearer's
+own rest (\sonuc{e.kendi_secimli.yum8.BA.ort}). Resting recordings of ten people were
+enough to set the threshold, and a causal version found onsets with a median delay of
+\sonuc{e.gec.uci.g200.medyan}~ms. The transfer was not uniform: balanced accuracy stayed
+below 0.8 in \sonuc{e.uci.yum8.az80} of the \sonuc{e.n} participants, and both datasets
+come from one model of armband. Within these limits, a threshold taken from a few other
+people was on average a better choice than a short resting calibration.
 \end{abstract}
 
 \begin{keyword}
@@ -163,19 +165,18 @@ resting samples of the training participants. The contributions are:
   unchanged to \sonuc{e.n} participants of the second and compared with thresholds
   learned there from other people and from the wearer's own rest;
   \item the number of people needed to set the threshold, and the delay with which a
-  causal version of the rule finds an onset;
-  \item openly available code and result files behind every reported value.
+  causal version of the rule finds an onset.
 \end{itemize}
 The detector itself is standard; what is new is what is measured about it.
-Table~\ref{tab:lit} places the work beside related studies.
-Section~\ref{sec:methods} describes the data and the protocol,
-Section~\ref{sec:results} reports the results, and
+\bag{Table}{tab:lit} places the work beside related studies; its third column names the data
+from which each rule obtains its threshold or parameters.
+\bag{Section}{sec:methods} describes the data and the protocol,
+\bag{Section}{sec:results} reports the results, and
 Sections~\ref{sec:discussion} and~\ref{sec:limits} discuss them and their limits.
 
 \begin{table}[t]
 \centering
-\caption{Related studies and the present work. ``Set or trained on'' is the data
-from which a rule obtains its threshold or parameters.}
+\caption{Related studies and the present work.}
 \label{tab:lit}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
@@ -264,10 +265,8 @@ written consent of all participants \cite{Lobov2018}.
 
 \section*{Data and code availability}
 The recordings are available from the UCI Machine Learning Repository
-\cite{UCIEMG} and from Zenodo \cite{EPN612}, both under a CC BY 4.0 licence, and are not
-redistributed here. The code,
-the result files and the scripts behind the reported values are available at
-\url{https://github.com/3rcayan-prog/EEM4011-EMG-Projesi}.
+\cite{UCIEMG} and from Zenodo \cite{EPN612}, both under a CC BY 4.0 licence. The code is
+available from the corresponding author on reasonable request.
 
 %% Metin hocanin 18.12.2026'da verdigi metindir; yalniz yazar sayisi cogul yapildi.
 \section*{Use of generative AI}
