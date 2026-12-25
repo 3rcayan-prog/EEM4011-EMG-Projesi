@@ -29,7 +29,7 @@ On one public eight-channel forearm sEMG dataset and under subject-wise folds, a
 | 1 | 8 kanal RMS zarfı eşiklemesi, görülmemiş kişilerde hem penceresiz tek kanal eşiklemesini hem hep-aktif tahmini geçer. Yumuşatma ve kanal ortalaması tek başlarına da kazancın çoğunu verir (dengeli doğruluk 0.768 → 0.904 ve 0.916; ikisi birlikte 0.978). | 5 katlı GroupKFold test F1: 0.987 ± 0.007 / 0.708 ± 0.039 / 0.910 ± 0.004 (kat bazında 0.980–0.999), n = 5 kat, 36 kişi | Tablo 4, 5, Şekil 3 | **var** |
 | 2 | F1 tek başına dinlenme tespitini nitelemez; değerlendirme kümesi aktif sınıfa doğru dengesizdir. | Hep-aktif: F1 0.910, dengeli doğruluk 0.500, MCC 0. Önerilen: F1 0.987, dengeli doğruluk 0.978, MCC 0.929. Kişi 30'da F1 0.933 iken özgüllük 0.412 | Tablo 5 | **var** |
 | 3 | Eşiğin aynı kayıttan seçilmesi (örneklem içi), kişi bazlı testten daha iyimser sonuç verir. | Şu an yalnız kişi 01'de örneklem içi F1 = 1.000 var. Gereken deney: 36 kişinin tamamında örneklem içi ve kişi bazlı F1'in aynı kişiler üzerinde yan yana hesaplanması | Yeni tablo | yapılacak |
-| 4 | Yöntem, hareket başlangıcını (onset) protez kontrolü için anlamlı bir gecikmeyle tespit eder ve yayımlanmış bir eşikleme yöntemiyle aynı katlarda karşılaştırılabilir. | Gereken deney: `class` geçişlerinden gerçek onset anı, zarfın eşiği ilk aşması tespit anı; gecikme ms cinsinden, kaçırılan olay sayısı ayrıca. Aynı katlarda yayımlanmış bir yöntem (TKEO tabanlı ya da çift eşik) yeniden koşulacak; kaynağı DOI'li seçilecek. Pencere nedenselliği (`center=False`) bu deneyde zorunlu | Tablo 4'e yeni satır, Şekil 4 | yapılacak |
+| 4 | Yöntem, hareket başlangıcını (onset) protez kontrolü için anlamlı bir gecikmeyle tespit eder ve yayımlanmış bir eşikleme yöntemiyle aynı katlarda karşılaştırılabilir. | Gereken deney: `class` geçişlerinden gerçek onset anı, zarfın eşiği ilk aşması tespit anı; gecikme ms cinsinden, kaçırılan olay sayısı ayrıca. Aynı katlarda yayımlanmış bir yöntem (TKEO tabanlı ya da çift eşik) yeniden koşulacak; kaynağı DOI'li seçilecek. Pencere nedenselliği (`center=False`) bu deneyde zorunlu | Tablo 5, 6, 9 | **var** (iddia 6 ve 10 ile yapıldı) |
 
 | 5 | Katsayı eğitim kişilerinden seçildiğinde yumuşatılmış tek kanal önerilen kurala yaklaşır; kanal ortalamasının ek kazancı küçüktür. | Dengeli doğruluk 0.950'ye karşı 0.979; kişi bazında fark 0.028, %95 aralık 0.003–0.065, p = 0.004, 24/36 kişide önerilen daha iyi | Tablo 6 | **var** |
 | 6 | Solnik 2010 dedektörü yayımlanan katsayılarıyla bu cihaza ve başka kişilerin eşiğine aktarılamaz. | Dengeli doğruluk (8 kanal) 0.824, TKEO ile 0.567; katsayı seçilince 0.918 ve 0.861. Verinin düşük etkin örnekleme hızı nedeniyle TKEO'nun genel olarak kötü olduğu anlamına gelmez | Tablo 5, 6 | **var** |
@@ -48,7 +48,7 @@ On one public eight-channel forearm sEMG dataset and under subject-wise folds, a
 ## Kapsam ve dürüstlük notları
 
 - `class 0` (işaretsiz geçiş) F1 hesabının dışındadır; `class 1` dinlenme, `class 2–7` aktif sayılmıştır.
-- Ölçülen şey şu an örnek bazlı aktif/dinlenme ayrımıdır, hareket başlangıç gecikmesi değildir. İddia 4 bu boşluğu kapatmak içindir.
+- UCI'de örnek bazlı aktif/dinlenme ayrımı ölçülür; hareket başlangıç gecikmesi yalnız ikinci veri setinde ölçüldü.
 - Tıbbi ya da tanısal iddia yoktur. "novel", "robust", "efficient" gibi kanıtsız sıfat kullanılmamıştır.
 - Kat sonuçları aynı eğitim verisini paylaştığı için bağımsız değildir; bu Limitations'a yazılacaktır.
 - 5 kat, eşleştirilmiş testin verebileceği en küçük p değerini 0,0625'te tutar. Rehberin önerdiği çözüm uygulanacak: her test kişisi için bir sonuç satırı (n = 36).
@@ -67,6 +67,8 @@ Hedef derginin son iki yılından okunan üç makale:
 
 3. **Evaluation of multi-channel EMG for enhancing control in mobility assistive devices using neck/shoulder movement classification** — BSPC, Cilt 112 Kısım A, Şubat 2026, makale no 108506, DOI `10.1016/j.bspc.2025.108506`
    *Katkı:* Az sayıda elektrotla çok sayıda güvenilir kontrol komutu üretme problemini, 29 sağlıklı katılımcı ve bir hareket kısıtlı katılımcıda boyun/omuz hareketi sınıflandırmasıyla ele alıyor.
+
+*(Aşağıdaki değerlendirme 3.12.2026'da, ek deneylerden ve ikinci veri setinden önce yazıldı; 24.12.2026'da iddia 4–10'un deneyleri tamamlandı.)*
 
 **Değerlendirme:** Bu çalışmanın şu anki katkısı, yukarıdaki üç makalenin katkı düzeyinin **altında kalmaktadır**. Üçü de ya yeni bir sinyal modeli kuruyor, ya gürültü/bozucu altında yeni bir işlem zinciri öneriyor, ya da yeni bir kullanım senaryosunda çok kanallı bir kontrol problemi çözüyor. Bu çalışmada ise tek bir açık veri seti üzerinde, bilinen bir eşikleme kuralı uygulanmaktadır; özgün olan kısım yöntemin kendisi değil, kişi bazlı sızıntısız değerlendirme protokolüdür.
 

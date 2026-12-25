@@ -40,3 +40,10 @@ ve makale. Aynı gün yazılan ilk sürüm eksik ve kısmen yanlıştı; bu dosy
 - Makaledeki 394 değer kişi ve kat bazlı CSV'lerden yeniden hesaplandı; hata yok. Ön bölme ve sınıf sayıları ham veriden yeniden üretildi.
 - Eklendi: ReactEMG (10.48550/arXiv.2506.19815). Aynı veri setinde kalibrasyonsuz çalışan öğrenilmiş bir model; yenilik cümlesi buna göre daraltıldı.
 - Düzeltildi: şema açıklaması, örnekleme aralığı ifadesi, dinlenme açıklamasının kesinliği.
+
+## 5. çalıştırma (25.12.2026)
+
+- Kaynak sayısı 26'dan 33'e çıktı; yeni yedi kaynağın kaydı doğrulandı (6'sı Crossref, 1'i arXiv). Colot 2026'nın yalnız özeti okunabildi, diğer altısının tam metnine bakıldı. En yakın çalışma Scherrer 2026 Giriş, Tablo 1 ve Discussion'a girdi.
+- Özet tek paragraf oldu, altyazılar kısaltıldı, atıf/şekil/tablo bağlantıları tıklanabilir yapıldı; Tablo 2 ve 3 artık metinde anılıyor.
+- Madde 11 kapandı: yapay zekâ beyanı gerçek kullanıma göre yeniden yazıldı (hocanın verdiği metnin yerine geçti), araç sürümleri eklendi, Şekil 1 altyazısına not kondu.
+- CRediT rolleri ilk yazarın bildirdiği bilgiye göre yazıldı. Sonuç sayılarının hiçbiri değişmedi.
